@@ -1,0 +1,50 @@
+workflows:
+  ios-workflow:
+    name: IOS
+    instance_type: mac_mini_m2
+    environment:
+      flutter: fvm
+      xcode: 26.6
+      groups:
+        - env_config # DOTENV: base64 of .env
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "v*.*.*" # strict vX.Y.Z checked in "Resolve version"
+          include: true
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+    scripts:
+      - name: Write .env
+        script: |
+          set -euo pipefail
+          echo "${DOTENV:?}" | base64 --decode > .env
+          # Every key in .env.example must be set and non-empty
+          missing=$(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example | while read -r key; do
+            grep -qE "^${key}=.+" .env || echo "$key"
+          done)
+          [ -z "$missing" ] || { echo "Missing or empty keys in DOTENV:" $missing; exit 1; }
+      - name: Resolve version
+        script: |
+          set -euo pipefail
+          TAG="${CM_TAG:?Tag builds only: CM_TAG is empty}"
+          if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Bad tag '$TAG' (want vX.Y.Z)"; exit 1
+          fi
+          VERSION="${BASH_REMATCH[1]}"
+          echo "VERSION=$VERSION" >> "$CM_ENV"
+          echo "Building $VERSION ($BUILD_NUMBER)"
+      - name: Get packages
+        script: flutter pub get
+      - name: Build unsigned iOS app
+        script: |
+          set -euo pipefail
+          flutter build ios --release --no-codesign \
+            --build-name="$VERSION" \
+            --build-number="$BUILD_NUMBER" \
+            --dart-define-from-file=.env
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
