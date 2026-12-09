@@ -6,7 +6,7 @@ workflows:
       flutter: fvm
       xcode: 26.6
       groups:
-        - env_config # DOTENV: base64 of .env
+        - env_config # one variable per key in .env.example
     triggering:
       events:
         - tag
@@ -20,12 +20,15 @@ workflows:
       - name: Write .env
         script: |
           set -euo pipefail
-          echo "${DOTENV:?}" | base64 --decode > .env
-          # Every key in .env.example must be set and non-empty
-          missing=$(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example | while read -r key; do
-            grep -qE "^${key}=.+" .env || echo "$key"
-          done)
-          [ -z "$missing" ] || { echo "Missing or empty keys in DOTENV:" $missing; exit 1; }
+          # Build .env from env_config: one Codemagic variable per key in .env.example
+          : > .env
+          missing=""
+          for key in $(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example); do
+            value="${!key:-}"
+            if [ -z "$value" ]; then missing="$missing $key"; continue; fi
+            printf '%s=%s\n' "$key" "$value" >> .env
+          done
+          [ -z "$missing" ] || { echo "Missing or empty in env_config:$missing"; exit 1; }
       - name: Resolve version
         script: |
           set -euo pipefail
