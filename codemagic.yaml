@@ -23,12 +23,25 @@ definitions:
       name: Resolve version
       script: |
         set -euo pipefail
-        TAG="${CM_TAG:?Tag builds only: CM_TAG is empty}"
-        if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-          echo "Bad tag '$TAG' (want vX.Y.Z)"; exit 1
+        # 1. tag that triggered the build, 2. latest vX.Y.Z tag in repo, 3. pubspec.yaml
+        TAG="${CM_TAG:-}"
+        if [ -z "$TAG" ]; then
+          git fetch --tags --force --quiet || true
+          TAG=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
         fi
-        VERSION="${BASH_REMATCH[1]}"
+        if [ -n "$TAG" ]; then
+          SOURCE="tag $TAG"
+          VERSION="${TAG#v}"
+          VERSION="${VERSION%%-*}"
+        else
+          SOURCE="pubspec.yaml"
+          VERSION=$(sed -nE 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/p' pubspec.yaml)
+        fi
+        if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "Bad version '$VERSION' from $SOURCE (want X.Y.Z)"; exit 1
+        fi
         echo "VERSION=$VERSION" >> "$CM_ENV"
+        echo "Version $VERSION (from $SOURCE)"
     - &get_packages
       name: Get packages
       script: flutter pub get
@@ -100,7 +113,8 @@ workflows:
       - *resolve_version
       - name: Set up key.properties
         script: |
-          cat >> "$CM_BUILD_DIR/project_directory/android/key.properties" <<EOF
+          set -euo pipefail
+          cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
           storePassword=$CM_KEYSTORE_PASSWORD
           keyPassword=$CM_KEY_PASSWORD
           keyAlias=$CM_KEY_ALIAS
