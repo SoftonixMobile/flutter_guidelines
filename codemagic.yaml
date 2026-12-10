@@ -1,3 +1,38 @@
+definitions:
+  triggering: &tag_triggering
+    events:
+      - tag
+    tag_patterns:
+      - pattern: "v*.*.*" # strict vX.Y.Z checked in "Resolve version"
+        include: true
+  scripts:
+    - &write_env
+      name: Write .env
+      script: |
+        set -euo pipefail
+        # Build .env from env_config: one Codemagic variable per key in .env.example
+        : > .env
+        missing=""
+        for key in $(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example); do
+          value="${!key:-}"
+          if [ -z "$value" ]; then missing="$missing $key"; continue; fi
+          printf '%s=%s\n' "$key" "$value" >> .env
+        done
+        [ -z "$missing" ] || { echo "Missing or empty in env_config:$missing"; exit 1; }
+    - &resolve_version
+      name: Resolve version
+      script: |
+        set -euo pipefail
+        TAG="${CM_TAG:?Tag builds only: CM_TAG is empty}"
+        if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          echo "Bad tag '$TAG' (want vX.Y.Z)"; exit 1
+        fi
+        VERSION="${BASH_REMATCH[1]}"
+        echo "VERSION=$VERSION" >> "$CM_ENV"
+    - &get_packages
+      name: Get packages
+      script: flutter pub get
+
 workflows:
   ios-workflow:
     name: IOS
@@ -14,37 +49,13 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.softonix.flutter-guidelines
-    triggering:
-      events:
-        - tag
-      tag_patterns:
-        - pattern: "v*.*.*" # strict vX.Y.Z checked in "Resolve version"
-          include: true
+    triggering: *tag_triggering
     cache:
       cache_paths:
         - $HOME/.pub-cache
     scripts:
-      - name: Write .env
-        script: |
-          set -euo pipefail
-          # Build .env from env_config: one Codemagic variable per key in .env.example
-          : > .env
-          missing=""
-          for key in $(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example); do
-            value="${!key:-}"
-            if [ -z "$value" ]; then missing="$missing $key"; continue; fi
-            printf '%s=%s\n' "$key" "$value" >> .env
-          done
-          [ -z "$missing" ] || { echo "Missing or empty in env_config:$missing"; exit 1; }
-      - name: Resolve version
-        script: |
-          set -euo pipefail
-          TAG="${CM_TAG:?Tag builds only: CM_TAG is empty}"
-          if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-            echo "Bad tag '$TAG' (want vX.Y.Z)"; exit 1
-          fi
-          VERSION="${BASH_REMATCH[1]}"
-          echo "VERSION=$VERSION" >> "$CM_ENV"
+      - *write_env
+      - *resolve_version
       - name: Get build number from Test Flight
         script: |
           set -euo pipefail
@@ -54,8 +65,7 @@ workflows:
           echo "Building $VERSION ($((LATEST + 1)))"
       - name: Set up code signing
         script: xcode-project use-profiles
-      - name: Get packages
-        script: flutter pub get
+      - *get_packages
       - name: Build signed IPA
         script: |
           set -euo pipefail
@@ -71,3 +81,39 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_app_store: false
+  android-workflow:
+    name: Android
+    instance_type: mac_mini_m2
+    environment:
+      flutter: fvm
+      groups:
+        - env_config
+      android_signing:
+        - flutter_guidelines_upload
+    triggering: *tag_triggering
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/.gradle/caches
+    scripts:
+      - *write_env
+      - *resolve_version
+      - name: Set up key.properties
+        script: |
+          cat >> "$CM_BUILD_DIR/project_directory/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          EOF
+      - *get_packages
+      - name: Build signed AAB
+        script: |
+          set -euo pipefail
+          flutter build appbundle --release \
+            --build-name="$VERSION" \
+            --build-number="$BUILD_NUMBER" \
+            --dart-define-from-file=.env
+    artifacts:
+      - build/**/outputs/**/*.aab
+      - build/**/outputs/**/mapping.txt
