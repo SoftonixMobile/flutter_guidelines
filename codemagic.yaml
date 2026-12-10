@@ -3,27 +3,34 @@ definitions:
     events:
       - tag
     tag_patterns:
-      - pattern: "v*.*.*" # strict vX.Y.Z checked in "Resolve version"
+      - pattern: "v*.*.*"
         include: true
+  # Build notifications: uncomment here and the "<<: *notify" lines under publishing
+  # notify: &notify
+  #   email:
+  #     recipients:
+  #       - team@example.com
+  #     notify:
+  #       success: true
+  #       failure: true
   scripts:
     - &write_env
       name: Write .env
       script: |
         set -euo pipefail
-        # Build .env from env_config: one Codemagic variable per key in .env.example
-        : > .env
+        # .env from ENV_FILE (secret in env_config): the whole file base64-encoded, e.g. `base64 -i .env.prod | pbcopy`
+        [ -n "${ENV_FILE:-}" ] || { echo "ENV_FILE missing or empty in env_config"; exit 1; }
+        printf '%s' "$ENV_FILE" | base64 --decode | tr -d '\r' > .env
         missing=""
         for key in $(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example); do
-          value="${!key:-}"
-          if [ -z "$value" ]; then missing="$missing $key"; continue; fi
-          printf '%s=%s\n' "$key" "$value" >> .env
+          grep -qE "^${key}=.+" .env || missing="$missing $key"
         done
-        [ -z "$missing" ] || { echo "Missing or empty in env_config:$missing"; exit 1; }
+        [ -z "$missing" ] || { echo "Missing or empty in ENV_FILE:$missing"; exit 1; }
     - &resolve_version
       name: Resolve version
       script: |
         set -euo pipefail
-        # 1. tag that triggered the build, 2. latest vX.Y.Z tag in repo, 3. pubspec.yaml
+        # 1. tag that triggered the build (suffix after "-" dropped), 2. latest vX.Y.Z tag in repo, 3. pubspec.yaml
         TAG="${CM_TAG:-}"
         if [ -z "$TAG" ]; then
           git fetch --tags --force --quiet || true
@@ -54,9 +61,9 @@ workflows:
       app_store_connect: flutter_guidelines_asc
     environment:
       flutter: fvm
-      xcode: 26.6
+      xcode: "27.3"
       groups:
-        - env_config # one variable per key in .env.example
+        - env_config # ENV_FILE: base64
       vars:
         APP_STORE_APPLE_ID: 6845422061
       ios_signing:
@@ -69,11 +76,12 @@ workflows:
     scripts:
       - *write_env
       - *resolve_version
-      - name: Get build number from Test Flight
+      - name: Get build number from TestFlight
         script: |
           set -euo pipefail
           LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" \
-            --pre-release-version="$VERSION" || echo 0)
+            --pre-release-version="$VERSION")
+          LATEST="${LATEST:-0}"
           echo "BUILD_NR=$((LATEST + 1))" >> "$CM_ENV"
           echo "Building $VERSION ($((LATEST + 1)))"
       - name: Set up code signing
@@ -83,6 +91,8 @@ workflows:
         script: |
           set -euo pipefail
           flutter build ipa --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/ios \
             --build-name="$VERSION" \
             --build-number="$BUILD_NR" \
             --export-options-plist=/Users/builder/export_options.plist \
@@ -90,7 +100,9 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+      - build/symbols/**
     publishing:
+      # <<: *notify
       app_store_connect:
         auth: integration
         submit_to_app_store: false
@@ -101,6 +113,9 @@ workflows:
       flutter: fvm
       groups:
         - env_config
+        - google_play_credentials
+      vars:
+        PACKAGE_NAME: com.softonix.flutter_guidelines
       android_signing:
         - flutter_guidelines_upload
     triggering: *tag_triggering
@@ -120,14 +135,77 @@ workflows:
           keyAlias=$CM_KEY_ALIAS
           storeFile=$CM_KEYSTORE_PATH
           EOF
+      - name: Get versionCode from Google Play
+        script: |
+          set -euo pipefail
+          ERR_LOG=$(mktemp)
+          if ! LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>"$ERR_LOG"); then
+            cat "$ERR_LOG" >&2
+            if grep -q "Version code info is missing" "$ERR_LOG"; then
+              echo "No build found in Play. Upload the first one by hand."
+            fi
+            exit 1
+          fi
+          echo "VERSION_CODE=$((LATEST + 1))" >> "$CM_ENV"
+          echo "Building $VERSION ($((LATEST + 1)))"
       - *get_packages
       - name: Build signed AAB
         script: |
           set -euo pipefail
           flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/android \
             --build-name="$VERSION" \
-            --build-number="$BUILD_NUMBER" \
+            --build-number="$VERSION_CODE" \
             --dart-define-from-file=.env
     artifacts:
       - build/**/outputs/**/*.aab
       - build/**/outputs/**/mapping.txt
+      - build/symbols/**
+    publishing:
+      # <<: *notify
+      google_play:
+        credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+  # Workflow that builds the AAB without uploading it to Google Play.
+  # The first build of a new app must be uploaded to Google Play by hand.
+  # android-workflow-manual:
+  #   name: Android (Only AAB)
+  #   instance_type: mac_mini_m2
+  #   environment:
+  #     flutter: fvm
+  #     groups:
+  #       - env_config
+  #     android_signing:
+  #       - flutter_guidelines_upload
+  #   triggering: *tag_triggering
+  #   cache:
+  #     cache_paths:
+  #       - $HOME/.pub-cache
+  #       - $HOME/.gradle/caches
+  #   scripts:
+  #     - *write_env
+  #     - *resolve_version
+  #     - name: Set up key.properties
+  #       script: |
+  #         set -euo pipefail
+  #         cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+  #         storePassword=$CM_KEYSTORE_PASSWORD
+  #         keyPassword=$CM_KEY_PASSWORD
+  #         keyAlias=$CM_KEY_ALIAS
+  #         storeFile=$CM_KEYSTORE_PATH
+  #         EOF
+  #     - *get_packages
+  #     - name: Build signed AAB
+  #       script: |
+  #         set -euo pipefail
+  #         flutter build appbundle --release \
+  #           --obfuscate \
+  #           --split-debug-info=build/symbols/android \
+  #           --build-name="$VERSION" \
+  #           --build-number="$BUILD_NUMBER" \
+  #           --dart-define-from-file=.env
+  #   artifacts:
+  #     - build/**/outputs/**/*.aab
+  #     - build/**/outputs/**/mapping.txt
+  #     - build/symbols/**
