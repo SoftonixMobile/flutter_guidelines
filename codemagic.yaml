@@ -2,11 +2,18 @@ workflows:
   ios-workflow:
     name: IOS
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: flutter_guidelines_asc
     environment:
       flutter: fvm
       xcode: 26.6
       groups:
         - env_config # one variable per key in .env.example
+      vars:
+        APP_STORE_APPLE_ID: 6845422061
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.softonix.flutter-guidelines
     triggering:
       events:
         - tag
@@ -38,16 +45,29 @@ workflows:
           fi
           VERSION="${BASH_REMATCH[1]}"
           echo "VERSION=$VERSION" >> "$CM_ENV"
-          echo "Building $VERSION ($BUILD_NUMBER)"
-      - name: Get packages
-        script: flutter pub get
-      - name: Build unsigned iOS app
+      - name: Get build number from Test Flight
         script: |
           set -euo pipefail
-          flutter build ios --release --no-codesign \
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" \
+            --pre-release-version="$VERSION" || echo 0)
+          echo "BUILD_NR=$((LATEST + 1))" >> "$CM_ENV"
+          echo "Building $VERSION ($((LATEST + 1)))"
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Get packages
+        script: flutter pub get
+      - name: Build signed IPA
+        script: |
+          set -euo pipefail
+          flutter build ipa --release \
             --build-name="$VERSION" \
-            --build-number="$BUILD_NUMBER" \
+            --build-number="$BUILD_NR" \
+            --export-options-plist=/Users/builder/export_options.plist \
             --dart-define-from-file=.env
     artifacts:
-      - build/ios/iphoneos/*.app
+      - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_app_store: false
