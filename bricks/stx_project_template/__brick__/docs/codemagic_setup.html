@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codemagic setup guide</title>
+<meta name="claude:search" content="A step-by-step checklist for everything to set up before the first Codemagic build of a Flutter app: Apple Developer and App Store Connect, Google Play Console and a service account, signing files, and the Codemagic app, groups and variables. Shown as a route map of three lanes (Apple, Google, Codemagic) followed by tickable steps with copyable commands. Also called a CI/CD onboarding runbook or release pipeline prerequisites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical runbook for colleagues, dense and calm
+   IDEA a survey map: three routes (Apple, Google, Codemagic) meeting at the first tag build
+   PICTURE the route map itself, each station naming what it produces and where it goes in codemagic.yaml
+   COLOUR land ground, ink, sea for the Apple lane, contour brown for Google, magenta for Codemagic and the finish
+   TYPE Overpass 800 display + Overpass text, Overpass Mono for names and code
+   LAYOUT title and finding across the top, map full width beneath; on a phone the lanes stack */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--soft:light-dark(#4a5a62,#a9bcc3);--sea:light-dark(#bfe3ee,#173a4a);--seaInk:light-dark(#0d5a78,#8fd0e6);--brown:light-dark(#a8551b,#e39a62);--brownBg:light-dark(#f4e3d3,#3a2616);--mag:light-dark(#d6127e,#ff5cad);--magBg:light-dark(#fbe0ee,#3d1028);--rule:light-dark(#d9d8c8,#244050);--panel:light-dark(#ffffff,#122631);--code:light-dark(#eef0e6,#0a1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:18px;margin:28px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--soft);max-width:68ch}
+a{color:inherit;text-decoration-color:var(--mag);text-underline-offset:3px}
+code,.mono{font-family:"Overpass Mono",ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.top{background:var(--sea)}
+.top .lede{color:var(--ink)}
+.prog{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;font-size:15px}
+.bar{flex:1 1 220px;height:10px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.lane{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 10px}
+.lane h3{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+.lane h3 b{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:9px;top:10px;bottom:22px;width:4px;border-radius:2px;background:var(--c)}
+.stops li{position:relative;padding:0 0 14px 34px}
+.stops li::before{content:"";position:absolute;left:2px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--panel);border:4px solid var(--c)}
+.stops li.done::before{background:var(--c)}
+.stops a{font-weight:600;text-decoration:none}
+.stops a:hover{text-decoration:underline}
+.stops span{display:block;font-size:14px;color:var(--soft)}
+.a{--c:var(--seaInk)}.g{--c:var(--brown)}.c{--c:var(--mag)}
+.finish{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--magBg);border:2px solid var(--mag);border-radius:10px;padding:14px 18px;font-weight:600}
+.finish code{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.sec{border-top:1px solid var(--rule)}
+.sec.alt{background:color-mix(in srgb,var(--sea) 35%,var(--bg))}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;margin-bottom:8px;background:var(--bg2);color:var(--c)}
+.a .tag{--bg2:var(--sea)}.g .tag{--bg2:var(--brownBg)}.c .tag{--bg2:var(--magBg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px dashed var(--rule)}
+.step:last-child{border-bottom:0}
+.step input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--mag);cursor:pointer}
+.step label{font-weight:600;font-size:17px;cursor:pointer}
+.step .body{grid-column:2}
+.step ol,.step ul{margin:4px 0 8px;padding-left:20px}
+.step li{margin:3px 0}
+.step.done label{text-decoration:line-through;text-decoration-color:var(--soft)}
+.out{font-size:14px;border-left:4px solid var(--c);padding:6px 12px;background:var(--panel);margin:8px 0;border-radius:0 6px 6px 0}
+.warn{border-left-color:var(--brown)}
+.cmd{position:relative;margin:8px 0}
+.cmd pre{margin:0;background:var(--code);border:1px solid var(--rule);border-radius:6px;padding:12px 84px 12px 14px;overflow-x:auto;font:14px/1.5 "Overpass Mono",ui-monospace,monospace}
+.cmd button{position:absolute;top:6px;right:6px;font:600 13px Overpass,sans-serif;min-height:32px;padding:4px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer}
+.cmd button:focus-visible,.step input:focus-visible,.reset:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.reset{font:600 14px Overpass,sans-serif;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.nav{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;font-size:15px;padding-block:10px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft);text-align:left}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Codemagic setup: everything before the first build</h1>
+    <p class="lede">Twelve one-time steps across Apple, Google and Codemagic. Each one produces a key, file or ID that <code>codemagic.yaml</code> refers to by name. When all three routes are done, pushing a <code>v1.0.0-prod</code> tag builds both apps and sends them to TestFlight and Play internal testing.</p>
+    <div class="prog"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span id="progText">0 of 12 done</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
+
+    <div class="map" id="map">
+      <div class="lane a"><h3><b></b>Apple</h3><ol class="stops">
+        <li data-s="a1"><a href="#a1">Apple Developer Program</a><span>paid membership, Admin role</span></li>
+        <li data-s="a2"><a href="#a2">Register bundle ID</a><span>ios_signing.bundle_identifier</span></li>
+        <li data-s="a3"><a href="#a3">Create App Store Connect app</a><span>APP_STORE_APPLE_ID</span></li>
+        <li data-s="a4"><a href="#a4">App Store Connect API key</a><span>.p8, Key ID, Issuer ID</span></li>
+      </ol></div>
+      <div class="lane g"><h3><b></b>Google</h3><ol class="stops">
+        <li data-s="g1"><a href="#g1">Upload keystore</a><span>.jks, alias, passwords</span></li>
+        <li data-s="g2"><a href="#g2">Create Play Console app</a><span>PACKAGE_NAME</span></li>
+        <li data-s="g3"><a href="#g3">Service account + JSON key</a><span>GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS</span></li>
+        <li data-s="g4"><a href="#g4">First AAB uploaded by hand</a><span>built by android-aab-only-workflow</span></li>
+      </ol></div>
+      <div class="lane c"><h3><b></b>Codemagic</h3><ol class="stops">
+        <li data-s="c1"><a href="#c1">Add the app from Git</a><span>reads codemagic.yaml, tag webhook</span></li>
+        <li data-s="c2"><a href="#c2">Developer Portal integration</a><span>integrations.app_store_connect</span></li>
+        <li data-s="c3"><a href="#c3">Code signing identities</a><span>iOS cert + profile, Android keystore</span></li>
+        <li data-s="c4"><a href="#c4">Variable groups</a><span>prod, google_play_credentials</span></li>
+      </ol></div>
+      <div class="finish">Then: <code>git tag v1.0.0-prod &amp;&amp; git push origin v1.0.0-prod</code> <span>builds IOS and Android workflows</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav band" style="padding-block:10px" aria-label="Sections"><a href="#names">Names that must match</a><a href="#apple">Apple</a><a href="#google">Google</a><a href="#codemagic">Codemagic</a><a href="#release">First release</a><a href="#trouble">Troubleshooting</a></nav>
+
+<section class="band sec" id="names"><div class="wrap">
+  <h2>Names that must match</h2>
+  <p>The yaml never holds a secret. It points at things you create below by their name. Values in angle brackets are placeholders in <code>codemagic.yaml</code>: replace them with your app's and keep both sides identical. The other names are suggestions; change them on both sides if you like.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Created in</th><th>Thing</th><th>Name in this repo</th><th>Used in codemagic.yaml</th></tr></thead>
+    <tbody>
+      <tr><td>Apple Developer</td><td>iOS bundle ID</td><td class="mono">&lt;BUNDLE_ID&gt;</td><td class="mono">ios_signing.bundle_identifier</td></tr>
+      <tr><td>App Store Connect</td><td>App's numeric Apple ID</td><td class="mono">&lt;APP_STORE_APPLE_ID&gt;</td><td class="mono">vars.APP_STORE_APPLE_ID</td></tr>
+      <tr><td>Codemagic team integrations</td><td>App Store Connect API key</td><td class="mono">{{project_name}}_asc</td><td class="mono">integrations.app_store_connect</td></tr>
+      <tr><td>Play Console</td><td>Android application ID</td><td class="mono">&lt;PACKAGE_NAME&gt;</td><td class="mono">vars.PACKAGE_NAME</td></tr>
+      <tr><td>Codemagic code signing</td><td>Android upload keystore</td><td class="mono">{{project_name}}_upload</td><td class="mono">android_signing</td></tr>
+      <tr><td>Codemagic variables</td><td>Base64 of .env.prod</td><td class="mono">prod / ENV_FILE</td><td class="mono">groups: prod</td></tr>
+      <tr><td>Codemagic variables</td><td>Service account JSON</td><td class="mono">google_play_credentials / GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS</td><td class="mono">google_play.credentials</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">The iOS and Android IDs differ on purpose: Apple allows hyphens, Android allows underscores. They come from <code>ios/Runner.xcodeproj</code> (<code>PRODUCT_BUNDLE_IDENTIFIER</code>) and <code>android/app/build.gradle.kts</code> (<code>applicationId</code>).</p>
+</div></section>
+
+<section class="band sec alt a" id="apple"><div class="wrap">
+  <span class="tag">Apple</span>
+  <h2>Apple: an app record and an API key</h2>
+  <p>Codemagic talks to Apple only through the API key. With it, it reads the latest TestFlight build number, fetches signing files and uploads the IPA.</p>
+  <div class="cols"><div>
+    <div class="step" id="a1"><input type="checkbox" id="ck-a1" data-s="a1"><label for="ck-a1">Join the Apple Developer Program</label><div class="body">
+      <p>Enrol at <a href="https://developer.apple.com/programs/enroll/">developer.apple.com/programs</a> (paid yearly). An organisation needs a D-U-N-S number. The person doing the steps below needs the <b>Account Holder</b> or <b>Admin</b> role.</p></div></div>
+    <div class="step" id="a2"><input type="checkbox" id="ck-a2" data-s="a2"><label for="ck-a2">Register the bundle ID</label><div class="body">
+      <ol><li><a href="https://developer.apple.com/account/resources/identifiers/list">Certificates, Identifiers &amp; Profiles → Identifiers</a> → <b>+</b> → App IDs → App.</li>
+      <li>Explicit bundle ID: the value of <code>PRODUCT_BUNDLE_IDENTIFIER</code>.</li>
+      <li>Tick the capabilities the app uses (Push Notifications, Sign in with Apple, ...). Changing them later means a new provisioning profile.</li></ol></div></div>
+  </div><div>
+    <div class="step" id="a3"><input type="checkbox" id="ck-a3" data-s="a3"><label for="ck-a3">Create the app in App Store Connect</label><div class="body">
+      <ol><li><a href="https://appstoreconnect.apple.com/apps">App Store Connect → Apps</a> → <b>+</b> → New App: iOS, name, primary language, the bundle ID from the last step, any SKU.</li>
+      <li>Open the app → App Information → <b>Apple ID</b> (a number).</li></ol>
+      <div class="out">Goes in: <code>vars.APP_STORE_APPLE_ID</code> of the iOS workflow.</div></div></div>
+    <div class="step" id="a4"><input type="checkbox" id="ck-a4" data-s="a4"><label for="ck-a4">Generate an App Store Connect API key</label><div class="body">
+      <ol><li><a href="https://appstoreconnect.apple.com/access/integrations/api">Users and Access → Integrations → App Store Connect API</a> → Team Keys. The first time, the Account Holder must request access.</li>
+      <li><b>+</b> → name it (e.g. <i>Codemagic</i>), access <b>App Manager</b>.</li>
+      <li>Download the <code>.p8</code>. Apple lets you download it only once: store it in the team password manager.</li>
+      <li>Copy the <b>Key ID</b> (row) and <b>Issuer ID</b> (top of the page).</li></ol>
+      <div class="out">Used in Codemagic step <a href="#c2">Developer Portal integration</a>. One key serves every app of the team.</div></div></div>
+  </div></div>
+</div></section>
+
+<section class="band sec g" id="google"><div class="wrap">
+  <span class="tag">Google</span>
+  <h2>Google: a signed first upload and a service account</h2>
+  <p>Google Play's API can't create an app's first release, and Codemagic reads the latest versionCode before building. So the first AAB is built on Codemagic without publishing and uploaded by hand; after that Codemagic uploads every build.</p>
+  <div class="cols"><div>
+    <div class="step" id="g1"><input type="checkbox" id="ck-g1" data-s="g1"><label for="ck-g1">Create the upload keystore</label><div class="body">
+      <p>Once per app. Play App Signing keeps the real signing key at Google; this keystore only proves uploads come from you.</p>
+      <div class="cmd"><pre>keytool -genkey -v -keystore upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 -alias upload</pre><button type="button">Copy</button></div>
+      <p>Save the <code>.jks</code>, keystore password, alias and key password in the team password manager. Never commit them: CI writes <code>android/key.properties</code> itself.</p>
+      <div class="out">Used in Codemagic step <a href="#c3">Code signing identities</a>.</div></div></div>
+    <div class="step" id="g2"><input type="checkbox" id="ck-g2" data-s="g2"><label for="ck-g2">Create the app in Play Console</label><div class="body">
+      <ol><li>A <a href="https://play.google.com/console/signup">Play Console developer account</a> (one-time fee; new personal accounts must run a closed test before production).</li>
+      <li>All apps → <b>Create app</b>: name, default language, app or game, free or paid, accept declarations.</li>
+      <li>Internal testing → Testers: create an email list so builds reach someone.</li></ol>
+      <div class="out">The package name is fixed by the first upload and must equal <code>applicationId</code> / <code>vars.PACKAGE_NAME</code>.</div></div></div>
+  </div><div>
+    <div class="step" id="g3"><input type="checkbox" id="ck-g3" data-s="g3"><label for="ck-g3">Create a service account with a JSON key</label><div class="body">
+      <ol><li><a href="https://console.cloud.google.com/">Google Cloud console</a>: pick or create a project, then APIs &amp; Services → enable <b>Google Play Android Developer API</b>.</li>
+      <li>IAM &amp; Admin → Service Accounts → <b>Create</b>. No Cloud roles needed.</li>
+      <li>Open it → Keys → Add key → JSON. The file downloads once: store it safely.</li>
+      <li>Play Console → <b>Users and permissions</b> → Invite new users → the service account email → App permissions → add the app with <i>View app information</i> and <i>Release apps to testing tracks</i> (add <i>Release to production</i> only if CI should).</li></ol>
+      <div class="out warn">New permissions can take up to a day to work. Until then the API answers 403.</div></div></div>
+    <div class="step" id="g4"><input type="checkbox" id="ck-g4" data-s="g4"><label for="ck-g4">Upload the first AAB by hand</label><div class="body">
+      <p>Build it on Codemagic with <code>android-aab-only-workflow</code>: it signs with the stored keystore and doesn't publish. Do this after the Codemagic steps <a href="#c1">app</a>, <a href="#c3">keystore</a> and <a href="#c4"><code>prod</code> group</a>.</p>
+      <ol><li>In <code>codemagic.yaml</code>, uncomment <code>android-aab-only-workflow</code> and push it.</li>
+      <li>Codemagic → the app → <b>Start new build</b> → workflow <i>Android (Only AAB)</i>. It has no triggering, so tags never start it.</li>
+      <li>Download the <code>.aab</code> from the build's Artifacts (built with versionCode 1).</li>
+      <li>Play Console → Testing → Internal testing → Create new release → upload it → Save. Rolling it out is optional; the upload is what Codemagic needs.</li>
+      <li>Comment the workflow out again, or leave it for builds you want to upload yourself (raise <code>--build-number</code> each time).</li></ol></div></div>
+  </div></div>
+</div></section>
+
+<section class="band sec alt c" id="codemagic"><div class="wrap">
+  <span class="tag">Codemagic</span>
+  <h2>Codemagic: connect the repo and store the names</h2>
+  <p>Signing files and the API key live at team level and can serve many apps. Variable groups live on the app.</p>
+  <div class="cols"><div>
+    <div class="step" id="c1"><input type="checkbox" id="ck-c1" data-s="c1"><label for="ck-c1">Add the app from Git</label><div class="body">
+      <ol><li><a href="https://codemagic.io/apps">codemagic.io/apps</a> → <b>Add application</b> → connect GitHub, GitLab or Bitbucket → pick the repository → Flutter App.</li>
+      <li>Choose <b>codemagic.yaml</b> as configuration. Codemagic reads it from the branch or tag being built.</li>
+      <li>Check the app's Webhooks tab shows a webhook: tag builds don't start without it (the GitHub App adds it for you).</li></ol></div></div>
+    <div class="step" id="c2"><input type="checkbox" id="ck-c2" data-s="c2"><label for="ck-c2">Add the API key to the Developer Portal integration</label><div class="body">
+      <p>Team settings → Team integrations → <b>Developer Portal</b> → Manage keys → Add key:</p>
+      <ul><li>App Store Connect API key name: <code>{{project_name}}_asc</code></li><li>Issuer ID, Key ID, and the <code>.p8</code> file</li></ul>
+      <div class="out">The name must equal <code>integrations.app_store_connect</code>.</div></div></div>
+  </div><div>
+    <div class="step" id="c3"><input type="checkbox" id="ck-c3" data-s="c3"><label for="ck-c3">Upload the signing identities</label><div class="body">
+      <p>Team settings → codemagic.yaml settings → <b>Code signing identities</b>:</p>
+      <ol><li><b>iOS certificates</b> → Generate certificate (Apple Distribution) with the key from the last step, or upload a <code>.p12</code> exported from Keychain. Download the generated one as a backup: Apple caps distribution certificates per team.</li>
+      <li>In the <a href="https://developer.apple.com/account/resources/profiles/list">Apple portal → Profiles</a> → <b>+</b> → App Store Connect → the bundle ID → that certificate.</li>
+      <li><b>iOS provisioning profiles</b> → Fetch profiles → pick the App Store profile for the bundle ID.</li>
+      <li><b>Android keystores</b> → upload the <code>.jks</code>, enter keystore password, alias and key password, reference name <code>{{project_name}}_upload</code>.</li></ol>
+      <div class="out">The iOS workflow finds the certificate and profile by <code>distribution_type: app_store</code> + <code>bundle_identifier</code>; <code>xcode-project use-profiles</code> writes the export options. The Android workflow gets the keystore as <code>CM_KEYSTORE_*</code> variables.</div></div></div>
+    <div class="step" id="c4"><input type="checkbox" id="ck-c4" data-s="c4"><label for="ck-c4">Create the variable groups</label><div class="body">
+      <p>App → <b>Environment variables</b>. Tick <i>Secure</i> on both.</p>
+      <ul><li>Group <code>prod</code>, variable <code>ENV_FILE</code> = the whole <code>.env.prod</code>, base64-encoded:</li></ul>
+      <div class="cmd"><pre>base64 -i .env.prod | pbcopy</pre><button type="button">Copy</button></div>
+      <ul><li>Group <code>google_play_credentials</code>, variable <code>GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS</code> = the full contents of the service account JSON.</li></ul>
+      <div class="out">The build fails early if <code>ENV_FILE</code> lacks any key from <code>.env.example</code>. Dart-defines end up readable in the app binary: no secrets in <code>.env.prod</code>.</div></div></div>
+  </div></div>
+</div></section>
+
+<section class="band sec" id="release"><div class="wrap">
+  <h2>First release</h2>
+  <p>Workflows start on tags: <code>vX.Y.Z-prod</code> builds both platforms, <code>vX.Y.Z-ios-prod</code> or <code>vX.Y.Z-android-prod</code> only one. A plain <code>vX.Y.Z</code> starts nothing. The part before the first <code>-</code> is the version name; build numbers are the store's latest plus one (TestFlight starts at 1 by itself).</p>
+  <div class="cmd"><pre>git tag v1.0.0-prod
+git push origin v1.0.0-prod</pre><button type="button">Copy</button></div>
+  <p>Only one platform, e.g. an iOS-only fix: <code>git tag v1.0.1-ios-prod &amp;&amp; git push origin v1.0.1-ios-prod</code>.</p>
+  <p>A build started by hand from the Codemagic UI takes the version from the newest <code>vX.Y.Z-*</code> tag in the repo, or from <code>pubspec.yaml</code> if there is none. Symbol files for obfuscated builds are kept as artifacts (<code>build/symbols/**</code>): upload them to your crash reporter to read stack traces.</p>
+</div></section>
+
+<section class="band sec alt" id="trouble"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
+    <tbody>
+      <tr><td>"No build found in Play. Upload the first one by hand."</td><td>Step <a href="#g4">First AAB</a> not done, or the service account can't see the app yet.</td></tr>
+      <tr><td>Play upload: "Only releases with status draft may be created on draft app"</td><td>The app has never been rolled out. Add <code>submit_as_draft: true</code> under <code>google_play</code> until the first release is live.</td></tr>
+      <tr><td>Play API 403 / "caller does not have permission"</td><td>Permissions for the service account not granted on this app, or still propagating (up to a day).</td></tr>
+      <tr><td>"No matching profiles found for bundle identifier"</td><td>No App Store profile uploaded or fetched for that exact bundle ID, or it was made with a different certificate than the one in Codemagic.</td></tr>
+      <tr><td>"ENV_FILE missing or empty in group prod"</td><td>Group not named <code>prod</code>, variable misspelt, or the workflow doesn't list the group.</td></tr>
+      <tr><td>Push of a tag starts nothing</td><td>Webhook missing (app → Webhooks) or the tag isn't <code>vX.Y.Z-prod</code>, <code>vX.Y.Z-ios-prod</code> or <code>vX.Y.Z-android-prod</code> (a plain <code>vX.Y.Z</code> starts nothing).</td></tr>
+      <tr><td>TestFlight build stuck in "Missing Compliance"</td><td>Set <code>ITSAppUsesNonExemptEncryption</code> in <code>ios/Runner/Info.plist</code> (already present in this repo).</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+  const KEY='codemagic-setup-ticks';
+  const ids=[...document.querySelectorAll('.step input')].map(i=>i.dataset.s);
+  let ticks={};
+  try{ticks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ticks={}}
+  const render=()=>{
+    let n=0;
+    for(const id of ids){
+      const on=!!ticks[id];if(on)n++;
+      const box=document.getElementById('ck-'+id);box.checked=on;
+      box.closest('.step').classList.toggle('done',on);
+      document.querySelector('.stops li[data-s="'+id+'"]').classList.toggle('done',on);
+    }
+    document.getElementById('progText').textContent=n+' of '+ids.length+' done';
+    document.getElementById('barFill').style.width=(n/ids.length*100)+'%';
+  };
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+  document.addEventListener('change',e=>{const s=e.target.dataset&&e.target.dataset.s;if(!s)return;ticks[s]=e.target.checked;save();render()});
+  document.getElementById('reset').addEventListener('click',()=>{ticks={};save();render()});
+  for(const b of document.querySelectorAll('.cmd button')){
+    b.addEventListener('click',async()=>{
+      const t=b.previousElementSibling.textContent;
+      try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select text'}
+      setTimeout(()=>{b.textContent='Copy'},1500);
+    });
+  }
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+definitions:
+  # Tags: v1.2.3-prod builds both platforms, v1.2.3-ios-prod / v1.2.3-android-prod only one.
+  # Each workflow's triggering lists this shared pattern plus its own platform pattern.
+  # "+([0-9])" matches digits only, so "-prod" never matches "v1.2.3-ios-prod".
+  prod_shared_tag: &prod_shared_tag
+    pattern: "v+([0-9]).+([0-9]).+([0-9])-prod" # both platforms
+    include: true
+  # Build notifications: uncomment here and the "<<: *notify" lines under publishing
+  # notify: &notify
+  #   email:
+  #     recipients:
+  #       - team@example.com
+  #     notify:
+  #       success: true
+  #       failure: true
+  scripts:
+    - &write_env
+      name: Write .env
+      script: |
+        set -euo pipefail
+        # .env from ENV_FILE (secret in group prod): the whole file base64-encoded, e.g. `base64 -i .env.prod | pbcopy`
+        [ -n "${ENV_FILE:-}" ] || { echo "ENV_FILE missing or empty in group prod"; exit 1; }
+        printf '%s' "$ENV_FILE" | base64 --decode | tr -d '\r' > .env
+        missing=""
+        for key in $(grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env.example); do
+          grep -qE "^${key}=.+" .env || missing="$missing $key"
+        done
+        [ -z "$missing" ] || { echo "Missing or empty in ENV_FILE:$missing"; exit 1; }
+    - &resolve_version
+      name: Resolve version
+      script: |
+        set -euo pipefail
+        # 1. tag that triggered the build (suffix after "-" dropped), 2. newest vX.Y.Z-* tag in repo, 3. pubspec.yaml
+        TAG="${CM_TAG:-}"
+        if [ -z "$TAG" ]; then
+          git fetch --tags --force --quiet || true
+          TAG=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+)*$' | head -n 1 || true)
+        fi
+        if [ -n "$TAG" ]; then
+          SOURCE="tag $TAG"
+          VERSION="${TAG#v}"
+          VERSION="${VERSION%%-*}"
+        else
+          SOURCE="pubspec.yaml"
+          VERSION=$(sed -nE 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/p' pubspec.yaml)
+        fi
+        if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "Bad version '$VERSION' from $SOURCE (want X.Y.Z)"; exit 1
+        fi
+        echo "VERSION=$VERSION" >> "$CM_ENV"
+        echo "Version $VERSION (from $SOURCE)"
+    - &get_packages
+      name: Get packages
+      script: flutter pub get
+
+workflows:
+  ios-workflow:
+    name: IOS
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: flutter_guidelines_asc
+    environment:
+      flutter: fvm
+      xcode: "27.3"
+      groups:
+        - prod # ENV_FILE: base64
+      vars:
+        APP_STORE_APPLE_ID: 6845422061
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.softonix.flutter-guidelines
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *prod_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-ios-prod" # this platform only
+          include: true
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+    scripts:
+      - *write_env
+      - *resolve_version
+      - name: Get build number from TestFlight
+        script: |
+          set -euo pipefail
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" \
+            --pre-release-version="$VERSION")
+          LATEST="${LATEST:-0}"
+          echo "BUILD_NR=$((LATEST + 1))" >> "$CM_ENV"
+          echo "Building $VERSION ($((LATEST + 1)))"
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - *get_packages
+      - name: Build signed IPA
+        script: |
+          set -euo pipefail
+          flutter build ipa --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/ios \
+            --build-name="$VERSION" \
+            --build-number="$BUILD_NR" \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define-from-file=.env
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - build/symbols/**
+    publishing:
+      # <<: *notify
+      app_store_connect:
+        auth: integration
+        submit_to_app_store: false
+  android-workflow:
+    name: Android
+    instance_type: mac_mini_m2
+    environment:
+      flutter: fvm
+      groups:
+        - prod
+        - google_play_credentials
+      vars:
+        PACKAGE_NAME: com.softonix.flutter_guidelines
+      android_signing:
+        - flutter_guidelines_upload
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *prod_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-android-prod" # this platform only
+          include: true
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/.gradle/caches
+    scripts:
+      - *write_env
+      - *resolve_version
+      - name: Set up key.properties
+        script: |
+          set -euo pipefail
+          cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          EOF
+      - name: Get versionCode from Google Play
+        script: |
+          set -euo pipefail
+          ERR_LOG=$(mktemp)
+          if ! LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>"$ERR_LOG"); then
+            cat "$ERR_LOG" >&2
+            if grep -q "Version code info is missing" "$ERR_LOG"; then
+              echo "No build found in Play. Upload the first one by hand."
+            fi
+            exit 1
+          fi
+          echo "VERSION_CODE=$((LATEST + 1))" >> "$CM_ENV"
+          echo "Building $VERSION ($((LATEST + 1)))"
+      - *get_packages
+      - name: Build signed AAB
+        script: |
+          set -euo pipefail
+          flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/android \
+            --build-name="$VERSION" \
+            --build-number="$VERSION_CODE" \
+            --dart-define-from-file=.env
+    artifacts:
+      - build/**/outputs/**/*.aab
+      - build/**/outputs/**/mapping.txt
+      - build/symbols/**
+    publishing:
+      # <<: *notify
+      google_play:
+        credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+  # Workflow that builds the AAB without uploading it to Google Play.
+  # The first build of a new app must be uploaded to Google Play by hand:
+  # uncomment, start it from the Codemagic UI, download the AAB from the build's artifacts
+  # and upload it in Play Console. It has no triggering, so tags don't start it.
+  # android-aab-only-workflow:
+  #   name: Android (Only AAB)
+  #   instance_type: mac_mini_m2
+  #   environment:
+  #     flutter: fvm
+  #     groups:
+  #       - prod
+  #     android_signing:
+  #       - flutter_guidelines_upload
+  #   cache:
+  #     cache_paths:
+  #       - $HOME/.pub-cache
+  #       - $HOME/.gradle/caches
+  #   scripts:
+  #     - *write_env
+  #     - *resolve_version
+  #     - name: Set up key.properties
+  #       script: |
+  #         set -euo pipefail
+  #         cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+  #         storePassword=$CM_KEYSTORE_PASSWORD
+  #         keyPassword=$CM_KEY_PASSWORD
+  #         keyAlias=$CM_KEY_ALIAS
+  #         storeFile=$CM_KEYSTORE_PATH
+  #         EOF
+  #     - *get_packages
+  #     - name: Build signed AAB
+  #       script: |
+  #         set -euo pipefail
+  #         flutter build appbundle --release \
+  #           --obfuscate \
+  #           --split-debug-info=build/symbols/android \
+  #           --build-name="$VERSION" \
+  #           --build-number=1 \
+  #           --dart-define-from-file=.env
+  #   artifacts:
+  #     - build/**/outputs/**/*.aab
+  #     - build/**/outputs/**/mapping.txt
+  #     - build/symbols/**
