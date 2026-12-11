@@ -215,6 +215,23 @@ After adding a new `@RoutePage()` screen, register it in `lib/presentation/route
 
 Abstract `Logger` interface (`lib/core/logger/logger.dart`) with methods: `init`, `registerUser`, `log`, `logInfo`, `logWarning`, `logError`. `MultiLogger` (`lib/data/services/logger/`) fans out to multiple implementations. `ConsoleLogger` is added only when `config.enableConsoleLogs` is true (debug builds). Add new loggers (e.g., Crashlytics) to the `MultiLogger` list in `_initializeLogger()`.
 
+## Obfuscation
+
+Release builds in `codemagic.yaml` use `--obfuscate --split-debug-info=build/symbols/<platform>`: class, method and field names in the binary are renamed (`PostsBloc` → `xY`) and differ from build to build. Debug builds and `flutter run` are not obfuscated, so these bugs show only in CI/store builds. Test risky changes with `flutter build ... --release --obfuscate --split-debug-info=build/symbols`.
+
+Never let behaviour depend on a Dart identifier's name:
+- No `runtimeType.toString()`, `'$runtimeType'`, `T.toString()` or `SomeClass.toString()` in logic: not as storage/cache/`Map` keys, `switch`/`==` against strings, analytics event or screen names, `ValueKey`s, JSON `type` discriminators, route names, or text shown to users. A persisted key built from a type name breaks on the next release (data looks lost). Use explicit string constants instead (auto_route's generated `Route.name`, freezed/json_serializable and injectable already use literals and are safe).
+- Logging `runtimeType` (e.g. `SimpleBlocObserver`) is allowed but prints obfuscated names in release; don't rely on it to diagnose crashes.
+- Enums: use `.name` (a string literal, survives) for persistence and wire values, never `toString()`, and never parse a class name.
+- Exceptions: every `AppException`/`ApiException` subclass carries a `message`; never show or persist `e.toString()` of a class without its own `toString` (it prints `Instance of 'xY'`), and never branch on `e.runtimeType.toString()`; use `is`/`switch` on types.
+- No `Symbol`s (`#name`), `noSuchMethod` forwarding or parsing of `StackTrace` frame/function names.
+- Dart functions called from native code (background isolates, push message background handlers, workmanager / alarm callbacks, `PluginUtilities.getCallbackHandle`) must be top-level or static and annotated `@pragma('vm:entry-point')`.
+- Never commit, delete or skip the build's `build/symbols/**` (and Android `mapping.txt`): without them stack traces from that release can't be decoded. They're kept as Codemagic artifacts.
+
+## Crash reporting / analytics
+
+Release builds are obfuscated: when adding a crash reporter (Sentry, Crashlytics, etc.), don't stop at SDK init. Each CI build must also upload its debug symbols (and obfuscation map / `mapping.txt` / dSYMs where the tool supports them), or reports will be unreadable.
+
 ## Code Style
 
 `use_primary_constructors` is enabled (root, `api_client`, `app_api` and `stx_repository`). Write classes like:
