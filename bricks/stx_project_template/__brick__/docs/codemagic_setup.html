@@ -87,7 +87,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 <header class="band top">
   <div class="wrap">
     <h1>Codemagic setup: everything before the first build</h1>
-    <p class="lede">Twelve one-time steps across Apple, Google and Codemagic. Each one produces a key, file or ID that <code>codemagic.yaml</code> refers to by name. When all three routes are done, pushing a <code>v1.0.0</code> tag builds both apps and sends them to TestFlight and Play internal testing.</p>
+    <p class="lede">Twelve one-time steps across Apple, Google and Codemagic. Each one produces a key, file or ID that <code>codemagic.yaml</code> refers to by name. When all three routes are done, pushing a <code>v1.0.0-prod</code> tag builds both apps and sends them to TestFlight and Play internal testing.</p>
     <div class="prog"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span id="progText">0 of 12 done</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
 
     <div class="map" id="map">
@@ -109,7 +109,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
         <li data-s="c3"><a href="#c3">Code signing identities</a><span>iOS cert + profile, Android keystore</span></li>
         <li data-s="c4"><a href="#c4">Variable groups</a><span>prod, google_play_credentials</span></li>
       </ol></div>
-      <div class="finish">Then: <code>git tag v1.0.0 &amp;&amp; git push origin v1.0.0</code> <span>builds IOS and Android workflows</span></div>
+      <div class="finish">Then: <code>git tag v1.0.0-prod &amp;&amp; git push origin v1.0.0-prod</code> <span>builds IOS and Android workflows</span></div>
     </div>
   </div>
 </header>
@@ -224,10 +224,11 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 
 <section class="band sec" id="release"><div class="wrap">
   <h2>First release</h2>
-  <p>Workflows start on tags matching <code>v*.*.*</code>. The tag is the version name; build numbers are the store's latest plus one (TestFlight starts at 1 by itself).</p>
-  <div class="cmd"><pre>git tag v1.0.0
-git push origin v1.0.0</pre><button type="button">Copy</button></div>
-  <p>A build started by hand from the Codemagic UI takes the version from the newest <code>vX.Y.Z</code> tag in the repo, or from <code>pubspec.yaml</code> if there is none. Symbol files for obfuscated builds are kept as artifacts (<code>build/symbols/**</code>): upload them to your crash reporter to read stack traces.</p>
+  <p>Workflows start on tags: <code>vX.Y.Z-prod</code> builds both platforms, <code>vX.Y.Z-ios-prod</code> or <code>vX.Y.Z-android-prod</code> only one. A plain <code>vX.Y.Z</code> starts nothing. The part before the first <code>-</code> is the version name; build numbers are the store's latest plus one (TestFlight starts at 1 by itself).</p>
+  <div class="cmd"><pre>git tag v1.0.0-prod
+git push origin v1.0.0-prod</pre><button type="button">Copy</button></div>
+  <p>Only one platform, e.g. an iOS-only fix: <code>git tag v1.0.1-ios-prod &amp;&amp; git push origin v1.0.1-ios-prod</code>.</p>
+  <p>A build started by hand from the Codemagic UI takes the version from the newest <code>vX.Y.Z-*</code> tag in the repo, or from <code>pubspec.yaml</code> if there is none. Symbol files for obfuscated builds are kept as artifacts (<code>build/symbols/**</code>): upload them to your crash reporter to read stack traces.</p>
 </div></section>
 
 <section class="band sec alt" id="trouble"><div class="wrap">
@@ -240,7 +241,7 @@ git push origin v1.0.0</pre><button type="button">Copy</button></div>
       <tr><td>Play API 403 / "caller does not have permission"</td><td>Permissions for the service account not granted on this app, or still propagating (up to a day).</td></tr>
       <tr><td>"No matching profiles found for bundle identifier"</td><td>No App Store profile uploaded or fetched for that exact bundle ID, or it was made with a different certificate than the one in Codemagic.</td></tr>
       <tr><td>"ENV_FILE missing or empty in group prod"</td><td>Group not named <code>prod</code>, variable misspelt, or the workflow doesn't list the group.</td></tr>
-      <tr><td>Push of a tag starts nothing</td><td>Webhook missing (app → Webhooks) or the tag doesn't match <code>v*.*.*</code>.</td></tr>
+      <tr><td>Push of a tag starts nothing</td><td>Webhook missing (app → Webhooks) or the tag isn't <code>vX.Y.Z-prod</code>, <code>vX.Y.Z-ios-prod</code> or <code>vX.Y.Z-android-prod</code> (a plain <code>vX.Y.Z</code> starts nothing).</td></tr>
       <tr><td>TestFlight build stuck in "Missing Compliance"</td><td>Set <code>ITSAppUsesNonExemptEncryption</code> in <code>ios/Runner/Info.plist</code> (already present in this repo).</td></tr>
     </tbody>
   </table></div>

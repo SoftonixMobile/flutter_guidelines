@@ -85,7 +85,7 @@ Follow the instructions in the reference files you loaded. The general pattern i
 1. **Dart side** (from `general.md`): Create flavor config, entry points, and `--dart-define-from-file` setup
 2. **Android side** (from `android.md`): Configure `productFlavors` in `build.gradle`, resources
 3. **iOS side** (from `ios.md`): Create Xcode schemes, xcconfig files, build settings
-4. **Codemagic** (from `codemagic.md`, only if `codemagic.yaml` exists): one workflow per flavor per platform, env variables in per-flavor groups (`dev`, `prod`), per-flavor tag patterns, `--flavor` / `-t` in build commands
+4. **Codemagic** (from `codemagic.md`, only if `codemagic.yaml` exists): one workflow per flavor per platform, env variables in per-flavor groups (`dev`, `prod`), per-flavor and per-platform tag patterns (`v1.2.3-dev`, `v1.2.3-ios-dev`), `--flavor` / `-t` in build commands
 
 ### 4. Verify
 

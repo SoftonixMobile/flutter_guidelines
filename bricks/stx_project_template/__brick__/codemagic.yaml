@@ -1,12 +1,12 @@
 # Before the first build replace every <...> placeholder below with your
 # app's values. Step by step: docs/codemagic_setup.html.
 definitions:
-  triggering: &tag_triggering
-    events:
-      - tag
-    tag_patterns:
-      - pattern: "v*.*.*"
-        include: true
+  # Tags: v1.2.3-prod builds both platforms, v1.2.3-ios-prod / v1.2.3-android-prod only one.
+  # Each workflow's triggering lists this shared pattern plus its own platform pattern.
+  # "+([0-9])" matches digits only, so "-prod" never matches "v1.2.3-ios-prod".
+  prod_shared_tag: &prod_shared_tag
+    pattern: "v+([0-9]).+([0-9]).+([0-9])-prod" # both platforms
+    include: true
   # Build notifications: uncomment here and the "<<: *notify" lines under publishing
   # notify: &notify
   #   email:
@@ -32,11 +32,11 @@ definitions:
       name: Resolve version
       script: |
         set -euo pipefail
-        # 1. tag that triggered the build (suffix after "-" dropped), 2. latest vX.Y.Z tag in repo, 3. pubspec.yaml
+        # 1. tag that triggered the build (suffix after "-" dropped), 2. newest vX.Y.Z-* tag in repo, 3. pubspec.yaml
         TAG="${CM_TAG:-}"
         if [ -z "$TAG" ]; then
           git fetch --tags --force --quiet || true
-          TAG=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          TAG=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+)*$' | head -n 1 || true)
         fi
         if [ -n "$TAG" ]; then
           SOURCE="tag $TAG"
@@ -75,7 +75,13 @@ workflows:
         # iOS bundle ID: PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj,
         # registered in Apple Developer, e.g. com.company.app-name
         bundle_identifier: <BUNDLE_ID>
-    triggering: *tag_triggering
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *prod_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-ios-prod" # this platform only
+          include: true
     cache:
       cache_paths:
         - $HOME/.pub-cache
@@ -126,7 +132,13 @@ workflows:
         PACKAGE_NAME: <PACKAGE_NAME>
       android_signing:
         - {{project_name}}_upload
-    triggering: *tag_triggering
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *prod_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-android-prod" # this platform only
+          include: true
     cache:
       cache_paths:
         - $HOME/.pub-cache

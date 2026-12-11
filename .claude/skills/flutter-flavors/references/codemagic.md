@@ -16,7 +16,7 @@ Read this only if the project has a `codemagic.yaml` at its root. Do it after th
 - **One workflow per flavor per platform**: `ios-dev`, `ios-prod`, `android-dev`, `android-prod`. Never one workflow that builds several flavors.
 - **Environment variables go in one group per flavor**, named after the flavor: `dev`, `prod` (`staging`, ...). Each group holds the same keys (`ENV_FILE`, and anything else that differs per flavor), so the shared scripts stay identical and only the group changes. A workflow lists only its own flavor's group plus shared groups (e.g. `google_play_credentials`). A project without flavors already keeps its env in a `prod` group: keep it for the prod workflows and add `dev` (and others) next to it. If the group has another name, replace it with `prod` in every workflow.
 - **Per-flavor values that are not secret** go in the workflow's `vars`: `FLAVOR`, `APP_STORE_APPLE_ID`, `PACKAGE_NAME`. `ios_signing.bundle_identifier` must be a literal per workflow.
-- **Each flavor has its own tag pattern**, so one tag never starts every workflow. Default: `vX.Y.Z-<flavor>` for non-prod flavors, plain `vX.Y.Z` for prod (with the `-*` suffixes excluded). The existing `Resolve version` script already drops everything after `-`, so `v1.2.0-dev` builds version `1.2.0`.
+- **Each flavor and platform has its own tag pattern**, so one tag never starts every workflow. `vX.Y.Z-<flavor>` builds that flavor on both platforms, `vX.Y.Z-ios-<flavor>` / `vX.Y.Z-android-<flavor>` on one. Every flavor has a suffix, prod included (`v1.2.3-prod`); a plain `v1.2.3` starts nothing. Each flavor has one shared pattern anchor in `definitions` (`&<flavor>_shared_tag`: `v+([0-9]).+([0-9]).+([0-9])-<flavor>`), and each workflow's `triggering` lists it plus its own platform pattern (`v+([0-9]).+([0-9]).+([0-9])-ios-<flavor>`). Use `+([0-9])`, never `*`: `*` also matches `-`, so `v*.*.*-dev` would match `v1.2.3-android-dev` and start the iOS workflow too. YAML can't merge lists, so `triggering` is written in each workflow; only the shared pattern item is an anchor. The existing `Resolve version` script drops everything after the first `-`, so `v1.2.0-ios-dev` builds version `1.2.0`.
 - **Build numbers are read per app**: each flavor has its own bundle/application ID, so TestFlight and Google Play lookups use that flavor's `APP_STORE_APPLE_ID` / `PACKAGE_NAME`.
 - **Keep shared steps shared**: put the step lists in `definitions` as anchors that use `$FLAVOR`, and point each workflow's `scripts` at them. Do not copy the scripts into every workflow.
 - Extend what is there: keep instance types, Xcode version, caching, publishing, notifications and comments as they are. Change only what flavors require.
@@ -27,14 +27,14 @@ Ask in one AskUserQuestion call, only for values you cannot read from the projec
 
 1. **App Store Apple ID per flavor**: the numeric ID of each App Store Connect app (a dev bundle ID needs its own app record). The current `APP_STORE_APPLE_ID` usually belongs to prod.
 2. **Tag scheme**:
-   - `v1.2.3-dev` → dev, `v1.2.3` → prod (Recommended)
+   - `v1.2.3-dev` / `v1.2.3-prod` → both platforms, `v1.2.3-ios-dev` / `v1.2.3-android-prod` → one platform (Recommended)
    - Other (please specify)
 3. **Store upload for non-prod flavors**: same as prod (TestFlight / Play `internal`) (Recommended), or build artifacts only.
 
 ## Steps
 
 1. Read the whole `codemagic.yaml`. Note the anchors, groups, `vars`, signing references, publishing and any commented-out workflows.
-2. **Triggering**: replace the single tag anchor with one anchor per flavor (`&dev_triggering`, `&prod_triggering`).
+2. **Triggering**: next to `&prod_shared_tag` add one shared pattern anchor per other flavor (`&dev_shared_tag`). Each workflow's inline `triggering` lists its flavor's shared tag plus its own platform pattern (`-ios-dev`, `-android-prod`), as in the Rules.
 3. **Write .env**: keep the script (it decodes `ENV_FILE` and checks every key of `.env.example`), and add a check that the decoded file's `ENV` equals `$FLAVOR`, so a wrong group fails the build early.
 4. **Build steps**: move each platform's step list into `definitions` (`ios_scripts: &ios_scripts`, `android_scripts: &android_scripts`) and change the build commands:
    - add `--flavor="$FLAVOR"` and `-t "lib/main_$FLAVOR.dart"` (skip `-t` if the user chose a single entry point)
@@ -48,24 +48,19 @@ Ask in one AskUserQuestion call, only for values you cannot read from the projec
 
 ## Example: dev + prod
 
-Based on a project whose `codemagic.yaml` had `ios-workflow` and `android-workflow`, a `prod` group with `ENV_FILE`, and the `Resolve version` script. Keep the project's own values (instance type, Xcode, integration names, IDs).
+Based on a project whose `codemagic.yaml` had `ios-workflow` and `android-workflow` (inline `triggering` per workflow: `*prod_shared_tag` plus `-ios-prod` / `-android-prod`), a `prod` group with `ENV_FILE`, and the `Resolve version` script. Keep the project's own values (instance type, Xcode, integration names, IDs).
 
 ```yaml
 definitions:
-  dev_triggering: &dev_triggering
-    events:
-      - tag
-    tag_patterns:
-      - pattern: "v*.*.*-dev"
-        include: true
-  prod_triggering: &prod_triggering
-    events:
-      - tag
-    tag_patterns:
-      - pattern: "v*.*.*"
-        include: true
-      - pattern: "v*.*.*-*"
-        include: false
+  # Tags: v1.2.3-<flavor> builds both platforms, v1.2.3-ios-<flavor> / v1.2.3-android-<flavor> only one.
+  # Each workflow's triggering lists its flavor's shared pattern plus its own platform pattern.
+  # "+([0-9])" matches digits only, so "-dev" never matches "v1.2.3-ios-dev".
+  dev_shared_tag: &dev_shared_tag
+    pattern: "v+([0-9]).+([0-9]).+([0-9])-dev" # both platforms
+    include: true
+  prod_shared_tag: &prod_shared_tag
+    pattern: "v+([0-9]).+([0-9]).+([0-9])-prod" # both platforms
+    include: true
   scripts:
     - &write_env
       name: Write .env
@@ -145,7 +140,13 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.example.app.dev
-    triggering: *dev_triggering
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *dev_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-ios-dev" # this platform only
+          include: true
     cache:
       cache_paths:
         - $HOME/.pub-cache
@@ -170,7 +171,13 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.example.app
-    triggering: *prod_triggering
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *prod_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-ios-prod" # this platform only
+          include: true
   android-dev:
     name: Android Dev
     instance_type: mac_mini_m2
@@ -184,7 +191,13 @@ workflows:
         PACKAGE_NAME: com.example.app.dev
       android_signing:
         - flutter_guidelines_upload
-    triggering: *dev_triggering
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - *dev_shared_tag
+        - pattern: "v+([0-9]).+([0-9]).+([0-9])-android-dev" # this platform only
+          include: true
     cache:
       cache_paths:
         - $HOME/.pub-cache
@@ -200,7 +213,7 @@ workflows:
         track: internal
   android-prod:
     # same as android-dev, with: name Android Prod, group prod, FLAVOR prod,
-    # PACKAGE_NAME com.example.app, triggering *prod_triggering
+    # PACKAGE_NAME com.example.app, triggering: *prod_shared_tag + "-android-prod" pattern
 ```
 
 In the real file, write every workflow out in full: the `# same as` comments above only shorten the example. YAML merge keys (`<<:`) are shallow, so they cannot override one key inside `environment`; don't use them for workflows.
@@ -214,4 +227,4 @@ Tell the user what to do outside the repo:
 1. **Environment variables**: create groups `dev` and `prod` (one per flavor). In each, add `ENV_FILE` (secure) = `base64 -i .env.<flavor>`. Move any other per-flavor variables there. If `prod` already exists, only add `dev`. If the env was in a group with another name, create `prod` with its values and delete the old group.
 2. **iOS**: register each flavor's bundle ID in the Apple Developer portal, create its App Store Connect app (its Apple ID goes in `APP_STORE_APPLE_ID`), and make sure Codemagic can fetch an App Store profile for it (Code signing identities → iOS provisioning profiles, or automatic fetching through the integration).
 3. **Android**: create a Google Play app for each flavor's package, give the service account access to it, and upload its first AAB by hand (the API can't create the first release; the "Get versionCode" step fails until then).
-4. **Releasing**: `git tag v1.2.0-dev && git push origin v1.2.0-dev` builds dev; `git tag v1.2.0 && git push origin v1.2.0` builds prod.
+4. **Releasing**: `git tag v1.2.0-dev && git push origin v1.2.0-dev` builds dev on both platforms; `v1.2.0-prod` builds prod. For one platform add it before the flavor: `v1.2.0-ios-dev`, `v1.2.0-android-prod`. A plain `v1.2.0` starts nothing.
