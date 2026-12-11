@@ -149,3 +149,4 @@ app.*.symbols
 .claude/*
 !.claude/skills/
 !.claude/skills/**
+!.claude/settings.json

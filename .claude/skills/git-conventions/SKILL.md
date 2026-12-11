@@ -31,7 +31,7 @@ Pick the most specific type; `chore` is the fallback.
 - One purpose per commit: split unrelated changes into separate commits. Use a single commit, under the main change's type, when the changes belong together (a feature with its tests and docs) or the user clearly asks for one.
 - Summary: imperative, starts lowercase (keep the casing of identifiers and acronyms), no trailing period, ~50 chars max.
 - Body only when the _why_ isn't obvious from the diff: 1–3 short lines.
-- The message ends at the summary or body. Add no trailers: this overrides the default `Co-Authored-By` line.
+- The message ends at the summary or body. Add no trailers.
 
 ## Branches
 
