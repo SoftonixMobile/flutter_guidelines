@@ -19,6 +19,7 @@ const templateSources = [
   'analysis_options.yaml',
   'assets',
   'build.yaml',
+  'codemagic.yaml',
   'devtools_options.yaml',
   'docs',
   'lib',
@@ -35,6 +36,39 @@ const envNameKey = 'ENV';
 const envNames = ['dev', 'prod'];
 const envTemplateValues = {
   'APP_API_URL': 'https://softonix.org',
+};
+
+/// This repo's own app IDs, swapped for `<...>` placeholders in the brick.
+/// Applied per file before the project name replacement. Each key must occur
+/// exactly once, so the script fails if the source drifts.
+const placeholderReplacements = {
+  'codemagic.yaml': {
+    'definitions:\n':
+        '# Before the first build replace every <...> placeholder below with your\n'
+        "# app's values. Step by step: docs/codemagic_setup.html.\n"
+        'definitions:\n',
+    '        APP_STORE_APPLE_ID: 6845422061\n':
+        "        # App's numeric Apple ID: App Store Connect → the app →\n"
+        '        # App Information → Apple ID, e.g. 1234567890\n'
+        '        APP_STORE_APPLE_ID: <APP_STORE_APPLE_ID>\n',
+    '        bundle_identifier: com.softonix.flutter-guidelines\n':
+        '        # iOS bundle ID: PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj,\n'
+        '        # registered in Apple Developer, e.g. com.company.app-name\n'
+        '        bundle_identifier: <BUNDLE_ID>\n',
+    '        PACKAGE_NAME: com.softonix.flutter_guidelines\n':
+        '        # Android application ID: applicationId in\n'
+        '        # android/app/build.gradle.kts, e.g. com.company.app_name\n'
+        '        PACKAGE_NAME: <PACKAGE_NAME>\n',
+  },
+  'docs/codemagic_setup.html': {
+    "The values here are this template's; replace them with your app's and keep both sides identical.": "Values in angle brackets are placeholders in <code>codemagic.yaml</code>: replace them with your app's and keep both sides identical. The other names are suggestions; change them on both sides if you like.",
+    '<td class="mono">com.softonix.flutter-guidelines</td>':
+        '<td class="mono">&lt;BUNDLE_ID&gt;</td>',
+    '<td class="mono">6845422061</td>':
+        '<td class="mono">&lt;APP_STORE_APPLE_ID&gt;</td>',
+    '<td class="mono">com.softonix.flutter_guidelines</td>':
+        '<td class="mono">&lt;PACKAGE_NAME&gt;</td>',
+  },
 };
 
 const mustacheOpen = '{{';
@@ -95,7 +129,7 @@ void copyToTemplate(String path) {
   final content = tryReadText(target);
   if (content == null) return;
 
-  final converted = toBrickFormat(content);
+  final converted = toBrickFormat(withPlaceholders(path, content));
   if (converted != content) target.writeAsStringSync(converted);
 }
 
@@ -105,6 +139,24 @@ String? tryReadText(File file) {
   } on FormatException {
     return null;
   }
+}
+
+String withPlaceholders(String path, String content) {
+  final replacements = placeholderReplacements[path];
+  if (replacements == null) return content;
+
+  var result = content;
+  for (final MapEntry(key: from, value: to) in replacements.entries) {
+    final count = from.allMatches(result).length;
+    if (count != 1) {
+      fail(
+        '$path: expected "${from.trim()}" once, found $count. '
+        'Update placeholderReplacements.',
+      );
+    }
+    result = result.replaceFirst(from, to);
+  }
+  return result;
 }
 
 String toBrickFormat(String content) {

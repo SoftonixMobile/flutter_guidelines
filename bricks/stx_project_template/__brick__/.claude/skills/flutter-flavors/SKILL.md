@@ -60,7 +60,9 @@ Based on the current project structure, suggest to the user the best approach an
 
 Note: Questions may depend on the current project structure, build id, app name, etc. For example, if the user already has flavor config, ask about existing config and suggest improvements.
 
-Only proceed once all four points are resolved.
+6. **CI (only if `codemagic.yaml` exists):** ask the questions in `references/codemagic.md` → "Ask before editing" (App Store Apple ID per flavor, tag scheme, store upload for non-prod flavors).
+
+Only proceed once all points are resolved.
 
 ### 2. Read the relevant platform reference(s)
 
@@ -72,6 +74,8 @@ Based on the platform scope, read the appropriate reference files **before writi
 | iOS only | `references/general.md` then `references/ios.md` |
 | Both (default) | `references/general.md`, then `references/android.md`, then `references/ios.md` |
 
+If the project has a `codemagic.yaml` at its root, also read `references/codemagic.md` last.
+
 **Read order matters** — the order depends on the user's request. Always start with `general.md` for Dart-side setup, then read platform references in the order the user prioritizes. If no preference is stated, follow the default order above.
 
 ### 3. Execute
@@ -81,6 +85,7 @@ Follow the instructions in the reference files you loaded. The general pattern i
 1. **Dart side** (from `general.md`): Create flavor config, entry points, and `--dart-define-from-file` setup
 2. **Android side** (from `android.md`): Configure `productFlavors` in `build.gradle`, resources
 3. **iOS side** (from `ios.md`): Create Xcode schemes, xcconfig files, build settings
+4. **Codemagic** (from `codemagic.md`, only if `codemagic.yaml` exists): one workflow per flavor per platform, env variables in per-flavor groups (`dev`, `prod`), per-flavor tag patterns, `--flavor` / `-t` in build commands
 
 ### 4. Verify
 
@@ -95,6 +100,8 @@ flutter build apk --flavor prod -t lib/main_prod.dart --dart-define-from-file=.e
 flutter build ios --flavor dev -t lib/main_dev.dart --dart-define-from-file=.env.dev
 flutter build ios --flavor prod -t lib/main_prod.dart --dart-define-from-file=.env.prod
 ```
+
+If `codemagic.yaml` was changed, check that it parses and give the user the Codemagic UI checklist from `references/codemagic.md` (create the `dev` / `prod` groups, store apps and signing per flavor).
 
 ## Important notes
 

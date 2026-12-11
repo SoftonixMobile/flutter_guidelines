@@ -1,3 +1,8 @@
+# Unreleased
+
+- Add `codemagic.yaml` (iOS → TestFlight, Android → Play internal, tag-triggered, obfuscated) with `<APP_STORE_APPLE_ID>`, `<BUNDLE_ID>` and `<PACKAGE_NAME>` placeholders.
+- Add `docs/codemagic_setup.html` (Codemagic, App Store Connect and Play Console setup).
+
 # 0.13.10
 
 - Support flutter 3.35.
