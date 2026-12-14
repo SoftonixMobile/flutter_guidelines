@@ -34,6 +34,9 @@ dependencies:
   stx_repository:
     path: packages/stx_repository
 
+  ui_kit:
+    path: packages/ui_kit
+
   #splash screen
   flutter_native_splash: ^2.4.8
 

@@ -1,0 +1,54 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
+import 'package:ui_kit/src/theme/colors/app_colors.dart';
+
+part 'app_colors_theme.tailor.dart';
+
+@TailorMixin(themeGetter: .none)
+class const AppColorsTheme({
+  @override required final Color primary,
+  @override required final Color primarySubtle,
+  @override required final Color onPrimary,
+  @override required final Color success,
+  @override required final Color danger,
+  @override required final Color grey,
+  @override required final Color grey100,
+  @override required final Color background,
+  @override required final Color surface,
+  @override required final Color textPrimary,
+  @override required final Color textSecondary,
+  @override required final Color border,
+  @override required final Color shadow,
+}) extends ThemeExtension<AppColorsTheme> with _$AppColorsThemeTailorMixin {
+  factory light() => const AppColorsTheme(
+    primary: AppColors.primary500,
+    primarySubtle: AppColors.primary50,
+    onPrimary: AppColors.white,
+    success: AppColors.success,
+    danger: AppColors.danger,
+    grey: AppColors.grey500,
+    grey100: AppColors.grey100,
+    background: AppColors.grey50,
+    surface: AppColors.white,
+    textPrimary: AppColors.grey900,
+    textSecondary: AppColors.grey500,
+    border: AppColors.grey200,
+    shadow: AppColors.black10,
+  );
+
+  factory dark() => const AppColorsTheme(
+    primary: AppColors.primary400,
+    primarySubtle: AppColors.primary900,
+    onPrimary: AppColors.white,
+    success: AppColors.success,
+    danger: AppColors.danger,
+    grey: AppColors.grey400,
+    grey100: AppColors.grey800,
+    background: AppColors.grey900,
+    surface: AppColors.grey800,
+    textPrimary: AppColors.grey100,
+    textSecondary: AppColors.grey400,
+    border: AppColors.grey700,
+    shadow: AppColors.black40,
+  );
+}

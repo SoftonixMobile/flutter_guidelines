@@ -32,7 +32,10 @@ class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
         ),
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          AppUiLocalizationsImpl.delegate,
+        ],
       ),
     );
   }

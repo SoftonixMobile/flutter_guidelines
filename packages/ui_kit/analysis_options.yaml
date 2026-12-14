@@ -1,0 +1,18 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+
+formatter:
+  trailing_commas: preserve
+
+linter:
+  rules:
+    public_member_api_docs: false
+    use_primary_constructors: true
+    use_declaring_parameters: true
+    unnecessary_type_name_in_constructor: true
+    empty_container_bodies: true
+    always_put_required_named_parameters_first: false
