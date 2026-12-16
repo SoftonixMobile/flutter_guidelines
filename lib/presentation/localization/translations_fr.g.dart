@@ -46,6 +46,7 @@ class _Translations$common$fr implements Translations$common$en {
 	@override String get languageLabel => 'Langue';
 	@override late final _Translations$common$language$fr language = _Translations$common$language$fr._(_root);
 	@override late final _Translations$common$validators$fr validators = _Translations$common$validators$fr._(_root);
+	@override String get close => 'Fermer';
 }
 
 // Path: common.language

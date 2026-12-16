@@ -9,5 +9,6 @@
     "email": "Email is invalid",
     "minLength": "Must be at least $min characters",
     "maxLength": "Must be at most $max characters"
-  }
+  },
+  "close": "Close"
 }

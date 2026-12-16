@@ -52,6 +52,9 @@ class Translations$common$en {
 
 	late final Translations$common$language$en language = Translations$common$language$en._(_root);
 	late final Translations$common$validators$en validators = Translations$common$validators$en._(_root);
+
+	/// en: 'Close'
+	String get close => 'Close';
 }
 
 // Path: common.language
