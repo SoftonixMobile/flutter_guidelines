@@ -55,6 +55,27 @@ class Translations$common$en {
 
 	/// en: 'Close'
 	String get close => 'Close';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Apply'
+	String get apply => 'Apply';
+
+	/// en: 'Hide password'
+	String get hidePassword => 'Hide password';
+
+	/// en: 'No results'
+	String get noResults => 'No results';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Search'
+	String get search => 'Search';
+
+	/// en: 'Show password'
+	String get showPassword => 'Show password';
 }
 
 // Path: common.language

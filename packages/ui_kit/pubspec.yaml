@@ -11,7 +11,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  liquid_glass_renderer: ^1.0.0-dev.3
   material_ui: ^1.11.1
+  phone_numbers_parser: ^9.2.0
   theme_tailor_annotation: ^4.0.2
 
 dev_dependencies:
@@ -22,7 +24,6 @@ dev_dependencies:
 
   icon_font_generator: ^4.1.0
   theme_tailor: ^4.0.2
-  tidy_imports: ^2.7.0
   very_good_analysis: ^11.0.0
 
 flutter:
@@ -41,12 +42,3 @@ icon_font:
   format: true
   normalize: false
   ignore_shapes: false
-
-tidy_imports:
-  comments: false
-  sort_exports: true
-  separate_relative_imports: true
-  ignored_files:
-    - \.tailor\.dart$
-    - \.g\.dart$
-    - \.dart_tool/

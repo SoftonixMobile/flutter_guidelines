@@ -16,5 +16,19 @@ abstract class const AppUiLocalizations() {
     return localizations!;
   }
 
+  String get apply;
+
+  String get cancel;
+
   String get close;
+
+  String get hidePassword;
+
+  String get noResults;
+
+  String get remove;
+
+  String get search;
+
+  String get showPassword;
 }

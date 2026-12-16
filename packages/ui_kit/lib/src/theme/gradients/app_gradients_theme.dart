@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
+
 import 'package:ui_kit/src/theme/colors/app_colors.dart';
 import 'package:ui_kit/src/theme/encoders.dart';
 

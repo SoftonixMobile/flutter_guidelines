@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
+
 import 'package:ui_kit/src/theme/colors/app_colors.dart';
 
 part 'app_colors_theme.tailor.dart';
@@ -19,6 +20,9 @@ class const AppColorsTheme({
   @override required final Color textSecondary,
   @override required final Color border,
   @override required final Color shadow,
+  @override required final Color scrim,
+  @override required final Color pressedOverlay,
+  @override required final Color transparent,
 }) extends ThemeExtension<AppColorsTheme> with _$AppColorsThemeTailorMixin {
   factory light() => const AppColorsTheme(
     primary: AppColors.primary500,
@@ -34,6 +38,9 @@ class const AppColorsTheme({
     textSecondary: AppColors.grey500,
     border: AppColors.grey200,
     shadow: AppColors.black10,
+    scrim: AppColors.black40,
+    pressedOverlay: AppColors.black10,
+    transparent: AppColors.transparent,
   );
 
   factory dark() => const AppColorsTheme(
@@ -50,5 +57,8 @@ class const AppColorsTheme({
     textSecondary: AppColors.grey400,
     border: AppColors.grey700,
     shadow: AppColors.black40,
+    scrim: AppColors.black40,
+    pressedOverlay: AppColors.black10,
+    transparent: AppColors.transparent,
   );
 }

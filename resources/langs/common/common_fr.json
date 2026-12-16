@@ -10,5 +10,12 @@
     "minLength": "Doit contenir au moins $min caractères",
     "maxLength": "Doit contenir au plus $max caractères"
   },
-  "close": "Fermer"
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "apply": "Appliquer",
+  "hidePassword": "Masquer le mot de passe",
+  "noResults": "Aucun résultat",
+  "remove": "Supprimer",
+  "search": "Rechercher",
+  "showPassword": "Afficher le mot de passe"
 }

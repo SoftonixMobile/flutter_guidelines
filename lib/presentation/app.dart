@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/ui_kit.dart' show AppToaster;
+
 import 'package:flutter_guidelines/core/index.dart';
 
 import 'blocs/index.dart';
@@ -19,9 +21,11 @@ class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme(),
         builder: (context, child) {
-          return AppUpgraderDialog(
-            navigatorKey: _appRouter.navigatorKey,
-            child: child,
+          return AppToaster(
+            child: AppUpgraderDialog(
+              navigatorKey: _appRouter.navigatorKey,
+              child: child,
+            ),
           );
         },
         routerConfig: _appRouter.config(

@@ -111,6 +111,8 @@ dependency_overrides:
   analyzer: ^14.7.0
   _fe_analyzer_shared: ^111.0.0
   build: ^5.0.0
+  # liquid_glass_renderer (ui_kit) requires ^2
+  equatable: ^2.1.0
 
 flutter:
   uses-material-design: true
@@ -152,12 +154,16 @@ tidy_imports:
   comments: false
   sort_exports: true
   separate_relative_imports: true
+  tiers:
+    - name: UI kit
+      pattern: "package:ui_kit/"
   ignored_files:
     - \.g\.dart$
     - \.config\.dart$
     - \.freezed\.dart$
     - \.gen\.dart$
     - \.gr\.dart$
+    - \.tailor\.dart$
     - \.mocks\.dart$
     - \.dart_tool/
 

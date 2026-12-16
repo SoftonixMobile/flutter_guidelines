@@ -11,6 +11,8 @@ formatter:
 linter:
   rules:
     public_member_api_docs: false
+    directives_ordering: false
+    sort_pub_dependencies: false
     use_primary_constructors: true
     use_declaring_parameters: true
     unnecessary_type_name_in_constructor: true

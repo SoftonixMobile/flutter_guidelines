@@ -47,6 +47,13 @@ class _Translations$common$fr implements Translations$common$en {
 	@override late final _Translations$common$language$fr language = _Translations$common$language$fr._(_root);
 	@override late final _Translations$common$validators$fr validators = _Translations$common$validators$fr._(_root);
 	@override String get close => 'Fermer';
+	@override String get cancel => 'Annuler';
+	@override String get apply => 'Appliquer';
+	@override String get hidePassword => 'Masquer le mot de passe';
+	@override String get noResults => 'Aucun résultat';
+	@override String get remove => 'Supprimer';
+	@override String get search => 'Rechercher';
+	@override String get showPassword => 'Afficher le mot de passe';
 }
 
 // Path: common.language

@@ -7,6 +7,7 @@ abstract final class AppTypography() {
     fontWeight: .w700,
     letterSpacing: 0,
     height: 1.25,
+    leadingDistribution: .even,
   );
 
   static TextStyle displaySm({String? fontFamily}) => TextStyle(
@@ -15,6 +16,7 @@ abstract final class AppTypography() {
     fontWeight: .w600,
     letterSpacing: 0,
     height: 1.33,
+    leadingDistribution: .even,
   );
 
   static TextStyle titleLg({String? fontFamily}) => TextStyle(
@@ -23,6 +25,7 @@ abstract final class AppTypography() {
     fontWeight: .w600,
     letterSpacing: 0,
     height: 1.4,
+    leadingDistribution: .even,
   );
 
   static TextStyle titleSm({String? fontFamily}) => TextStyle(
@@ -31,6 +34,7 @@ abstract final class AppTypography() {
     fontWeight: .w600,
     letterSpacing: 0,
     height: 1.5,
+    leadingDistribution: .even,
   );
 
   static TextStyle bodyLg({String? fontFamily}) => TextStyle(
@@ -39,6 +43,7 @@ abstract final class AppTypography() {
     fontWeight: .w400,
     letterSpacing: 0,
     height: 1.5,
+    leadingDistribution: .even,
   );
 
   static TextStyle bodySm({String? fontFamily}) => TextStyle(
@@ -47,6 +52,7 @@ abstract final class AppTypography() {
     fontWeight: .w400,
     letterSpacing: 0,
     height: 1.43,
+    leadingDistribution: .even,
   );
 
   static TextStyle captionLg({String? fontFamily}) => TextStyle(
@@ -55,6 +61,7 @@ abstract final class AppTypography() {
     fontWeight: .w500,
     letterSpacing: 0,
     height: 1.33,
+    leadingDistribution: .even,
   );
 
   static TextStyle captionSm({String? fontFamily}) => TextStyle(
@@ -63,5 +70,6 @@ abstract final class AppTypography() {
     fontWeight: .w400,
     letterSpacing: 0,
     height: 1.4,
+    leadingDistribution: .even,
   );
 }

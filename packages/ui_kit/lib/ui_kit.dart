@@ -2,4 +2,6 @@
 library;
 
 export 'src/localization/index.dart';
+export 'src/services/index.dart';
 export 'src/theme/index.dart';
+export 'src/widgets/index.dart';

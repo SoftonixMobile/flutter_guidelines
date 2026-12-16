@@ -23,6 +23,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
   Color get textSecondary;
   Color get border;
   Color get shadow;
+  Color get scrim;
+  Color get pressedOverlay;
+  Color get transparent;
 
   @override
   AppColorsTheme copyWith({
@@ -39,6 +42,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
     Color? textSecondary,
     Color? border,
     Color? shadow,
+    Color? scrim,
+    Color? pressedOverlay,
+    Color? transparent,
   }) {
     return AppColorsTheme(
       primary: primary ?? this.primary,
@@ -54,6 +60,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       textSecondary: textSecondary ?? this.textSecondary,
       border: border ?? this.border,
       shadow: shadow ?? this.shadow,
+      scrim: scrim ?? this.scrim,
+      pressedOverlay: pressedOverlay ?? this.pressedOverlay,
+      transparent: transparent ?? this.transparent,
     );
   }
 
@@ -77,6 +86,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       border: Color.lerp(border, other.border, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
+      scrim: Color.lerp(scrim, other.scrim, t)!,
+      pressedOverlay: Color.lerp(pressedOverlay, other.pressedOverlay, t)!,
+      transparent: Color.lerp(transparent, other.transparent, t)!,
     );
   }
 
@@ -109,7 +121,16 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
               other.textSecondary,
             ) &&
             const DeepCollectionEquality().equals(border, other.border) &&
-            const DeepCollectionEquality().equals(shadow, other.shadow));
+            const DeepCollectionEquality().equals(shadow, other.shadow) &&
+            const DeepCollectionEquality().equals(scrim, other.scrim) &&
+            const DeepCollectionEquality().equals(
+              pressedOverlay,
+              other.pressedOverlay,
+            ) &&
+            const DeepCollectionEquality().equals(
+              transparent,
+              other.transparent,
+            ));
   }
 
   @override
@@ -129,6 +150,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       const DeepCollectionEquality().hash(textSecondary),
       const DeepCollectionEquality().hash(border),
       const DeepCollectionEquality().hash(shadow),
+      const DeepCollectionEquality().hash(scrim),
+      const DeepCollectionEquality().hash(pressedOverlay),
+      const DeepCollectionEquality().hash(transparent),
     );
   }
 }

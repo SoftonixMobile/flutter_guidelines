@@ -1,4 +1,4 @@
-.PHONY: get upgrade build icons watch sort fix format lint refactor
+.PHONY: get upgrade build icons watch fix format lint refactor
 
 # Use fvm when the repo pins a Flutter version (../../.fvmrc) and fvm is installed
 FVM := $(if $(and $(wildcard ../../.fvmrc),$(shell command -v fvm 2>/dev/null)),fvm )
@@ -19,9 +19,6 @@ icons:
 watch:
 	$(DART) run build_runner watch --delete-conflicting-outputs
 
-sort:
-	$(DART) run tidy_imports
-
 fix:
 	$(DART) fix --apply
 
@@ -35,5 +32,4 @@ refactor:
 	make build
 	make fix
 	make format
-	make sort
 	make lint
