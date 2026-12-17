@@ -11,10 +11,16 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_avatar.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_avatar;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_bottom_navigation_bar.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_navigation_bar;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_bottom_sheet.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_sheet;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_button.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_button;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_card.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_card;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_circular_progress_indicator.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_circular_progress_indicator;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_dialog.dart'
@@ -23,6 +29,8 @@ import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_dropdown.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_dropdown;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_field_decorator.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_field_decorator;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_list_item.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_list_item;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_pressable.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_pressable;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_search_input.dart'
@@ -194,6 +202,26 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'widgets',
     children: [
       _widgetbook.WidgetbookFolder(
+        name: 'avatars',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'AppAvatar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_avatar
+                    .buildAppAvatarPlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_avatar
+                    .buildAppAvatarStates,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'buttons',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -218,6 +246,41 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'Playground',
                 builder: _ui_kit_widgetbook_widgetbook_use_cases_app_pressable
                     .buildAppPressablePlayground,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'cards',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'AppCard',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_card
+                    .buildAppCardPlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_card
+                    .buildAppCardStates,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'AppListItem',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_list_item
+                    .buildAppListItemPlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_list_item
+                    .buildAppListItemStates,
               ),
             ],
           ),
@@ -349,6 +412,28 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'States',
                 builder: _ui_kit_widgetbook_widgetbook_use_cases_app_text_input
                     .buildAppTextInputStates,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'navigation',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'AppBottomNavigationBar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder:
+                    _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_navigation_bar
+                        .buildAppBottomNavigationBarPlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder:
+                    _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_navigation_bar
+                        .buildAppBottomNavigationBarStates,
               ),
             ],
           ),

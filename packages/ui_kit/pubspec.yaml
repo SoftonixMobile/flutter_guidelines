@@ -19,6 +19,9 @@ dependencies:
   theme_tailor_annotation: ^4.0.2
 
 dev_dependencies:
+  app_lints:
+    path: ../app_lints
+
   build_runner: ^2.17.1
 
   flutter_test:

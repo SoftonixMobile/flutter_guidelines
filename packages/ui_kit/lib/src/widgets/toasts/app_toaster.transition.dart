@@ -19,8 +19,8 @@ class _AnimatedToastState()
 
   late final CurvedAnimation _curve = CurvedAnimation(
     parent: _controller,
-    curve: Curves.easeOutCubic,
-    reverseCurve: Curves.easeInCubic,
+    curve: AppCurves.enter,
+    reverseCurve: AppCurves.exit,
   );
 
   late final Animation<Offset> _slide = Tween(

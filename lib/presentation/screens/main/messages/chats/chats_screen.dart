@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/ui_kit.dart';
+
 import 'package:flutter_guidelines/core/index.dart';
 import 'package:flutter_guidelines/presentation/router/index.dart';
-import 'package:flutter_guidelines/presentation/theme/index.dart';
+import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'bloc/chats_bloc.dart';
 
@@ -21,12 +23,13 @@ class const ChatsScreen({super.key})
 
   @override
   Widget build(BuildContext context) {
-    final typography = context.theme.typographyTheme;
+    final chatsBloc = context.read<ChatsBloc>();
+
+    void load() => chatsBloc.add(const ChatsEvent.load());
 
     return RefreshIndicator(
       onRefresh: () {
-        final chatsBloc = context.read<ChatsBloc>()
-          ..add(const ChatsEvent.load());
+        load();
 
         return chatsBloc.stream.firstWhere(
           (state) => state.status != .loading,
@@ -36,44 +39,37 @@ class const ChatsScreen({super.key})
         slivers: [
           BlocBuilder<ChatsBloc, ChatsState>(
             builder: (context, state) {
-              switch (state.status) {
-                case .initial:
-                case .loading:
-                  return const SliverFillRemaining(
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                case .success:
-                  return SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final chat = state.chats[index];
+              return switch (state.status) {
+                .initial || .loading => const SliverFillRemaining(
+                  child: Center(child: AppCircularProgressIndicator()),
+                ),
+                .success => SliverPadding(
+                  padding: AppInsets.page,
+                  sliver: SliverList.separated(
+                    itemCount: state.chats.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: AppSpacing.sm),
+                    itemBuilder: (context, index) {
+                      final chat = state.chats[index];
 
-                        return InkWell(
-                          onTap: () => context.router.push(
-                            ChatDetailsRoute(chat: chat),
-                          ),
-                          child: Padding(
-                            padding: const .all(8),
-                            child: Text(
-                              chat.name,
-                              style: typography.bodySmall,
-                            ),
-                          ),
-                        );
-                      },
-                      childCount: state.chats.length,
-                    ),
-                  );
-                case .failure:
-                  return SliverFillRemaining(
-                    child: Center(
-                      child: Text(
-                        state.errorMessage ?? 'Something went wrong',
-                        style: typography.bodyLarge,
-                      ),
-                    ),
-                  );
-              }
+                      return AppListItem(
+                        leading: AppAvatar(name: chat.name),
+                        title: chat.name,
+                        subtitle: 'Chat #${chat.id}',
+                        onPressed: () => context.pushRoute(
+                          ChatDetailsRoute(chat: chat),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                .failure => SliverFillRemaining(
+                  child: ErrorView(
+                    message: state.errorMessage,
+                    onRetry: load,
+                  ),
+                ),
+              };
             },
           ),
         ],

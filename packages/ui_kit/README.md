@@ -12,7 +12,7 @@ Browse every token and widget in the Widgetbook catalogue: `make widgetbook` (se
 | Token | Kind | Values | Usage |
 | --- | --- | --- | --- |
 | `AppColors` | raw palette | `primary50`–`900`, `grey50`–`900`, `success`, `danger`, `black10`, `black40` | only inside theme factories, never in widgets |
-| `AppColorsTheme` | `ThemeExtension` | `primary`, `primarySubtle`, `onPrimary`, `success`, `danger`, `grey`, `grey100`, `background`, `surface`, `textPrimary`, `textSecondary`, `border`, `shadow` | `context.theme.colorsTheme.primary` |
+| `AppColorsTheme` | `ThemeExtension` | `primary`, `primarySubtle`, `onPrimary`, `success`, `danger`, `grey`, `background`, `surface`, `surfaceMuted`, `textPrimary`, `textSecondary`, `border`, `shadow` | `context.theme.colorsTheme.primary` |
 | `AppTypographyTheme` | `ThemeExtension` (styles from `AppTypography`) | `display`, `title`, `body`, `caption` × `Lg` / `Sm` | `context.theme.typographyTheme.bodySm` |
 | `AppShadowsTheme` | `ThemeExtension` | `sm`, `md`, `lg` | `BoxDecoration(boxShadow: context.theme.shadowsTheme.md)` |
 | `AppGradients` | static shapes, colors passed in | `primary(start:, end:)`, `fade(color)` | `AppGradients.fade(colors.surface)` |

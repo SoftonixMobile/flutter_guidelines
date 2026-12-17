@@ -1,5 +1,6 @@
 {
   "languageLabel": "Language",
+  "darkModeLabel": "Dark mode",
   "language": {
     "english": "English",
     "french": "French"

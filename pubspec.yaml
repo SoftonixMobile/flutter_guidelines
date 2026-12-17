@@ -79,14 +79,8 @@ dependencies:
 
   #ui libraries
   material_ui: ^1.11.1
-  cupertino_ui: ^1.1.7
-
-  #icons
-  font_awesome_flutter: ^11.0.0
-  cupertino_icons: ^2.0.0
 
   #widgets
-  tab_indicator_styler: ^2.0.0
   extended_nested_scroll_view: ^6.2.1
 
   #others

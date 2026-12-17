@@ -16,7 +16,7 @@ class const SelectionControlStyle({
 
     return switch ((isEnabled, isSelected)) {
       (false, _) => SelectionControlStyle(
-        fill: colors.grey100,
+        fill: colors.surfaceMuted,
         border: colors.border,
         glyph: colors.grey,
       ),

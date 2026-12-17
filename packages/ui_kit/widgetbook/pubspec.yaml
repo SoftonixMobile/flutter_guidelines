@@ -21,6 +21,8 @@ dependencies:
   widgetbook_annotation: ^3.11.0
 
 dev_dependencies:
+  app_lints:
+    path: ../../app_lints
   build_runner: ^2.16.1
   very_good_analysis: ^11.1.0
   widgetbook_generator: ^3.24.0

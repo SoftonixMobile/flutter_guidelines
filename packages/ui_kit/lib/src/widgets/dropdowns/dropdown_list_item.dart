@@ -26,7 +26,7 @@ class const DropdownListItem<T>({
             states.contains(WidgetState.pressed),
           )) {
             (true, _) => colors.primarySubtle,
-            (false, true) => colors.grey100,
+            (false, true) => colors.surfaceMuted,
             (false, false) => colors.transparent,
           };
 
@@ -54,10 +54,8 @@ class const DropdownListItem<T>({
                         if (item.supportingText case final supportingText?)
                           TextSpan(
                             text: '  $supportingText',
-                            style: TextStyle(
-                              color: isEnabled
-                                  ? colors.textSecondary
-                                  : colors.border,
+                            style: typography.bodyLg.withColor(
+                              isEnabled ? colors.textSecondary : colors.border,
                             ),
                           ),
                       ],

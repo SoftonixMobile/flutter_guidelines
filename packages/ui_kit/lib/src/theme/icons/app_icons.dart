@@ -14,6 +14,8 @@ abstract final class AppIcons() {
   static const IconData dashboard = Icons.dashboard_outlined;
   static const IconData edit = Icons.edit_outlined;
   static const IconData info = Icons.info_outline;
+  static const IconData language = Icons.language;
+  static const IconData logout = Icons.logout;
   static const IconData menu = Icons.menu;
   static const IconData message = Icons.chat_bubble_outline;
   static const IconData remove = Icons.remove;
@@ -38,6 +40,8 @@ abstract final class AppIcons() {
     'dashboard': dashboard,
     'edit': edit,
     'info': info,
+    'language': language,
+    'logout': logout,
     'menu': menu,
     'message': message,
     'remove': remove,

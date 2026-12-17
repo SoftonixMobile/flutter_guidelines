@@ -16,9 +16,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
   Color get success;
   Color get danger;
   Color get grey;
-  Color get grey100;
   Color get background;
   Color get surface;
+  Color get surfaceMuted;
   Color get textPrimary;
   Color get textSecondary;
   Color get border;
@@ -35,9 +35,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
     Color? success,
     Color? danger,
     Color? grey,
-    Color? grey100,
     Color? background,
     Color? surface,
+    Color? surfaceMuted,
     Color? textPrimary,
     Color? textSecondary,
     Color? border,
@@ -53,9 +53,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       success: success ?? this.success,
       danger: danger ?? this.danger,
       grey: grey ?? this.grey,
-      grey100: grey100 ?? this.grey100,
       background: background ?? this.background,
       surface: surface ?? this.surface,
+      surfaceMuted: surfaceMuted ?? this.surfaceMuted,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       border: border ?? this.border,
@@ -79,9 +79,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       success: Color.lerp(success, other.success, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       grey: Color.lerp(grey, other.grey, t)!,
-      grey100: Color.lerp(grey100, other.grey100, t)!,
       background: Color.lerp(background, other.background, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
+      surfaceMuted: Color.lerp(surfaceMuted, other.surfaceMuted, t)!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       border: Color.lerp(border, other.border, t)!,
@@ -106,12 +106,15 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
             const DeepCollectionEquality().equals(success, other.success) &&
             const DeepCollectionEquality().equals(danger, other.danger) &&
             const DeepCollectionEquality().equals(grey, other.grey) &&
-            const DeepCollectionEquality().equals(grey100, other.grey100) &&
             const DeepCollectionEquality().equals(
               background,
               other.background,
             ) &&
             const DeepCollectionEquality().equals(surface, other.surface) &&
+            const DeepCollectionEquality().equals(
+              surfaceMuted,
+              other.surfaceMuted,
+            ) &&
             const DeepCollectionEquality().equals(
               textPrimary,
               other.textPrimary,
@@ -143,9 +146,9 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       const DeepCollectionEquality().hash(success),
       const DeepCollectionEquality().hash(danger),
       const DeepCollectionEquality().hash(grey),
-      const DeepCollectionEquality().hash(grey100),
       const DeepCollectionEquality().hash(background),
       const DeepCollectionEquality().hash(surface),
+      const DeepCollectionEquality().hash(surfaceMuted),
       const DeepCollectionEquality().hash(textPrimary),
       const DeepCollectionEquality().hash(textSecondary),
       const DeepCollectionEquality().hash(border),

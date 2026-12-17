@@ -37,8 +37,8 @@ Widget buildThemeColors(BuildContext context) {
         child: _SwatchGrid({
           'background': colors.background,
           'surface': colors.surface,
+          'surfaceMuted': colors.surfaceMuted,
           'grey': colors.grey,
-          'grey100': colors.grey100,
           'border': colors.border,
         }),
       ),

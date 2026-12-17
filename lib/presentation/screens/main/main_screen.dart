@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/ui_kit.dart';
+
 import 'package:flutter_guidelines/presentation/router/index.dart';
 
 import 'drawer/app_drawer.dart';
@@ -16,35 +18,23 @@ class const MainScreen({super.key}) extends StatelessWidget {
         SettingsRoute(),
       ],
       bottomNavigationBuilder: (_, tabsRouter) {
-        return DecoratedBox(
-          decoration: const BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                spreadRadius: 1,
-                blurRadius: 3,
-                offset: Offset(0, 3),
-              ),
-            ],
-          ),
-          child: BottomNavigationBar(
-            type: .fixed,
-            currentIndex: tabsRouter.activeIndex,
-            onTap: tabsRouter.setActiveIndex,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.dashboard),
-                label: 'Dashboard',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.message),
-                label: 'Messages',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.settings),
-                label: 'Settings',
-              ),
-            ],
-          ),
+        return AppBottomNavigationBar(
+          currentIndex: tabsRouter.activeIndex,
+          onChanged: tabsRouter.setActiveIndex,
+          items: const [
+            AppBottomNavigationItem(
+              icon: AppIcons.dashboard,
+              label: 'Dashboard',
+            ),
+            AppBottomNavigationItem(
+              icon: AppIcons.message,
+              label: 'Messages',
+            ),
+            AppBottomNavigationItem(
+              icon: AppIcons.settings,
+              label: 'Settings',
+            ),
+          ],
         );
       },
     );

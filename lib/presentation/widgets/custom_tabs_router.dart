@@ -1,10 +1,11 @@
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:tab_indicator_styler/tab_indicator_styler.dart';
+
+import 'package:ui_kit/ui_kit.dart';
 
 import 'package:flutter_guidelines/presentation/router/index.dart';
-import 'package:flutter_guidelines/presentation/theme/index.dart';
-import 'package:flutter_guidelines/presentation/utils/index.dart';
+
+import 'menu_button.dart';
 
 class const CustomTabsRouter({
   super.key,
@@ -12,13 +13,10 @@ class const CustomTabsRouter({
   required final List<String> tabs,
   required final List<PageRouteInfo<dynamic>> routes,
 }) extends StatelessWidget {
-  List<Widget> _buildTabs(List<String> tabs) {
-    return tabs.map((tab) => Tab(text: tab, height: 46)).toList();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
+    final theme = context.theme;
+    final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
 
     return AutoTabsRouter(
       routes: routes,
@@ -35,27 +33,45 @@ class const CustomTabsRouter({
                 title: Text(appBarTitle),
                 elevation: 0,
                 forceElevated: innerBoxIsScrolled,
-                bottom: TabBar(
-                  tabs: _buildTabs(tabs),
-                  onTap: context.tabsRouter.setActiveIndex,
-                  isScrollable: true,
-                  indicatorWeight: 0,
-                  indicatorSize: .label,
-                  indicator: MaterialIndicator(
-                    height: 5,
-                    topLeftRadius: 8,
-                    topRightRadius: 8,
-                    color: colors.primary,
+                actions: const [MenuButton()],
+                bottom: PreferredSize(
+                  preferredSize: const .fromHeight(
+                    AppSpacing.xl4 + AppSpacing.sm * 2,
                   ),
-                  dividerColor: Colors.transparent,
-                  tabAlignment: .center,
+                  child: Padding(
+                    padding: const .symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.sm,
+                    ),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.surfaceMuted,
+                        borderRadius: const .all(.circular(AppRadius.pill)),
+                      ),
+                      child: TabBar(
+                        tabs: [
+                          for (final tab in tabs)
+                            Tab(text: tab, height: AppSpacing.xl3),
+                        ],
+                        onTap: context.tabsRouter.setActiveIndex,
+                        padding: const .all(AppSpacing.xs),
+                        indicatorSize: .tab,
+                        indicator: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius: const .all(.circular(AppRadius.pill)),
+                          boxShadow: theme.shadowsTheme.sm,
+                        ),
+                        labelColor: colors.textPrimary,
+                        unselectedLabelColor: colors.textSecondary,
+                        labelStyle: typography.bodySm.w600,
+                        unselectedLabelStyle: typography.bodySm,
+                        dividerColor: colors.transparent,
+                        overlayColor: .all(colors.transparent),
+                        splashFactory: NoSplash.splashFactory,
+                      ),
+                    ),
+                  ),
                 ),
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.menu),
-                    onPressed: () => RootScaffold.openEndDrawer(context),
-                  ),
-                ],
               ),
             ],
             onlyOneScrollInBody: true,

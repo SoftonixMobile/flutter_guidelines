@@ -44,6 +44,7 @@ class _Translations$common$fr implements Translations$common$en {
 
 	// Translations
 	@override String get languageLabel => 'Langue';
+	@override String get darkModeLabel => 'Mode sombre';
 	@override late final _Translations$common$language$fr language = _Translations$common$language$fr._(_root);
 	@override late final _Translations$common$validators$fr validators = _Translations$common$validators$fr._(_root);
 	@override String get close => 'Fermer';

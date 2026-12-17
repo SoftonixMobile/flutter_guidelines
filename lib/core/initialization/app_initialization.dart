@@ -20,7 +20,7 @@ Future<void> initializeApp() async {
   _initializeCrashlytics(logger);
   _initializeBlocObserver(logger);
   await _initializeDependencies(config, logger);
-  await _initializeLocale();
+  await (_initializeLocale(), _initializeTheme()).wait;
   _initializeValidators();
 }
 
@@ -59,6 +59,10 @@ Future<void> _initializeDependencies(AppConfig config, Logger logger) {
 
 Future<void> _initializeLocale() {
   return getIt<LocaleCubit>().restore();
+}
+
+Future<void> _initializeTheme() {
+  return getIt<ThemeCubit>().restore();
 }
 
 void _initializeValidators() {

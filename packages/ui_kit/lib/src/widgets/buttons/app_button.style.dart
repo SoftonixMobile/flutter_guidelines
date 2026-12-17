@@ -113,7 +113,7 @@ class const _PlainStyle({
 
     final (background, border, text, icon) = switch ((variant, isEnabled)) {
       (.primary || .destructive, false) => (
-        colors.grey100,
+        colors.surfaceMuted,
         colors.border,
         colors.grey,
         colors.grey,
@@ -141,7 +141,7 @@ class const _PlainStyle({
         colors.onPrimary,
       ),
       (.secondary, true) => (
-        isFilled ? colors.grey100 : colors.surface,
+        isFilled ? colors.surfaceMuted : colors.surface,
         colors.border,
         colors.textPrimary,
         colors.textSecondary,

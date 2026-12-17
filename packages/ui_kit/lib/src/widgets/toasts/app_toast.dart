@@ -61,12 +61,16 @@ class const AppToast({
                           children: [
                             Text(
                               title,
-                              style: const TextStyle(fontWeight: .w600),
+                              style: typography.bodySm.w600.withColor(
+                                colors.textPrimary,
+                              ),
                             ),
                             if (message case final message?)
                               Text(
                                 message,
-                                style: TextStyle(color: colors.textSecondary),
+                                style: typography.bodySm.withColor(
+                                  colors.textSecondary,
+                                ),
                               ),
                           ],
                         ),
@@ -129,7 +133,7 @@ class const _CloseButton({
       decoration: .resolveWith((states) {
         return BoxDecoration(
           color: states.contains(WidgetState.pressed)
-              ? colors.grey100
+              ? colors.surfaceMuted
               : colors.transparent,
           borderRadius: const .all(.circular(AppRadius.pill)),
         );

@@ -110,7 +110,7 @@ class DashboardRoute extends _i12.PageRouteInfo<void> {
   static _i12.PageInfo page = _i12.PageInfo(
     name,
     builder: (data) {
-      return const _i3.DashboardScreen();
+      return _i12.WrappedRoute(child: const _i3.DashboardScreen());
     },
   );
 }

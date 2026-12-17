@@ -35,7 +35,7 @@ class const AppFieldDecorator({
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: isEnabled ? colors.surface : colors.grey100,
+        color: isEnabled ? colors.surface : colors.surfaceMuted,
         borderRadius:
             decoration.borderRadius ?? AppFieldDecoration.defaultBorderRadius,
         border: .all(

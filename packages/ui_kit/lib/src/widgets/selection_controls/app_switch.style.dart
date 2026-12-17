@@ -30,7 +30,7 @@ class const _SwitchStyle({
 
     return _SwitchStyle(
       track: switch ((isEnabled, value)) {
-        (false, _) => colors.grey100,
+        (false, _) => colors.surfaceMuted,
         (true, true) => colors.primary,
         (true, false) => colors.border,
       },

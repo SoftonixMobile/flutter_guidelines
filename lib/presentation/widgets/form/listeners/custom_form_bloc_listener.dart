@@ -1,5 +1,7 @@
 import 'package:stx_flutter_form_bloc/stx_flutter_form_bloc.dart';
 
+import 'package:ui_kit/ui_kit.dart';
+
 class CustomFormBlocListener<
   T extends FormBloc<SuccessType, String>,
   SuccessType
@@ -16,18 +18,21 @@ class CustomFormBlocListener<
     : super(
         customListener: (context, state) {
           if (state.status.isLoading) {
-            LoadingDialog.show(context);
             onSubmitting?.call(context, state);
           } else if (state.status.isSuccess) {
-            LoadingDialog.hide(context);
             onSuccess?.call(context, state);
           } else if (state.status.isFailure) {
-            LoadingDialog.hide(context);
-            onFailure?.call(context, state);
+            if (onFailure != null) {
+              onFailure(context, state);
+            } else {
+              context.showToast(
+                title: 'Something went wrong',
+                message: state.error,
+                type: .error,
+              );
+            }
           } else if (state.status.isCancelled) {
             onCancel?.call(context, state);
-          } else if (state.status.isInitial) {
-            LoadingDialog.hide(context);
           }
         },
       );

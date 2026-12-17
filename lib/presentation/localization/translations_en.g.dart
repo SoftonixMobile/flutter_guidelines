@@ -50,6 +50,9 @@ class Translations$common$en {
 	/// en: 'Language'
 	String get languageLabel => 'Language';
 
+	/// en: 'Dark mode'
+	String get darkModeLabel => 'Dark mode';
+
 	late final Translations$common$language$en language = Translations$common$language$en._(_root);
 	late final Translations$common$validators$en validators = Translations$common$validators$en._(_root);
 

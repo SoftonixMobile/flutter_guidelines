@@ -23,7 +23,7 @@ Color _resolve(_Color color, AppColorsTheme colors) {
 
 Color? _colorKnob(BuildContext context) {
   final color = context.knobs.objectOrNull.dropdown<_Color>(
-    label: 'Colour (null = primary)',
+    label: 'Color (null = primary)',
     options: _Color.values,
     labelBuilder: (color) => color.name,
   );
@@ -53,7 +53,7 @@ Widget buildAppCircularProgressIndicatorStates(BuildContext context) {
     children: [
       ShowcaseSection(
         title: 'Sizes',
-        description: 'Primary unless a colour is given.',
+        description: 'Primary unless a Color is given.',
         child: ShowcaseWrap(
           children: [
             for (final size in AppCircularProgressIndicatorSize.values)

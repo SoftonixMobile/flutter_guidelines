@@ -32,6 +32,8 @@ class const _MotionDemo({
     'standard': AppCurves.standard,
     'emphasized': AppCurves.emphasized,
     'decelerate': AppCurves.decelerate,
+    'enter': AppCurves.enter,
+    'exit': AppCurves.exit,
   };
 
   @override
@@ -57,7 +59,7 @@ class const _MotionDemo({
                 child: Container(
                   height: AppSpacing.xl4,
                   decoration: BoxDecoration(
-                    color: colors.grey100,
+                    color: colors.surfaceMuted,
                     borderRadius: const .all(.circular(AppRadius.pill)),
                   ),
                   child: AnimatedAlign(
