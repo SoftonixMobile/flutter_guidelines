@@ -11,6 +11,7 @@ environment:
 
 workspace:
   - packages/api_client
+  - packages/app_lints
   - packages/app_api
   - packages/storage/persistent_storage
   - packages/storage/secure_storage
@@ -104,6 +105,8 @@ dev_dependencies:
   freezed: ^4.0.3
 
   #lints
+  app_lints:
+    path: packages/app_lints
   flutter_lints: ^6.0.0
   very_good_analysis: ^11.0.0
 

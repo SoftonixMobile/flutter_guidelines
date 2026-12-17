@@ -1,0 +1,18 @@
+name: app_lints
+description: Analyzer plugin with the project's lint rules, starting with design-system (ui_kit) usage.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+# Exact versions: these SDK packages pin each other, and the root
+# dependency_overrides hold analyzer at 14.7.0 for the whole workspace.
+dependencies:
+  analysis_server_plugin: 0.3.26
+  analyzer: 14.7.0
+
+dev_dependencies:
+  lints: ^6.1.0
