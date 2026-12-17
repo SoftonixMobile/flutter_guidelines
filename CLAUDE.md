@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Flutter mobile application template following Clean Architecture with BLoC pattern. Monorepo structure with three local packages under `packages/`. Uses extensive code generation (Freezed, JSON serializable, auto_route, injectable, flutter_gen).
+Flutter mobile application template following Clean Architecture with BLoC pattern. Monorepo organized as a pub workspace: the root app plus the local packages under `packages/` (see Local Packages). Uses extensive code generation (Freezed, JSON serializable, auto_route, injectable, flutter_gen).
 
 ## Toolchain
 
@@ -14,7 +14,7 @@ Flutter mobile application template following Clean Architecture with BLoC patte
 ## Common Commands
 
 ```bash
-make get            # dart pub get
+make get            # dart pub get (resolves the whole workspace)
 make build          # Run build_runner (generates *.g.dart, *.freezed.dart, *.config.dart, *.gr.dart)
 make watch          # Run build_runner in watch mode
 make lang           # Generate localization files in lib/presentation/localization/
@@ -99,6 +99,8 @@ Config (`AppConfig.fromEnvironment()`, fails fast) → Splash → Localization �
 ```
 
 ## Local Packages
+
+The repo is a pub workspace: the root `pubspec.yaml` lists every package under `workspace:` (including `packages/ui_kit/widgetbook`) and each package's pubspec has `resolution: workspace`. One `pub get` (from any member) resolves all of them into the single root `pubspec.lock` and `.dart_tool/`; packages have no lockfile of their own. `dependency_overrides` live only in the root pubspec and apply to every package. A new package goes into the root `workspace:` list and gets `resolution: workspace`.
 
 - `packages/api_client/` — Generic HTTP client, no knowledge of a specific backend and no DI or codegen: abstract `ApiClient` (requests only) + `DioApiClient`, abstract `AuthSession` (token and auth status) + `DioAuthSession` with Fresh auth, `SecureTokenStorage` and an optional `tokenRefresher`, `AuthToken` (session credentials) and `AuthStatus`, `ApiException` + mapper, `JsonParser`/`JsonDataParser`, `RequestOptions`, `Response`. Single entry point `package:api_client/api_client.dart`.
 - `packages/app_api/` — The app's backend API on top of `api_client`: wire models (`UserProfileDto`, `ChatDto`, `PostDto`, `TokenResponse`; re-exports `AuthStatus`) and endpoint services (AuthService, UserService, PostsService, ChatsService, SessionService). Has its own injectable micro-package module (`AppApiPackageModule`). Endpoint services take an `ApiClient`; only `SessionService` takes the `AuthSession`. `AuthTokenRefresher.refresh` is the token refresh call (for now a stub that returns a fixed token, like `AuthService.signIn`): it is not registered in DI and must send its request through the client `DioAuthSession` passes to it. Services register their JSON types via `_client.registerType(Model.fromJson)` in constructors. Backend-specific code goes here, never in `api_client`.

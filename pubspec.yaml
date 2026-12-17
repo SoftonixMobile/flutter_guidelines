@@ -9,6 +9,16 @@ environment:
   sdk: ^3.14.0
   flutter: ^3.50.0
 
+workspace:
+  - packages/api_client
+  - packages/app_api
+  - packages/storage/persistent_storage
+  - packages/storage/secure_storage
+  - packages/storage/storage
+  - packages/stx_repository
+  - packages/ui_kit
+  - packages/ui_kit/widgetbook
+
 dependencies:
   flutter:
     sdk: flutter

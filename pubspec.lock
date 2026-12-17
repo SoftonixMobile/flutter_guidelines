@@ -9,6 +9,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "111.0.0"
+  accessibility_tools:
+    dependency: transitive
+    description:
+      name: accessibility_tools
+      sha256: c29732e423175a51e0a6ace7df1255f5d77812c7c7b7101d8ba0186a43d533aa
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.8.0"
   analyzer:
     dependency: "direct overridden"
     description:
@@ -33,20 +41,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.3"
-  api_client:
-    dependency: "direct main"
-    description:
-      path: "packages/api_client"
-      relative: true
-    source: path
-    version: "1.0.0"
-  app_api:
-    dependency: "direct main"
-    description:
-      path: "packages/app_api"
-      relative: true
-    source: path
-    version: "1.0.0"
   archive:
     dependency: transitive
     description:
@@ -311,6 +305,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.20.0"
+  device_frame_plus:
+    dependency: transitive
+    description:
+      name: device_frame_plus
+      sha256: ccc94abccd4d9f0a9f19ef239001b3a59896e678ad42601371d7065889f2bf78
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.0"
   diff_match_patch:
     dependency: transitive
     description:
@@ -656,6 +658,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  icon_font_generator:
+    dependency: transitive
+    description:
+      name: icon_font_generator
+      sha256: ee807b461e5cd6c543cf55fd41298158837e18d70014dfeb6f7d285647e83235
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.1.0"
   image:
     dependency: transitive
     description:
@@ -688,6 +698,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.3"
+  inspector:
+    dependency: transitive
+    description:
+      name: inspector
+      sha256: "60782d94c8851b0eee3ffdfea9fd43e7c37f919b54cb587e4de9da0e09d491b5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.0"
   intl:
     dependency: "direct main"
     description:
@@ -800,6 +818,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.1"
+  logger:
+    dependency: transitive
+    description:
+      name: logger
+      sha256: "2a0dc097e7b01d942475bdd552356db2d0f768b05540bd4b2b53f1840f2239a7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.8.0"
   logging:
     dependency: transitive
     description:
@@ -976,13 +1002,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.0"
-  persistent_storage:
-    dependency: "direct main"
-    description:
-      path: "packages/storage/persistent_storage"
-      relative: true
-    source: path
-    version: "0.1.0+1"
   petitparser:
     dependency: transitive
     description:
@@ -1071,6 +1090,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  resizable_widget:
+    dependency: transitive
+    description:
+      name: resizable_widget
+      sha256: db2919754b93f386b9b3fb15e9f48f6c9d6d41f00a24397629133c99df86606a
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.5"
   rxdart:
     dependency: transitive
     description:
@@ -1079,13 +1106,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.28.0"
-  secure_storage:
-    dependency: "direct main"
-    description:
-      path: "packages/storage/secure_storage"
-      relative: true
-    source: path
-    version: "0.1.0+1"
   serial_csv:
     dependency: transitive
     description:
@@ -1251,13 +1271,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.12.2"
-  storage:
-    dependency: "direct main"
-    description:
-      path: "packages/storage/storage"
-      relative: true
-    source: path
-    version: "0.1.0+1"
   stream_channel:
     dependency: transitive
     description:
@@ -1306,13 +1319,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.0"
-  stx_repository:
-    dependency: "direct main"
-    description:
-      path: "packages/stx_repository"
-      relative: true
-    source: path
-    version: "1.0.0"
   tab_indicator_styler:
     dependency: "direct main"
     description:
@@ -1353,6 +1359,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.20"
+  theme_tailor:
+    dependency: transitive
+    description:
+      name: theme_tailor
+      sha256: "655b68fc04869ff14d8e7aaa15fa7df136f5e40b072777cd7e75d5ce84ca02b7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.2"
   theme_tailor_annotation:
     dependency: transitive
     description:
@@ -1393,13 +1407,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-  ui_kit:
-    dependency: "direct main"
-    description:
-      path: "packages/ui_kit"
-      relative: true
-    source: path
-    version: "0.1.0+1"
   universal_io:
     dependency: transitive
     description:
@@ -1524,10 +1531,10 @@ packages:
     dependency: "direct dev"
     description:
       name: very_good_analysis
-      sha256: "0bd5eb8d6be76aa0d71e70cbdae6cac8f784f761170568e3c2214a6948c7f6d3"
+      sha256: "352e9305e051c8183b2abed1802a1759c9111d0df39d99de14991af3e89e4f0d"
       url: "https://pub.dev"
     source: hosted
-    version: "11.0.0"
+    version: "11.1.0"
   visibility_detector:
     dependency: transitive
     description:
@@ -1584,6 +1591,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.1"
+  widgetbook:
+    dependency: transitive
+    description:
+      name: widgetbook
+      sha256: "88b10102d294d0bec64ca294c81f15b1a620ce66df950067ff8f89274f1c95e8"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.25.0"
+  widgetbook_annotation:
+    dependency: transitive
+    description:
+      name: widgetbook_annotation
+      sha256: ec98130f23579f14e304b6b45516612676ae4e0b0e6bb1debe9dba4ea604ab42
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.11.0"
+  widgetbook_generator:
+    dependency: transitive
+    description:
+      name: widgetbook_generator
+      sha256: "8fd3b4208bb74cbe60cd6fc99b443561b65542658b20d6dd700a2496edbd5647"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.24.0"
   win32:
     dependency: transitive
     description:
@@ -1604,10 +1635,10 @@ packages:
     dependency: transitive
     description:
       name: xml
-      sha256: "67f0aff7be013d107995e9b75bf4e7f2c3ef2dfdb2c8e68024bba0a7fd5756a4"
+      sha256: "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025"
       url: "https://pub.dev"
     source: hosted
-    version: "7.0.1"
+    version: "6.6.1"
   xxh3:
     dependency: transitive
     description:
