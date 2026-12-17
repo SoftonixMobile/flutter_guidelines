@@ -8,6 +8,7 @@ import 'package:flutter_guidelines/presentation/router/index.dart';
 import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'bloc/chats_bloc.dart';
+import 'widgets/index.dart';
 
 @RoutePage()
 class const ChatsScreen({super.key})
@@ -48,14 +49,12 @@ class const ChatsScreen({super.key})
                   sliver: SliverList.separated(
                     itemCount: state.chats.length,
                     separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.md),
                     itemBuilder: (context, index) {
                       final chat = state.chats[index];
 
-                      return AppListItem(
-                        leading: AppAvatar(name: chat.name),
-                        title: chat.name,
-                        subtitle: 'Chat #${chat.id}',
+                      return ChatCard(
+                        chat: chat,
                         onPressed: () => context.pushRoute(
                           ChatDetailsRoute(chat: chat),
                         ),

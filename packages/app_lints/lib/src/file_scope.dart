@@ -26,7 +26,7 @@ class FileScope._(final String package, final String path) {
 
   bool get _isUiKit => package == uiKit;
 
-  /// Raw colours, text styles, icons and dimensions.
+  /// Raw colors, text styles, icons and dimensions.
   bool get checksTokens => !(_isUiKit && path.startsWith('src/theme/'));
 
   /// Material and Cupertino widgets and functions that ui_kit replaces.

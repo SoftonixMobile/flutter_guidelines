@@ -72,7 +72,7 @@ typedef TaskCreateParams = TaskCreateRequest;
 - A wire type nobody outside `lib/data` needs has no domain name: `TokenResponse`, `ErrorResponse`.
 - A type that exists only in the app is unsuffixed and lives in `lib/domain/models/`: `UserData`.
 - A type that doesn't come from `app_api` keeps its name and is re-exported with `show`: `AuthStatus` from `api_client`.
-- Labels, colours and icons for an enum go into a presentation extension on the domain name. They are not a reason to turn an alias into a class.
+- Labels, colors and icons for an enum go into a presentation extension on the domain name. They are not a reason to turn an alias into a class.
 
 ## Mappers (`lib/data/mappers`)
 

@@ -7,7 +7,7 @@ import 'package:analyzer/error/error.dart';
 import '../elements.dart';
 import '../file_scope.dart';
 
-/// Bans colours that don't come from `AppColorsTheme`: `Color(...)` and its
+/// Bans colors that don't come from `AppColorsTheme`: `Color(...)` and its
 /// other constructors, `Colors.*`, `CupertinoColors.*` and the raw `AppColors`
 /// palette.
 class AvoidRawColors() extends AnalysisRule {
@@ -16,14 +16,14 @@ class AvoidRawColors() extends AnalysisRule {
   static const _name = 'avoid_raw_colors';
 
   static const _description =
-      'Read colours from AppColorsTheme, not from Color(...), Colors or the '
+      'Read colors from AppColorsTheme, not from Color(...), Colors or the '
       'raw AppColors palette.';
 
   static const code = LintCode(
     _name,
-    "'{0}' is a raw colour.",
+    "'{0}' is a raw color.",
     correctionMessage:
-        'Use a colour from AppColorsTheme (context.theme.colorsTheme). If none '
+        'Use a color from AppColorsTheme (context.theme.colorsTheme). If none '
         'fits, add a token to ui_kit.',
   );
 

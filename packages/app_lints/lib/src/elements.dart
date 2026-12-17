@@ -5,7 +5,7 @@ import 'package:analyzer/dart/ast/token.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/dart/element/element.dart';
 
-/// Libraries that declare the Flutter SDK's own colours, styles, icons and
+/// Libraries that declare the Flutter SDK's own colors, styles, icons and
 /// widgets. Material and Cupertino also ship as `material_ui` /
 /// `cupertino_ui`, which declare their own copies.
 const flutterLibraries = [

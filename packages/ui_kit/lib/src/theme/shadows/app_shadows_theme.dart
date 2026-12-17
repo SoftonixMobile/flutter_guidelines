@@ -13,7 +13,7 @@ class const AppShadowsTheme({
   @override @BoxShadowsEncoder() required final List<BoxShadow> lg,
   @override @BoxShadowsEncoder() required final List<BoxShadow> glass,
 
-  /// A coloured glow for highlighted content, drawn with the accent colour.
+  /// A colored glow for highlighted content, drawn with the accent color.
   @override @BoxShadowsEncoder() required final List<BoxShadow> accent,
 }) extends ThemeExtension<AppShadowsTheme> with _$AppShadowsThemeTailorMixin {
   factory light() => AppShadowsTheme._fromColors(

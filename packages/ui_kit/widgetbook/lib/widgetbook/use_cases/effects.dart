@@ -77,7 +77,7 @@ Widget buildGradients(BuildContext context) {
         title: 'glassHighlightStroke',
         description:
             'Sweep gradient for the glass rim, drawn here on the '
-            'primary colour.',
+            'primary color.',
         child: Container(
           height: 96,
           padding: const .all(AppBorderWidth.thick),
