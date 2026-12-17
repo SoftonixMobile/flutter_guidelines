@@ -1,0 +1,83 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:ui_kit_widgetbook/widgetbook/widgets/widgets.dart';
+import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
+
+import 'package:ui_kit/ui_kit.dart';
+
+@widgetbook.UseCase(
+  name: 'Curves & durations',
+  type: AppCurves,
+  path: '[Foundations]/Tokens',
+)
+Widget buildMotion(BuildContext context) {
+  final durations = {
+    'fast': AppDurations.fast,
+    'normal': AppDurations.normal,
+    'slow': AppDurations.slow,
+  };
+  final durationName = context.knobs.object.dropdown(
+    label: 'Duration',
+    options: durations.keys.toList(),
+    initialOption: 'slow',
+  );
+
+  return _MotionDemo(duration: durations[durationName]!);
+}
+
+class const _MotionDemo({
+  required final Duration duration,
+}) extends StatelessWidget {
+  static const Map<String, Curve> _curves = {
+    'standard': AppCurves.standard,
+    'emphasized': AppCurves.emphasized,
+    'decelerate': AppCurves.decelerate,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.theme.colorsTheme;
+
+    return ValueBuilder(
+      initialValue: false,
+      builder: (context, isEnd, onChanged) {
+        return ShowcasePage(
+          children: [
+            Align(
+              alignment: .centerLeft,
+              child: AppButton.primary(
+                label: 'Play (${duration.inMilliseconds} ms)',
+                leading: const Icon(AppIcons.chevronRight),
+                onPressed: () => onChanged(!isEnd),
+              ),
+            ),
+            for (final MapEntry(key: name, value: curve) in _curves.entries)
+              ShowcaseSection(
+                title: name,
+                child: Container(
+                  height: AppSpacing.xl4,
+                  decoration: BoxDecoration(
+                    color: colors.grey100,
+                    borderRadius: const .all(.circular(AppRadius.pill)),
+                  ),
+                  child: AnimatedAlign(
+                    duration: duration,
+                    curve: curve,
+                    alignment: isEnd ? .centerRight : .centerLeft,
+                    child: Container(
+                      width: AppSpacing.xl4,
+                      height: AppSpacing.xl4,
+                      decoration: BoxDecoration(
+                        color: colors.primary,
+                        shape: .circle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}

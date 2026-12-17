@@ -7,6 +7,7 @@ Future<T?> showAppDialog<T>({
   required String routeName,
   required WidgetBuilder builder,
   bool barrierDismissible = true,
+  bool useRootNavigator = true,
 }) {
   final colors = context.theme.colorsTheme;
 
@@ -14,6 +15,7 @@ Future<T?> showAppDialog<T>({
     context: context,
     routeSettings: RouteSettings(name: routeName),
     barrierDismissible: barrierDismissible,
+    useRootNavigator: useRootNavigator,
     barrierColor: colors.scrim,
     builder: builder,
   );

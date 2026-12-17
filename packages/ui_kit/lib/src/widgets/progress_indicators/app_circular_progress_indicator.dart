@@ -7,11 +7,11 @@ part 'app_circular_progress_indicator.style.dart';
 class const AppCircularProgressIndicator({
   super.key,
   final AppCircularProgressIndicatorSize size = .md,
+  final Color? color,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
-    final color = IconTheme.of(context).color ?? colors.primary;
+    final color = this.color ?? context.theme.colorsTheme.primary;
 
     return SizedBox.square(
       dimension: size.dimension,

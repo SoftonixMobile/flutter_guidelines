@@ -154,7 +154,10 @@ class const _ButtonContent({
         mainAxisSize: .min,
         spacing: AppButtonSize.gap,
         children: [
-          if (isLoading) const AppCircularProgressIndicator() else ?leading,
+          if (isLoading)
+            AppCircularProgressIndicator(color: iconColor)
+          else
+            ?leading,
           if (label case final label?)
             Flexible(
               child: Text(

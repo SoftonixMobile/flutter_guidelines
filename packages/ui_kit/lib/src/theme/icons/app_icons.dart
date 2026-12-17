@@ -25,4 +25,27 @@ abstract final class AppIcons() {
 
   // Custom (assets/icons/)
   static const IconData flag = AppCustomIcons.flag;
+
+  /// Every icon above by name, for catalogues. A new icon goes here too.
+  static const Map<String, IconData> all = {
+    'add': add,
+    'arrowBack': arrowBack,
+    'check': check,
+    'checkCircle': checkCircle,
+    'chevronDown': chevronDown,
+    'chevronRight': chevronRight,
+    'close': close,
+    'dashboard': dashboard,
+    'edit': edit,
+    'info': info,
+    'menu': menu,
+    'message': message,
+    'remove': remove,
+    'search': search,
+    'settings': settings,
+    'visibilityOff': visibilityOff,
+    'visibilityOn': visibilityOn,
+    'warningCircle': warningCircle,
+    'flag': flag,
+  };
 }

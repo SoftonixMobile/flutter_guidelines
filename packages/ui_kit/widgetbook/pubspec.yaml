@@ -1,0 +1,42 @@
+name: ui_kit_widgetbook
+description: Widgetbook catalogue of the ui_kit design system.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ^3.50.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_ui: ^1.1.7
+  material_ui: ^1.11.1
+  ui_kit:
+    path: ..
+  widgetbook: ^3.25.0
+  widgetbook_annotation: ^3.11.0
+
+dev_dependencies:
+  build_runner: ^2.16.1
+  very_good_analysis: ^11.1.0
+  widgetbook_generator: ^3.24.0
+
+flutter:
+  uses-material-design: true
+
+  # Same files as the app's (root assets/fonts/).
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-Italic.ttf
+          style: italic

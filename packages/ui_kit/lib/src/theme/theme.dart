@@ -34,6 +34,10 @@ abstract final class AppTheme() {
       brightness: brightness,
       fontFamily: fontFamily,
       scaffoldBackgroundColor: colors.background,
+      textTheme: TextTheme(
+        bodyMedium: typography.bodyLg.withColor(colors.textPrimary),
+      ),
+      iconTheme: IconThemeData(color: colors.textPrimary),
       colorScheme: .fromSeed(
         seedColor: colors.primary,
         brightness: brightness,

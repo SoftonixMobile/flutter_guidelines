@@ -4,6 +4,8 @@ Design tokens and theme shared by the app. Import everything through `package:ui
 
 The app depends on it by path (`ui_kit: path: packages/ui_kit`) but does not use it yet: its own theme in `lib/presentation/theme/` has clashing names.
 
+Browse every token and widget in the Widgetbook catalogue: `make widgetbook` (see [widgetbook/README.md](widgetbook/README.md)). A new widget gets a use case there.
+
 
 ## Tokens (`lib/src/theme/`)
 
