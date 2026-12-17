@@ -13,6 +13,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
   Color get primary;
   Color get primarySubtle;
   Color get onPrimary;
+  Color get accent;
   Color get success;
   Color get danger;
   Color get grey;
@@ -32,6 +33,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
     Color? primary,
     Color? primarySubtle,
     Color? onPrimary,
+    Color? accent,
     Color? success,
     Color? danger,
     Color? grey,
@@ -50,6 +52,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       primary: primary ?? this.primary,
       primarySubtle: primarySubtle ?? this.primarySubtle,
       onPrimary: onPrimary ?? this.onPrimary,
+      accent: accent ?? this.accent,
       success: success ?? this.success,
       danger: danger ?? this.danger,
       grey: grey ?? this.grey,
@@ -76,6 +79,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       primary: Color.lerp(primary, other.primary, t)!,
       primarySubtle: Color.lerp(primarySubtle, other.primarySubtle, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
       success: Color.lerp(success, other.success, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       grey: Color.lerp(grey, other.grey, t)!,
@@ -103,6 +107,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
               other.primarySubtle,
             ) &&
             const DeepCollectionEquality().equals(onPrimary, other.onPrimary) &&
+            const DeepCollectionEquality().equals(accent, other.accent) &&
             const DeepCollectionEquality().equals(success, other.success) &&
             const DeepCollectionEquality().equals(danger, other.danger) &&
             const DeepCollectionEquality().equals(grey, other.grey) &&
@@ -143,6 +148,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       const DeepCollectionEquality().hash(primary),
       const DeepCollectionEquality().hash(primarySubtle),
       const DeepCollectionEquality().hash(onPrimary),
+      const DeepCollectionEquality().hash(accent),
       const DeepCollectionEquality().hash(success),
       const DeepCollectionEquality().hash(danger),
       const DeepCollectionEquality().hash(grey),

@@ -23,6 +23,7 @@ Widget buildThemeColors(BuildContext context) {
           'primary': colors.primary,
           'primarySubtle': colors.primarySubtle,
           'onPrimary': colors.onPrimary,
+          'accent': colors.accent,
         }),
       ),
       ShowcaseSection(
@@ -86,6 +87,21 @@ Widget buildPalette(BuildContext context) {
           'primary700': AppColors.primary700,
           'primary800': AppColors.primary800,
           'primary900': AppColors.primary900,
+        }),
+      ),
+      ShowcaseSection(
+        title: 'Accent',
+        child: _SwatchGrid({
+          'accent50': AppColors.accent50,
+          'accent100': AppColors.accent100,
+          'accent200': AppColors.accent200,
+          'accent300': AppColors.accent300,
+          'accent400': AppColors.accent400,
+          'accent500': AppColors.accent500,
+          'accent600': AppColors.accent600,
+          'accent700': AppColors.accent700,
+          'accent800': AppColors.accent800,
+          'accent900': AppColors.accent900,
         }),
       ),
       ShowcaseSection(

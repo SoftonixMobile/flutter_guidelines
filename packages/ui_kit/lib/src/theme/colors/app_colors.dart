@@ -18,6 +18,18 @@ abstract final class AppColors() {
   static const primary800 = Color(0xFF073665);
   static const primary900 = Color(0xFF031B32);
 
+  // Accent — violet scale, for highlighted content
+  static const accent50 = Color(0xFFF5F3FF);
+  static const accent100 = Color(0xFFEDE9FE);
+  static const accent200 = Color(0xFFDDD6FE);
+  static const accent300 = Color(0xFFC4B5FD);
+  static const accent400 = Color(0xFFA78BFA);
+  static const accent500 = Color(0xFF8B5CF6);
+  static const accent600 = Color(0xFF7C3AED);
+  static const accent700 = Color(0xFF6D28D9);
+  static const accent800 = Color(0xFF5B21B6);
+  static const accent900 = Color(0xFF4C1D95);
+
   // Neutral — grey scale (cool, slightly blue)
   static const grey50 = Color(0xFFF8FAFC);
   static const grey100 = Color(0xFFF1F5F9);

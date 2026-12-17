@@ -30,6 +30,10 @@ class const _Content() extends StatelessWidget {
 
 @widgetbook.UseCase(name: 'Playground', type: AppCard)
 Widget buildAppCardPlayground(BuildContext context) {
+  final variant = context.enumKnob(
+    label: 'Variant',
+    values: AppCardVariant.values,
+  );
   final isPressable = context.knobs.boolean(
     label: 'Pressable (onPressed)',
     initialValue: true,
@@ -38,6 +42,7 @@ Widget buildAppCardPlayground(BuildContext context) {
   return ShowcaseCenter(
     maxWidth: 360,
     child: AppCard(
+      variant: variant,
       onPressed: isPressable ? () {} : null,
       child: const _Content(),
     ),
@@ -52,7 +57,8 @@ Widget buildAppCardStates(BuildContext context) {
         title: 'States',
         description:
             'Pressable when onPressed is given; press it to see the '
-            'pressed surface.',
+            'pressed surface. The accent variant highlights content with '
+            'an accent border and glow.',
         child: ShowcaseWrap(
           children: [
             const ShowcaseTile(
@@ -64,6 +70,20 @@ Widget buildAppCardStates(BuildContext context) {
               label: 'pressable',
               width: 280,
               child: AppCard(onPressed: () {}, child: const _Content()),
+            ),
+            const ShowcaseTile(
+              label: 'accent',
+              width: 280,
+              child: AppCard(variant: .accent, child: _Content()),
+            ),
+            ShowcaseTile(
+              label: 'accent, pressable',
+              width: 280,
+              child: AppCard(
+                variant: .accent,
+                onPressed: () {},
+                child: const _Content(),
+              ),
             ),
           ],
         ),

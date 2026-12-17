@@ -11,6 +11,7 @@ import 'package:flutter_guidelines/presentation/router/index.dart';
 import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'posts_bloc.dart';
+import 'widgets/index.dart';
 
 @RoutePage()
 class const PostsScreen({super.key})
@@ -70,11 +71,8 @@ class const PostsScreen({super.key})
                         itemBuilder: (context, index) {
                           final post = state.data[index];
 
-                          return AppListItem(
-                            leading: AppAvatar(name: post.name),
-                            title: post.name,
-                            subtitle: 'Post #${post.id}',
-                            trailing: const Icon(AppIcons.edit),
+                          return PostCard(
+                            post: post,
                             onPressed: () => _openForm(context, post: post),
                           );
                         },

@@ -17,6 +17,7 @@ Widget buildShadows(BuildContext context) {
     'md': shadows.md,
     'lg': shadows.lg,
     'glass': shadows.glass,
+    'accent': shadows.accent,
   };
 
   return ShowcasePage(

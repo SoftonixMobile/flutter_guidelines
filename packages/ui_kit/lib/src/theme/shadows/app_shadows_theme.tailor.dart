@@ -14,6 +14,7 @@ mixin _$AppShadowsThemeTailorMixin on ThemeExtension<AppShadowsTheme> {
   List<BoxShadow> get md;
   List<BoxShadow> get lg;
   List<BoxShadow> get glass;
+  List<BoxShadow> get accent;
 
   @override
   AppShadowsTheme copyWith({
@@ -21,12 +22,14 @@ mixin _$AppShadowsThemeTailorMixin on ThemeExtension<AppShadowsTheme> {
     List<BoxShadow>? md,
     List<BoxShadow>? lg,
     List<BoxShadow>? glass,
+    List<BoxShadow>? accent,
   }) {
     return AppShadowsTheme(
       sm: sm ?? this.sm,
       md: md ?? this.md,
       lg: lg ?? this.lg,
       glass: glass ?? this.glass,
+      accent: accent ?? this.accent,
     );
   }
 
@@ -41,6 +44,7 @@ mixin _$AppShadowsThemeTailorMixin on ThemeExtension<AppShadowsTheme> {
       md: const BoxShadowsEncoder().lerp(md, other.md, t),
       lg: const BoxShadowsEncoder().lerp(lg, other.lg, t),
       glass: const BoxShadowsEncoder().lerp(glass, other.glass, t),
+      accent: const BoxShadowsEncoder().lerp(accent, other.accent, t),
     );
   }
 
@@ -52,7 +56,8 @@ mixin _$AppShadowsThemeTailorMixin on ThemeExtension<AppShadowsTheme> {
             const DeepCollectionEquality().equals(sm, other.sm) &&
             const DeepCollectionEquality().equals(md, other.md) &&
             const DeepCollectionEquality().equals(lg, other.lg) &&
-            const DeepCollectionEquality().equals(glass, other.glass));
+            const DeepCollectionEquality().equals(glass, other.glass) &&
+            const DeepCollectionEquality().equals(accent, other.accent));
   }
 
   @override
@@ -63,6 +68,7 @@ mixin _$AppShadowsThemeTailorMixin on ThemeExtension<AppShadowsTheme> {
       const DeepCollectionEquality().hash(md),
       const DeepCollectionEquality().hash(lg),
       const DeepCollectionEquality().hash(glass),
+      const DeepCollectionEquality().hash(accent),
     );
   }
 }

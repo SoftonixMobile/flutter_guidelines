@@ -16,6 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$PostDto {
   int get id;
   String get title;
+  String get body;
+  bool get isExclusive;
 
   /// Create a copy of PostDto
   /// with the given fields replaced by the non-null parameter values.
@@ -35,20 +37,29 @@ mixin _$PostDto {
             other is PostDto &&
             (identical(other.id, _this.id) || other.id == _this.id) &&
             (identical(other.title, _this.title) ||
-                other.title == _this.title));
+                other.title == _this.title) &&
+            (identical(other.body, _this.body) || other.body == _this.body) &&
+            (identical(other.isExclusive, _this.isExclusive) ||
+                other.isExclusive == _this.isExclusive));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
     final _this = this as PostDto;
-    return Object.hash(runtimeType, _this.id, _this.title);
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.title,
+      _this.body,
+      _this.isExclusive,
+    );
   }
 
   @override
   String toString() {
     final _this = this as PostDto;
-    return 'PostDto(id: ${_this.id}, title: ${_this.title})';
+    return 'PostDto(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, isExclusive: ${_this.isExclusive})';
   }
 }
 
@@ -57,7 +68,7 @@ abstract mixin class $PostDtoCopyWith<$Res> {
   factory $PostDtoCopyWith(PostDto value, $Res Function(PostDto) _then) =
       _$PostDtoCopyWithImpl;
   @useResult
-  $Res call({int id, String title});
+  $Res call({int id, String title, String body, bool isExclusive});
 }
 
 /// @nodoc
@@ -71,7 +82,12 @@ class _$PostDtoCopyWithImpl<$Res> implements $PostDtoCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? title = null}) {
+  $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? body = null,
+    Object? isExclusive = null,
+  }) {
     return _then(
       PostDto(
         id: null == id
@@ -82,6 +98,14 @@ class _$PostDtoCopyWithImpl<$Res> implements $PostDtoCopyWith<$Res> {
             ? _self.title
             : title // ignore: cast_nullable_to_non_nullable
                   as String,
+        body: null == body
+            ? _self.body
+            : body // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isExclusive: null == isExclusive
+            ? _self.isExclusive
+            : isExclusive // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -90,7 +114,12 @@ class _$PostDtoCopyWithImpl<$Res> implements $PostDtoCopyWith<$Res> {
 /// @nodoc
 @JsonSerializable()
 class _PostDto implements PostDto {
-  const _PostDto({this.id = 0, this.title = ''});
+  const _PostDto({
+    this.id = 0,
+    this.title = '',
+    this.body = '',
+    this.isExclusive = false,
+  });
   factory _PostDto.fromJson(Map<String, dynamic> json) =>
       _$PostDtoFromJson(json);
 
@@ -100,6 +129,12 @@ class _PostDto implements PostDto {
   @override
   @JsonKey()
   final String title;
+  @override
+  @JsonKey()
+  final String body;
+  @override
+  @JsonKey()
+  final bool isExclusive;
 
   /// Create a copy of PostDto
   /// with the given fields replaced by the non-null parameter values.
@@ -120,18 +155,21 @@ class _PostDto implements PostDto {
         (other.runtimeType == runtimeType &&
             other is _PostDto &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.title, title) || other.title == title));
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.body, body) || other.body == body) &&
+            (identical(other.isExclusive, isExclusive) ||
+                other.isExclusive == isExclusive));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(runtimeType, id, title);
+    return Object.hash(runtimeType, id, title, body, isExclusive);
   }
 
   @override
   String toString() {
-    return 'PostDto(id: $id, title: $title)';
+    return 'PostDto(id: $id, title: $title, body: $body, isExclusive: $isExclusive)';
   }
 }
 
@@ -141,7 +179,7 @@ abstract mixin class _$PostDtoCopyWith<$Res> implements $PostDtoCopyWith<$Res> {
       __$PostDtoCopyWithImpl;
   @override
   @useResult
-  $Res call({int id, String title});
+  $Res call({int id, String title, String body, bool isExclusive});
 }
 
 /// @nodoc
@@ -155,7 +193,12 @@ class __$PostDtoCopyWithImpl<$Res> implements _$PostDtoCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $Res call({Object? id = null, Object? title = null}) {
+  $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? body = null,
+    Object? isExclusive = null,
+  }) {
     return _then(
       _PostDto(
         id: null == id
@@ -166,6 +209,14 @@ class __$PostDtoCopyWithImpl<$Res> implements _$PostDtoCopyWith<$Res> {
             ? _self.title
             : title // ignore: cast_nullable_to_non_nullable
                   as String,
+        body: null == body
+            ? _self.body
+            : body // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isExclusive: null == isExclusive
+            ? _self.isExclusive
+            : isExclusive // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }

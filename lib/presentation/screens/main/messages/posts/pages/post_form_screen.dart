@@ -54,14 +54,11 @@ class const PostFormScreen({
             padding: AppInsets.page,
             child: Column(
               crossAxisAlignment: .stretch,
+              spacing: AppSpacing.lg,
               children: [
-                TextInputFormField(
-                  fieldBloc: formBloc.name,
-                  labelText: 'Name',
-                  hintText: 'What is this post about?',
-                  onSubmitted: (_) => formBloc.submit(),
+                const Expanded(
+                  child: SingleChildScrollView(child: _PostFormFields()),
                 ),
-                const Spacer(),
                 FormSubmitButton(
                   formBloc: formBloc,
                   label: isEditing ? 'Save' : 'Create',
@@ -71,6 +68,52 @@ class const PostFormScreen({
           ),
         ),
       ),
+    );
+  }
+}
+
+class const _PostFormFields() extends StatefulWidget {
+  @override
+  State<_PostFormFields> createState() => _PostFormFieldsState();
+}
+
+class _PostFormFieldsState() extends State<_PostFormFields> {
+  final _descriptionFocusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _descriptionFocusNode.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final formBloc = context.read<PostFormBloc>();
+
+    return Column(
+      crossAxisAlignment: .stretch,
+      spacing: AppSpacing.lg,
+      children: [
+        TextInputFormField(
+          fieldBloc: formBloc.name,
+          labelText: 'Name',
+          hintText: 'What is this post about?',
+          nextFocusNode: _descriptionFocusNode,
+        ),
+        TextAreaFormField(
+          fieldBloc: formBloc.description,
+          focusNode: _descriptionFocusNode,
+          labelText: 'Description',
+          hintText: 'Tell readers more',
+          helperText: 'Up to ${PostFormBloc.descriptionMaxLength} characters',
+        ),
+        SwitchFormField(
+          fieldBloc: formBloc.isExclusive,
+          title: 'Exclusive',
+          subtitle: 'Highlight this post in the feed',
+        ),
+      ],
     );
   }
 }
