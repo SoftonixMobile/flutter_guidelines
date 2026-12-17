@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ui_kit/src/localization/index.dart';
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/buttons/index.dart';
 import 'package:ui_kit/src/widgets/dialogs/app_dialog.types.dart';
@@ -14,9 +15,6 @@ class const AppDialog({
   required final List<AppDialogAction> actions,
   final List<Widget> children = const [],
 }) extends StatelessWidget {
-  static const _minWidth = 280.0;
-  static const _maxWidth = 358.0;
-
   void _handle(BuildContext context, AppDialogAction action) {
     if (action.closesDialog) {
       Navigator.pop(context);
@@ -30,6 +28,8 @@ class const AppDialog({
     final theme = context.theme;
     final (colors, shadows) = (theme.colorsTheme, theme.shadowsTheme);
     final localizations = AppUiLocalizations.of(context);
+    const minWidth = 280.0;
+    const maxWidth = 358.0;
 
     return Dialog(
       backgroundColor: colors.transparent,
@@ -38,8 +38,8 @@ class const AppDialog({
       elevation: 0,
       insetPadding: AppInsets.pageHorizontal,
       constraints: const BoxConstraints(
-        minWidth: _minWidth,
-        maxWidth: _maxWidth,
+        minWidth: minWidth,
+        maxWidth: maxWidth,
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -50,13 +50,13 @@ class const AppDialog({
         ),
         child: Padding(
           padding: const .symmetric(
-            horizontal: AppSpacing.xl,
-            vertical: AppSpacing.lg,
+            horizontal: AppSpacingScale.xl,
+            vertical: AppSpacingScale.lg,
           ),
           child: Column(
             mainAxisSize: .min,
             crossAxisAlignment: .stretch,
-            spacing: AppSpacing.lg,
+            spacing: AppSpacing.stack,
             children: [
               _DialogHeader(
                 title: title,
@@ -67,7 +67,7 @@ class const AppDialog({
               ...children,
               Column(
                 crossAxisAlignment: .stretch,
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.group,
                 children: [
                   for (final (index, action) in actions.indexed)
                     AppButton(
@@ -107,12 +107,12 @@ class const _DialogHeader({
 
     return Column(
       crossAxisAlignment: crossAxisAlignment,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.group,
       children: [
         if (icon case final icon?) _DialogIcon(icon: icon, type: type),
         Column(
           crossAxisAlignment: crossAxisAlignment,
-          spacing: AppSpacing.xs,
+          spacing: AppSpacing.text,
           children: [
             Text(
               title,
@@ -136,20 +136,19 @@ class const _DialogIcon({
   required final IconData icon,
   required final AppDialogType type,
 }) extends StatelessWidget {
-  static const _dimension = 48.0;
-  static const _backgroundAlpha = 0.12;
-
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
     final color = type.color(colors);
+    const dimension = 48.0;
+    const backgroundAlpha = 0.12;
 
     return Container(
-      width: _dimension,
-      height: _dimension,
+      width: dimension,
+      height: dimension,
       alignment: .center,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: _backgroundAlpha),
+        color: color.withValues(alpha: backgroundAlpha),
         shape: .circle,
       ),
       child: Icon(icon, size: AppIconSize.lg, color: color),

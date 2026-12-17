@@ -17,7 +17,7 @@ class const ErrorView({
         padding: AppInsets.page,
         child: Column(
           mainAxisSize: .min,
-          spacing: AppSpacing.lg,
+          spacing: AppSpacing.stack,
           children: [
             Icon(
               AppIcons.warningCircle,

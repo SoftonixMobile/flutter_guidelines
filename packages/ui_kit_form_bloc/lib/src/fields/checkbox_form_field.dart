@@ -28,6 +28,7 @@ class const CheckboxFormField({
             value: state.value ?? false,
             title: title,
             subtitle: subtitle,
+            isRequired: state.isRequired,
             onChanged: canChange ? fieldBloc.changeValue : null,
           ),
         );

@@ -7,6 +7,9 @@ import 'package:ui_kit/ui_kit.dart';
 
 const _tileWidth = 240.0;
 
+/// Indent of the options nested under the "All channels" checkbox.
+const double _nestedIndent = 24;
+
 typedef _TextKnobs = ({String? title, String? subtitle});
 
 _TextKnobs _textKnobs(BuildContext context, {required String title}) {
@@ -36,6 +39,7 @@ Widget buildAppCheckboxPlayground(BuildContext context) {
       null => 'mixed (null)',
     },
   );
+  final isRequired = context.knobs.boolean(label: 'Required');
   final isEnabled = context.knobs.boolean(
     label: 'Enabled',
     initialValue: true,
@@ -49,6 +53,7 @@ Widget buildAppCheckboxPlayground(BuildContext context) {
         child: AppCheckbox(
           title: title,
           subtitle: subtitle,
+          isRequired: isRequired,
           value: value,
           onChanged: isEnabled ? onChanged : null,
         ),
@@ -115,7 +120,7 @@ class const _CheckboxGroup() extends StatelessWidget {
 
         return Column(
           crossAxisAlignment: .start,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.group,
           children: [
             AppCheckbox(
               title: 'All channels',
@@ -124,7 +129,7 @@ class const _CheckboxGroup() extends StatelessWidget {
             ),
             for (final option in _options)
               Padding(
-                padding: const .only(left: AppSpacing.xl2),
+                padding: const .only(left: _nestedIndent),
                 child: AppCheckbox(
                   title: option,
                   value: selected.contains(option),
@@ -164,7 +169,7 @@ Widget buildAppRadioPlayground(BuildContext context) {
       return ShowcaseCenter(
         child: Column(
           crossAxisAlignment: .stretch,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.group,
           children: [
             for (final MapEntry(key: value, value: (title, subtitle))
                 in plans.entries)
@@ -224,6 +229,7 @@ Widget buildAppSwitchPlayground(BuildContext context) {
     values: AppSwitchSize.values,
     initial: AppSwitchSize.md,
   );
+  final isRequired = context.knobs.boolean(label: 'Required');
   final isEnabled = context.knobs.boolean(
     label: 'Enabled',
     initialValue: true,
@@ -237,6 +243,7 @@ Widget buildAppSwitchPlayground(BuildContext context) {
           title: title,
           subtitle: subtitle,
           size: size,
+          isRequired: isRequired,
           value: value,
           onChanged: isEnabled ? onChanged : null,
         ),

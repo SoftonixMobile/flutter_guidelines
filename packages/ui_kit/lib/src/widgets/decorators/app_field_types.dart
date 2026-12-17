@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 
 class const AppFieldDecoration({
@@ -13,8 +14,8 @@ class const AppFieldDecoration({
 }) {
   static const defaultHeight = 48.0;
   static const defaultPadding = EdgeInsets.symmetric(
-    horizontal: AppSpacing.md,
-    vertical: AppSpacing.mdPlus,
+    horizontal: AppSpacingScale.md,
+    vertical: AppSpacingScale.mdPlus,
   );
   static const defaultBorderRadius = BorderRadius.all(
     .circular(AppRadius.sm),

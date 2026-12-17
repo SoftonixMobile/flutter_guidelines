@@ -42,8 +42,6 @@ class const _RadioCircle({
   required final bool isSelected,
   required final bool isEnabled,
 }) extends StatelessWidget {
-  static const double _dotSize = 8;
-
   @override
   Widget build(BuildContext context) {
     final SelectionControlStyle(
@@ -56,6 +54,7 @@ class const _RadioCircle({
       isSelected: isSelected,
     );
     const duration = AppDurations.fast;
+    const dotSize = 8.0;
 
     return AnimatedContainer(
       duration: duration,
@@ -73,8 +72,8 @@ class const _RadioCircle({
         scale: isSelected ? 1 : 0,
         child: AnimatedContainer(
           duration: duration,
-          width: _dotSize,
-          height: _dotSize,
+          width: dotSize,
+          height: dotSize,
           decoration: BoxDecoration(
             color: glyph,
             shape: .circle,

@@ -31,7 +31,7 @@ class const CheckboxGroupFormField<T>({
           ),
           child: Column(
             crossAxisAlignment: .stretch,
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.group,
             children: [
               for (final option in state.options)
                 AppCheckbox(

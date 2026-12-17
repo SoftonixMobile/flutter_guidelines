@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 
 class const AppBottomSheet({
@@ -13,21 +14,19 @@ class const AppBottomSheet({
   final bool hasFixedHeightWithKeyboard = false,
   required final Widget child,
 }) extends StatelessWidget {
-  static const _keyboardHeightFactor = 0.7;
-  static const _minFixedHeight = 320.0;
-
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
     final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
-    final bottomPadding = AppSpacing.lg + MediaQuery.paddingOf(context).bottom;
+    final bottomPadding =
+        AppSpacingScale.lg + MediaQuery.paddingOf(context).bottom;
 
     final isFixedHeight = hasFixedHeightWithKeyboard && keyboardHeight > 0;
     final childPadding = EdgeInsets.fromLTRB(
-      AppSpacing.xl2,
+      AppSpacingScale.xl2,
       0,
-      AppSpacing.xl2,
+      AppSpacingScale.xl2,
       footer == null ? bottomPadding : 0,
     );
 
@@ -39,10 +38,10 @@ class const AppBottomSheet({
         if (title case final title?)
           Padding(
             padding: const .fromLTRB(
-              AppSpacing.xl2,
+              AppSpacingScale.xl2,
               0,
-              AppSpacing.xl2,
-              AppSpacing.lg,
+              AppSpacingScale.xl2,
+              AppSpacingScale.lg,
             ),
             child: Text(
               title,
@@ -52,10 +51,10 @@ class const AppBottomSheet({
         if (header case final header?)
           Padding(
             padding: const .fromLTRB(
-              AppSpacing.xl2,
+              AppSpacingScale.xl2,
               0,
-              AppSpacing.xl2,
-              AppSpacing.lg,
+              AppSpacingScale.xl2,
+              AppSpacingScale.lg,
             ),
             child: header,
           ),
@@ -72,9 +71,9 @@ class const AppBottomSheet({
         if (footer case final footer?)
           Padding(
             padding: .fromLTRB(
-              AppSpacing.xl2,
-              AppSpacing.xl2,
-              AppSpacing.xl2,
+              AppSpacingScale.xl2,
+              AppSpacingScale.xl2,
+              AppSpacingScale.xl2,
               bottomPadding,
             ),
             child: footer,
@@ -88,11 +87,13 @@ class const AppBottomSheet({
 
     // The sheet keeps about the same height when the keyboard opens. On a
     // short screen that leaves too little room, so take at least
-    // [_minFixedHeight]; the route's max height still caps it.
+    // `minFixedHeight`; the route's max height still caps it.
+    const keyboardHeightFactor = 0.7;
+    const minFixedHeight = 320.0;
     final screenHeight = MediaQuery.sizeOf(context).height;
     final fixedHeight = math.max(
-      screenHeight * _keyboardHeightFactor - keyboardHeight,
-      _minFixedHeight,
+      screenHeight * keyboardHeightFactor - keyboardHeight,
+      minFixedHeight,
     );
 
     return SizedBox(height: fixedHeight, child: body);
@@ -100,17 +101,19 @@ class const AppBottomSheet({
 }
 
 class const _DragHandle() extends StatelessWidget {
-  static const _size = Size(96, 4);
-
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
+    const size = Size(96, 4);
 
     return Padding(
-      padding: const .only(top: AppSpacing.md, bottom: AppSpacing.xl3),
+      padding: const .only(
+        top: AppSpacingScale.md,
+        bottom: AppSpacingScale.xl3,
+      ),
       child: Center(
         child: SizedBox.fromSize(
-          size: _size,
+          size: size,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: colors.border,

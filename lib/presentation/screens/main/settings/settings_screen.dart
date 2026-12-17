@@ -28,14 +28,14 @@ class const SettingsScreen({super.key}) extends StatelessWidget {
             title: 'Preferences',
             child: Column(
               crossAxisAlignment: .stretch,
-              spacing: AppSpacing.lg,
+              spacing: AppSpacing.stack,
               children: [
                 LanguageDropdown(),
                 ThemeSwitch(),
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.xl2),
+          const SizedBox(height: AppSpacing.section),
           _Section(
             title: 'Account',
             child: AppButton(
@@ -63,7 +63,7 @@ class const _Section({
 
     return Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.group,
       children: [
         Text(
           title,

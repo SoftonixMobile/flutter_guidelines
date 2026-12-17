@@ -25,7 +25,7 @@ class const AppListItem({
           color: colors.textSecondary,
         ),
         child: Row(
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.inline,
           children: [
             ?leading,
             Expanded(

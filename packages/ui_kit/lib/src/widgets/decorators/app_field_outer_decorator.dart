@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/decorators/app_field_types.dart';
 
@@ -19,7 +20,7 @@ class const AppFieldOuterDecorator({
       children: [
         if (labelText case final labelText?)
           Padding(
-            padding: const .only(bottom: AppSpacing.sm),
+            padding: const .only(bottom: AppSpacingScale.sm),
             child: _FieldLabel(
               text: labelText,
               isRequired: decoration.isRequired,
@@ -28,7 +29,7 @@ class const AppFieldOuterDecorator({
         child,
         if (errorText ?? helperText case final supportingText?)
           Padding(
-            padding: const .only(top: AppSpacing.xs),
+            padding: const .only(top: AppSpacingScale.xs),
             child: _FieldSupportingText(
               text: supportingText,
               isError: errorText != null,
@@ -50,7 +51,7 @@ class const _FieldLabel({
     final textStyle = typography.bodySm;
 
     return Row(
-      spacing: AppSpacing.xxs,
+      spacing: AppSpacingScale.xxs,
       children: [
         Flexible(
           child: Text(

@@ -10,8 +10,8 @@ Every field draws its label, required mark, helper and error text with `AppField
 | --- | --- | --- |
 | `TextInputFormField` | `TextFieldBloc` | `AppTextInput` (mask, obscure toggle, focus chaining via `nextFocusNode`) |
 | `TextAreaFormField` | `TextFieldBloc` | `AppTextArea` |
-| `CheckboxFormField` | `BooleanFieldBloc` | `AppCheckbox`; a `null` value shows unchecked |
-| `SwitchFormField` | `BooleanFieldBloc` | `AppSwitch`; a `null` value shows off |
+| `CheckboxFormField` | `BooleanFieldBloc` | `AppCheckbox`; a `null` value shows unchecked; the required mark follows `title` |
+| `SwitchFormField` | `BooleanFieldBloc` | `AppSwitch`; a `null` value shows off; the required mark follows `title` |
 | `CheckboxGroupFormField<T>` | `MultiSelectFieldBloc<T>` | a column of `AppCheckbox`, one per option |
 | `RadioGroupFormField<T>` | `SelectFieldBloc<T>` | a column of `AppRadio`, one per option |
 | `SingleDropdownFormField<T>` | `SelectFieldBloc<T>` | `AppDropdown`; can't be cleared once set unless `isClearable` |

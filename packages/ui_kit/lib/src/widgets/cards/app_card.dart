@@ -7,7 +7,7 @@ import 'package:ui_kit/src/widgets/cards/app_card.types.dart';
 class const AppCard({
   super.key,
   final AppCardVariant variant = .plain,
-  final EdgeInsetsGeometry padding = const .all(AppSpacing.lg),
+  final EdgeInsetsGeometry padding = AppInsets.card,
   final VoidCallback? onPressed,
   required final Widget child,
 }) extends StatelessWidget {

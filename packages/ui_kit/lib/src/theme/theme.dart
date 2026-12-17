@@ -1,31 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 
 abstract final class AppTheme() {
-  static ThemeData light({String? fontFamily}) => _build(
-    brightness: .light,
-    fontFamily: fontFamily,
-    colors: AppColorsTheme.light(),
-    shadows: AppShadowsTheme.light(),
-    gradients: AppGradientsTheme.light(),
-  );
+  static ThemeData light({String? fontFamily}) =>
+      fromColors(AppColorsTheme.light(), fontFamily: fontFamily);
 
-  static ThemeData dark({String? fontFamily}) => _build(
-    brightness: .dark,
-    fontFamily: fontFamily,
-    colors: AppColorsTheme.dark(),
-    shadows: AppShadowsTheme.dark(),
-    gradients: AppGradientsTheme.dark(),
-  );
+  static ThemeData dark({String? fontFamily}) =>
+      fromColors(AppColorsTheme.dark(), fontFamily: fontFamily);
 
-  static ThemeData _build({
-    required Brightness brightness,
-    required String? fontFamily,
-    required AppColorsTheme colors,
-    required AppShadowsTheme shadows,
-    required AppGradientsTheme gradients,
-  }) {
+  static ThemeData fromColors(AppColorsTheme colors, {String? fontFamily}) {
+    final brightness = ThemeData.estimateBrightnessForColor(colors.background);
     final typography = AppTypographyTheme.fromFontFamily(
       fontFamily: fontFamily,
     );
@@ -65,9 +51,14 @@ abstract final class AppTheme() {
       dividerTheme: DividerThemeData(
         color: colors.border,
         thickness: AppBorderWidth.thin,
-        space: AppSpacing.lg,
+        space: AppSpacingScale.lg,
       ),
-      extensions: [colors, typography, shadows, gradients],
+      extensions: [
+        colors,
+        typography,
+        AppShadowsTheme.fromColors(colors),
+        AppGradientsTheme.fromColors(colors),
+      ],
     );
   }
 }

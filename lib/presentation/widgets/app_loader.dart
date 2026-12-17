@@ -14,10 +14,6 @@ class const AppLoader({super.key}) extends StatefulWidget {
 class _AppLoaderState()
     extends State<AppLoader>
     with SingleTickerProviderStateMixin {
-  static final _pulseDuration = AppDurations.slow * 2;
-  static const _minLogoSize = 96.0;
-  static const _logoSizeFactor = 0.25;
-
   late final AnimationController _controller;
   late final Animation<double> _scale;
   late final Animation<double> _opacity;
@@ -28,7 +24,7 @@ class _AppLoaderState()
 
     _controller = AnimationController(
       vsync: this,
-      duration: _pulseDuration,
+      duration: AppDurations.slow * 2,
     )..repeat(reverse: true);
 
     final curve = CurvedAnimation(
@@ -49,9 +45,11 @@ class _AppLoaderState()
 
   @override
   Widget build(BuildContext context) {
+    const minLogoSize = 96.0;
+    const logoSizeFactor = 0.25;
     final logoSize = math.max(
-      _minLogoSize,
-      MediaQuery.sizeOf(context).shortestSide * _logoSizeFactor,
+      minLogoSize,
+      MediaQuery.sizeOf(context).shortestSide * logoSizeFactor,
     );
 
     return Scaffold(

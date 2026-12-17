@@ -36,14 +36,14 @@ class const DropdownListItem<T>({
           );
         }),
         child: Padding(
-          padding: const .all(AppSpacing.md),
+          padding: AppInsets.cardCompact,
           child: IconTheme.merge(
             data: IconThemeData(
               size: AppIconSize.md,
               color: isEnabled ? colors.textSecondary : colors.border,
             ),
             child: Row(
-              spacing: AppSpacing.sm,
+              spacing: AppSpacing.inlineTight,
               children: [
                 ?item.leading,
                 Expanded(

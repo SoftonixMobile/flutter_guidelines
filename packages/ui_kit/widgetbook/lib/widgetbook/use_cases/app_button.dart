@@ -192,6 +192,8 @@ class const _Backdrop({
   required final AppButtonSurface surface,
   required final Widget child,
 }) extends StatelessWidget {
+  static const double _iconSize = 64;
+
   @override
   Widget build(BuildContext context) {
     if (surface == .plain) {
@@ -218,7 +220,7 @@ class const _Backdrop({
             top: 30.0 + (i ~/ 4) * 120,
             child: Icon(
               AppIcons.all.values.elementAt(i),
-              size: 64,
+              size: _iconSize,
               color: colors.onPrimary.withValues(alpha: 0.7),
             ),
           ),

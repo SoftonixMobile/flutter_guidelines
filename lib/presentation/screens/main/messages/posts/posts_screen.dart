@@ -62,12 +62,15 @@ class const PostsScreen({super.key})
                     ),
                     .success => SliverPadding(
                       padding: AppInsets.page.copyWith(
-                        bottom: AppSpacing.xl5 * 2,
+                        bottom:
+                            AppInsets.page.bottom +
+                            AppButtonSize.lg.height +
+                            AppSpacing.stack,
                       ),
                       sliver: SliverList.separated(
                         itemCount: state.data.length,
                         separatorBuilder: (_, _) =>
-                            const SizedBox(height: AppSpacing.sm),
+                            const SizedBox(height: AppSpacing.list),
                         itemBuilder: (context, index) {
                           final post = state.data[index];
 
@@ -88,9 +91,9 @@ class const PostsScreen({super.key})
           ),
         ),
         Positioned(
-          left: AppSpacing.none,
-          right: AppSpacing.none,
-          bottom: AppSpacing.xl2,
+          left: 0,
+          right: 0,
+          bottom: AppInsets.page.bottom,
           child: Center(
             child: AppButton.primary(
               label: 'New post',

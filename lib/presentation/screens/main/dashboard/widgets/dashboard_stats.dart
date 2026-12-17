@@ -12,7 +12,7 @@ class const DashboardStats({
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.list,
       children: [
         Expanded(
           child: _StatCard(
@@ -49,15 +49,18 @@ class const _StatCard({
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
+    const iconBoxDimension = 36.0;
 
     return AppCard(
       onPressed: onPressed,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.group,
         children: [
           Container(
-            padding: const .all(AppSpacing.sm),
+            width: iconBoxDimension,
+            height: iconBoxDimension,
+            alignment: .center,
             decoration: BoxDecoration(
               color: colors.primarySubtle,
               borderRadius: const .all(.circular(AppRadius.sm)),

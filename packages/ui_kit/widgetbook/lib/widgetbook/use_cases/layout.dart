@@ -4,49 +4,92 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import 'package:ui_kit/ui_kit.dart';
 
+/// Size of a block in the spacing roles.
+const double _blockWidth = 96;
+const double _blockHeight = 24;
+
+/// Height of the box drawn inside each inset.
+const double _contentHeight = 40;
+
 @widgetbook.UseCase(
-  name: 'Scale',
+  name: 'Roles',
   type: AppSpacing,
   path: '[Foundations]/Tokens',
 )
 Widget buildSpacing(BuildContext context) {
-  final colors = context.theme.colorsTheme;
-  const values = {
-    'xxs': AppSpacing.xxs,
-    'xs': AppSpacing.xs,
-    'sm': AppSpacing.sm,
-    'md': AppSpacing.md,
-    'mdPlus': AppSpacing.mdPlus,
-    'lg': AppSpacing.lg,
-    'xl': AppSpacing.xl,
-    'xl2': AppSpacing.xl2,
-    'xl3': AppSpacing.xl3,
-    'xl4': AppSpacing.xl4,
-    'xl5': AppSpacing.xl5,
-  };
+  const roles = [
+    (
+      'section',
+      AppSpacing.section,
+      Axis.vertical,
+      'between sections of a page',
+    ),
+    (
+      'stack',
+      AppSpacing.stack,
+      Axis.vertical,
+      'between sibling blocks: form fields, dialog body',
+    ),
+    (
+      'group',
+      AppSpacing.group,
+      Axis.vertical,
+      'heading → its content, options of a group',
+    ),
+    (
+      'list',
+      AppSpacing.list,
+      Axis.vertical,
+      'between cards in a list or a row',
+    ),
+    ('inline', AppSpacing.inline, Axis.horizontal, 'avatar or icon ↔ text'),
+    (
+      'inlineTight',
+      AppSpacing.inlineTight,
+      Axis.horizontal,
+      'pieces in a row: name ↔ time',
+    ),
+    (
+      'text',
+      AppSpacing.text,
+      Axis.vertical,
+      'lines of a text block: title ↔ subtitle',
+    ),
+    ('hairline', AppSpacing.hairline, Axis.vertical, 'options of a dropdown'),
+  ];
 
   return ShowcasePage(
     children: [
-      for (final MapEntry(key: name, :value) in values.entries)
-        Row(
-          spacing: AppSpacing.lg,
-          children: [
-            SizedBox(
-              width: 96,
-              child: ShowcaseCaption(text: name, detail: _px(value)),
-            ),
-            Container(
-              width: value,
-              height: AppSpacing.xl2,
-              decoration: BoxDecoration(
-                color: colors.primary,
-                borderRadius: const .all(.circular(AppRadius.xs / 2)),
-              ),
-            ),
-          ],
+      for (final (name, value, axis, purpose) in roles)
+        ShowcaseSection(
+          title: name,
+          description: '${_px(value)} · $purpose',
+          child: Flex(
+            direction: axis,
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
+            spacing: value,
+            children: const [_Block(), _Block()],
+          ),
         ),
     ],
   );
+}
+
+class const _Block() extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.theme.colorsTheme;
+
+    return Container(
+      width: _blockWidth,
+      height: _blockHeight,
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: const .all(.circular(AppRadius.xs)),
+      ),
+    );
+  }
 }
 
 @widgetbook.UseCase(
@@ -60,6 +103,9 @@ Widget buildInsets(BuildContext context) {
     'page': AppInsets.page,
     'pageHorizontal': AppInsets.pageHorizontal,
     'listItem': AppInsets.listItem,
+    'card': AppInsets.card,
+    'cardCompact': AppInsets.cardCompact,
+    'panel': AppInsets.panel,
   };
 
   return ShowcasePage(
@@ -76,7 +122,7 @@ Widget buildInsets(BuildContext context) {
             child: Padding(
               padding: insets,
               child: Container(
-                height: AppSpacing.xl4,
+                height: _contentHeight,
                 decoration: BoxDecoration(
                   color: colors.surface,
                   border: .fromBorderSide(colors.borderSide),
@@ -110,13 +156,13 @@ Widget buildRadius(BuildContext context) {
   return ShowcasePage(
     children: [
       Wrap(
-        spacing: AppSpacing.xl2,
-        runSpacing: AppSpacing.xl2,
+        spacing: AppSpacing.section,
+        runSpacing: AppSpacing.section,
         children: [
           for (final MapEntry(key: name, value: radius) in values.entries)
             Column(
               crossAxisAlignment: .start,
-              spacing: AppSpacing.sm,
+              spacing: AppSpacing.inlineTight,
               children: [
                 Container(
                   width: 96,
@@ -156,13 +202,13 @@ Widget buildBorderWidth(BuildContext context) {
   return ShowcasePage(
     children: [
       Wrap(
-        spacing: AppSpacing.xl2,
-        runSpacing: AppSpacing.xl2,
+        spacing: AppSpacing.section,
+        runSpacing: AppSpacing.section,
         children: [
           for (final MapEntry(key: name, value: width) in values.entries)
             Column(
               crossAxisAlignment: .start,
-              spacing: AppSpacing.sm,
+              spacing: AppSpacing.inlineTight,
               children: [
                 Container(
                   width: 96,
@@ -199,13 +245,13 @@ Widget buildIconSize(BuildContext context) {
   return ShowcasePage(
     children: [
       Wrap(
-        spacing: AppSpacing.xl3,
-        runSpacing: AppSpacing.xl2,
+        spacing: AppSpacing.section,
+        runSpacing: AppSpacing.section,
         crossAxisAlignment: .end,
         children: [
           for (final MapEntry(key: name, value: size) in values.entries)
             Column(
-              spacing: AppSpacing.sm,
+              spacing: AppSpacing.inlineTight,
               children: [
                 Icon(AppIcons.settings, size: size),
                 ShowcaseCaption(text: name, detail: _px(size)),

@@ -77,8 +77,9 @@ class _AppDropdownState<T>() extends State<AppDropdown<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
-    final decoration = widget.decoration;
-    final AppFieldDecoration(:isEnabled) = decoration;
+
+    final isEnabled = widget.decoration.isEnabled && widget.onChanged != null;
+    final decoration = widget.decoration.copyWith(isEnabled: isEnabled);
     final selectedItems = _selectedItems;
     final canRemove = isEnabled && selectedItems.length > widget.minSelected;
 

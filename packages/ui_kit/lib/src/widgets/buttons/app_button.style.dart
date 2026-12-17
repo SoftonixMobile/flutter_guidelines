@@ -15,15 +15,15 @@ enum AppButtonSize({
   required final double height,
   required final double horizontalPadding,
 }) {
-  xs(height: 28, horizontalPadding: AppSpacing.md),
-  sm(height: 36, horizontalPadding: AppSpacing.md),
-  md(height: 40, horizontalPadding: AppSpacing.mdPlus),
-  lg(height: 44, horizontalPadding: AppSpacing.lg);
+  xs(height: 28, horizontalPadding: AppSpacingScale.md),
+  sm(height: 36, horizontalPadding: AppSpacingScale.md),
+  md(height: 40, horizontalPadding: AppSpacingScale.mdPlus),
+  lg(height: 44, horizontalPadding: AppSpacingScale.lg);
 
   static const double iconSize = AppIconSize.md;
-  static const double gap = AppSpacing.xs;
+  static const double gap = AppSpacingScale.xs;
 
-  static const double iconSideInset = AppSpacing.xs;
+  static const double iconSideInset = AppSpacingScale.xs;
 
   double get iconOnlyPadding => (height - iconSize) / 2;
 

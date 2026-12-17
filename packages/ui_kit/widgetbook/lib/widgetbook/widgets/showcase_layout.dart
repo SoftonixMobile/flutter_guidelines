@@ -12,7 +12,7 @@ class const ShowcasePage({
       padding: AppInsets.page,
       child: Column(
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.xl3,
+        spacing: AppSpacing.section,
         children: children,
       ),
     );
@@ -32,11 +32,11 @@ class const ShowcaseSection({
 
     return Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.group,
       children: [
         Column(
           crossAxisAlignment: .stretch,
-          spacing: AppSpacing.xxs,
+          spacing: AppSpacing.hairline,
           children: [
             Text(
               title,
@@ -108,8 +108,8 @@ class const ShowcaseWrap({
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: AppSpacing.xl2,
-      runSpacing: AppSpacing.xl,
+      spacing: AppSpacing.section,
+      runSpacing: AppSpacing.section,
       crossAxisAlignment: .end,
       children: children,
     );
@@ -130,7 +130,7 @@ class const ShowcaseTile({
     final tile = Column(
       mainAxisSize: .min,
       crossAxisAlignment: .start,
-      spacing: AppSpacing.sm,
+      spacing: AppSpacing.inlineTight,
       children: [
         ShowcaseCaption(text: label),
         child,

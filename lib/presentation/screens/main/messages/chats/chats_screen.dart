@@ -49,7 +49,7 @@ class const ChatsScreen({super.key})
                   sliver: SliverList.separated(
                     itemCount: state.chats.length,
                     separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.md),
+                        const SizedBox(height: AppSpacing.list),
                     itemBuilder: (context, index) {
                       final chat = state.chats[index];
 

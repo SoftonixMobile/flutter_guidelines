@@ -11,6 +11,7 @@ class const AppColorsTheme({
   @override required final Color primarySubtle,
   @override required final Color onPrimary,
   @override required final Color accent,
+  @override required final Color accentGlow,
   @override required final Color success,
   @override required final Color danger,
   @override required final Color grey,
@@ -24,12 +25,14 @@ class const AppColorsTheme({
   @override required final Color scrim,
   @override required final Color pressedOverlay,
   @override required final Color transparent,
+  @override required final Color highlight,
 }) extends ThemeExtension<AppColorsTheme> with _$AppColorsThemeTailorMixin {
-  factory light() => const AppColorsTheme(
+  factory light() => AppColorsTheme(
     primary: AppColors.primary500,
     primarySubtle: AppColors.primary50,
     onPrimary: AppColors.white,
     accent: AppColors.accent500,
+    accentGlow: AppColors.accent500.withValues(alpha: 0.3),
     success: AppColors.success,
     danger: AppColors.danger,
     grey: AppColors.grey500,
@@ -43,13 +46,15 @@ class const AppColorsTheme({
     scrim: AppColors.black40,
     pressedOverlay: AppColors.black10,
     transparent: AppColors.transparent,
+    highlight: AppColors.white,
   );
 
-  factory dark() => const AppColorsTheme(
+  factory dark() => AppColorsTheme(
     primary: AppColors.primary400,
     primarySubtle: AppColors.primary900,
     onPrimary: AppColors.white,
     accent: AppColors.accent400,
+    accentGlow: AppColors.accent400.withValues(alpha: 0.4),
     success: AppColors.success,
     danger: AppColors.danger,
     grey: AppColors.grey400,
@@ -63,5 +68,6 @@ class const AppColorsTheme({
     scrim: AppColors.black40,
     pressedOverlay: AppColors.black10,
     transparent: AppColors.transparent,
+    highlight: AppColors.white,
   );
 }

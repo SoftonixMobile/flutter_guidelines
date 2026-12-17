@@ -25,7 +25,7 @@ Widget buildAppSearchInputPlayground(BuildContext context) {
       return ShowcaseCenter(
         child: Column(
           crossAxisAlignment: .stretch,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.group,
           children: [
             AppSearchInput(
               hintText: hint,

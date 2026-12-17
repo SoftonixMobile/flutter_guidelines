@@ -30,6 +30,7 @@ class const SwitchFormField({
             title: title,
             subtitle: subtitle,
             size: size,
+            isRequired: state.isRequired,
             onChanged: canChange ? fieldBloc.changeValue : null,
           ),
         );

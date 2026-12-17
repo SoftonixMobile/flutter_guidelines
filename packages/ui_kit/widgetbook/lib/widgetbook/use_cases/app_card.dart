@@ -13,7 +13,7 @@ class const _Content() extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: .start,
-      spacing: AppSpacing.xs,
+      spacing: AppSpacing.text,
       children: [
         Text(
           'Card title',

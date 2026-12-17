@@ -24,6 +24,7 @@ Widget buildThemeColors(BuildContext context) {
           'primarySubtle': colors.primarySubtle,
           'onPrimary': colors.onPrimary,
           'accent': colors.accent,
+          'accentGlow': colors.accentGlow,
         }),
       ),
       ShowcaseSection(
@@ -57,6 +58,7 @@ Widget buildThemeColors(BuildContext context) {
           'scrim': colors.scrim,
           'pressedOverlay': colors.pressedOverlay,
           'transparent': colors.transparent,
+          'highlight': colors.highlight,
         }),
       ),
     ],
@@ -139,8 +141,8 @@ class const _SwatchGrid(final Map<String, Color> _colors)
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: AppSpacing.lg,
-      runSpacing: AppSpacing.lg,
+      spacing: AppSpacing.stack,
+      runSpacing: AppSpacing.stack,
       children: [
         for (final MapEntry(key: name, value: color) in _colors.entries)
           _Swatch(name: name, color: color),
@@ -169,7 +171,7 @@ class const _Swatch({
       width: _width,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: AppSpacing.sm,
+        spacing: AppSpacing.inlineTight,
         children: [
           Container(
             height: _height,

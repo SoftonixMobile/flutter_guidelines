@@ -11,6 +11,7 @@ class const AppSwitch({
   final String? title,
   final String? subtitle,
   final AppSwitchSize size = .md,
+  final bool isRequired = false,
   required final ValueChanged<bool>? onChanged,
 }) extends StatelessWidget {
   @override
@@ -19,9 +20,11 @@ class const AppSwitch({
       child: Semantics(
         toggled: value,
         enabled: onChanged != null,
+        isRequired: isRequired,
         child: SelectionControlTile(
           title: title,
           subtitle: subtitle,
+          isRequired: isRequired,
           onTap: switch (onChanged) {
             final onChanged? => () => onChanged(!value),
             null => null,

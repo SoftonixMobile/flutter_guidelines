@@ -10,8 +10,6 @@ class const ChatCard({
   required final Chat chat,
   final VoidCallback? onPressed,
 }) extends StatelessWidget {
-  static const _maxBadgeCount = 99;
-
   List<BoxShadow> _shadows(
     AppColorsTheme colors, {
     required bool hasUnread,
@@ -82,9 +80,9 @@ class const ChatCard({
         );
       }),
       child: Padding(
-        padding: const .all(AppSpacing.md),
+        padding: AppInsets.cardCompact,
         child: Row(
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.inline,
           children: [
             _OnlineBadge(
               isOnline: isOnline,
@@ -93,10 +91,10 @@ class const ChatCard({
             Expanded(
               child: Column(
                 crossAxisAlignment: .start,
-                spacing: AppSpacing.xxs,
+                spacing: AppSpacing.text,
                 children: [
                   Row(
-                    spacing: AppSpacing.sm,
+                    spacing: AppSpacing.inlineTight,
                     children: [
                       Expanded(
                         child: Text(
@@ -118,7 +116,7 @@ class const ChatCard({
                     ],
                   ),
                   Row(
-                    spacing: AppSpacing.sm,
+                    spacing: AppSpacing.inlineTight,
                     children: [
                       Expanded(
                         child: Text(
@@ -154,6 +152,7 @@ class const _OnlineBadge({
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
+    const dotDimension = 12.0;
 
     if (!isOnline) return child;
 
@@ -165,8 +164,8 @@ class const _OnlineBadge({
           end: 0,
           bottom: 0,
           child: Container(
-            width: AppSpacing.md,
-            height: AppSpacing.md,
+            width: dotDimension,
+            height: dotDimension,
             decoration: BoxDecoration(
               color: colors.success,
               shape: .circle,
@@ -184,15 +183,17 @@ class const _UnreadBadge({required final int count}) extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
-    final label = count > ChatCard._maxBadgeCount
-        ? '${ChatCard._maxBadgeCount}+'
-        : '$count';
+    const maxCount = 99;
+    const minWidth = 20.0;
+    const horizontalInset = 6.0;
+    const verticalInset = 2.0;
+    final label = count > maxCount ? '$maxCount+' : '$count';
 
     return Container(
-      constraints: const BoxConstraints(minWidth: AppSpacing.xl),
+      constraints: const BoxConstraints(minWidth: minWidth),
       padding: const .symmetric(
-        horizontal: AppSpacing.xs + AppSpacing.xxs,
-        vertical: AppSpacing.xxs,
+        horizontal: horizontalInset,
+        vertical: verticalInset,
       ),
       decoration: BoxDecoration(
         color: colors.primary,

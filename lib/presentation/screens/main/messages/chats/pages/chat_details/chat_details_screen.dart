@@ -22,7 +22,7 @@ class const ChatDetailsScreen({super.key, required final Chat chat})
           padding: AppInsets.page,
           child: Column(
             mainAxisSize: .min,
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.group,
             children: [
               AppAvatar(name: chat.name),
               Text(

@@ -21,7 +21,7 @@ Widget buildAppPressablePlayground(BuildContext context) {
         maxWidth: 360,
         child: Column(
           crossAxisAlignment: .stretch,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.group,
           children: [
             AppPressable(
               semanticLabel: 'Tap card',
@@ -45,7 +45,7 @@ Widget buildAppPressablePlayground(BuildContext context) {
               child: Padding(
                 padding: AppInsets.listItem,
                 child: Row(
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.inline,
                   children: [
                     Icon(AppIcons.flag, color: colors.primary),
                     Expanded(

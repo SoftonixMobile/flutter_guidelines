@@ -13,28 +13,27 @@ import '../widgets/index.dart';
 import 'drawer_bloc.dart';
 
 class const AppDrawer({super.key}) extends StatelessWidget {
-  static const _widthFactor = 0.75;
-
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
     final screenWidth = MediaQuery.sizeOf(context).width;
+    const widthFactor = 0.75;
 
     return BlocProvider(
       create: (context) => getIt<DrawerBloc>()..lazyLoad(),
       child: Drawer(
-        width: screenWidth * _widthFactor,
+        width: screenWidth * widthFactor,
         backgroundColor: colors.surface,
         child: SafeArea(
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
               const _Header(),
-              const Divider(height: AppSpacing.none),
+              const Divider(height: 0),
               const Expanded(child: _RecentPosts()),
-              const Divider(height: AppSpacing.none),
+              const Divider(height: 0),
               Padding(
-                padding: const .all(AppSpacing.lg),
+                padding: AppInsets.card,
                 child: AppButton.secondary(
                   label: 'Sign out',
                   leading: const Icon(AppIcons.logout),
@@ -59,9 +58,9 @@ class const _Header() extends StatelessWidget {
     );
 
     return Padding(
-      padding: const .all(AppSpacing.xl2),
+      padding: AppInsets.panel,
       child: Row(
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.inline,
         children: [
           AppAvatar(
             name: userName,
@@ -100,7 +99,7 @@ class const _RecentPosts() extends StatelessWidget {
     return BlocBuilder<DrawerBloc, DrawerState>(
       builder: (context, state) {
         return ListView(
-          padding: const .symmetric(vertical: AppSpacing.lg),
+          padding: const .symmetric(vertical: AppSpacing.stack),
           children: [
             Padding(
               padding: AppInsets.pageHorizontal,
@@ -111,7 +110,7 @@ class const _RecentPosts() extends StatelessWidget {
             ),
             if (state.status.isLoading && state.data.isEmpty)
               const Padding(
-                padding: .all(AppSpacing.lg),
+                padding: .symmetric(vertical: AppSpacing.stack),
                 child: Center(child: AppCircularProgressIndicator()),
               ),
             for (final post in state.data)

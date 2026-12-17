@@ -188,7 +188,7 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'AppSpacing',
             useCases: [
               _widgetbook.WidgetbookUseCase(
-                name: 'Scale',
+                name: 'Roles',
                 builder:
                     _ui_kit_widgetbook_widgetbook_use_cases_layout.buildSpacing,
               ),

@@ -23,13 +23,13 @@ Widget buildShadows(BuildContext context) {
   return ShowcasePage(
     children: [
       Wrap(
-        spacing: AppSpacing.xl3,
-        runSpacing: AppSpacing.xl3,
+        spacing: AppSpacing.section,
+        runSpacing: AppSpacing.section,
         children: [
           for (final MapEntry(key: name, value: shadow) in values.entries)
             Column(
               crossAxisAlignment: .start,
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.group,
               children: [
                 Container(
                   width: 128,

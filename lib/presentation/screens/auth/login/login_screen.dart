@@ -16,8 +16,6 @@ import 'widgets/index.dart';
 class const LoginScreen({super.key})
     extends StatelessWidget
     implements AutoRouteWrapper {
-  static const _maxContentWidth = 480.0;
-
   @override
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
@@ -34,6 +32,8 @@ class const LoginScreen({super.key})
       theme.typographyTheme,
       theme.shadowsTheme,
     );
+    const maxContentWidth = 480.0;
+    const logoHeight = 40.0;
 
     return CustomFormBlocListener<LoginFormBloc, bool>(
       child: Scaffold(
@@ -43,15 +43,15 @@ class const LoginScreen({super.key})
             child: SingleChildScrollView(
               padding: AppInsets.page,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+                constraints: const BoxConstraints(maxWidth: maxContentWidth),
                 child: Column(
                   mainAxisSize: .min,
                   crossAxisAlignment: .stretch,
                   children: [
-                    Assets.images.logo.image(height: AppSpacing.xl4),
-                    const SizedBox(height: AppSpacing.xl3),
+                    Assets.images.logo.image(height: logoHeight),
+                    const SizedBox(height: AppSpacing.section),
                     Container(
-                      padding: const .all(AppSpacing.xl2),
+                      padding: AppInsets.panel,
                       decoration: BoxDecoration(
                         color: colors.surface,
                         borderRadius: const .all(.circular(AppRadius.xl)),

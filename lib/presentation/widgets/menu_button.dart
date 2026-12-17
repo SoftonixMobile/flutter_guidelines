@@ -8,7 +8,7 @@ class const MenuButton({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const .only(right: AppSpacing.lg),
+      padding: .only(right: AppInsets.pageHorizontal.right),
       child: AppButton.icon(
         icon: const Icon(AppIcons.menu),
         semanticLabel: 'Menu',

@@ -101,7 +101,7 @@ class const _FiltersSheet({
       header: hasHeader ? const AppSearchInput() : null,
       footer: hasFooter
           ? Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.inline,
               children: [
                 Expanded(
                   child: AppButton.secondary(
@@ -125,7 +125,7 @@ class const _FiltersSheet({
         builder: (context, selected, onChanged) {
           return Column(
             crossAxisAlignment: .stretch,
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.group,
             children: [
               for (var i = 0; i < itemCount; i++)
                 AppCheckbox(

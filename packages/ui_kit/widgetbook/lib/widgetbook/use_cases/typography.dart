@@ -34,7 +34,7 @@ Widget buildTypographyScale(BuildContext context) {
       ).entries)
         Column(
           crossAxisAlignment: .stretch,
-          spacing: AppSpacing.xs,
+          spacing: AppSpacing.text,
           children: [
             ShowcaseCaption(text: name, detail: _describe(style)),
             Text(_sample, style: style.withColor(colors.textPrimary)),
@@ -73,7 +73,7 @@ Widget buildTypographyPlayground(BuildContext context) {
     maxWidth: 640,
     child: Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.group,
       children: [
         ShowcaseCaption(text: styleName, detail: _describe(style)),
         Text(

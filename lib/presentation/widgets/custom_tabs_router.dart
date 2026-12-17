@@ -18,6 +18,15 @@ class const CustomTabsRouter({
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
 
+    const tabHeight = 32.0;
+    const trackInset = 4.0;
+    const tabBarPadding = EdgeInsets.all(trackInset);
+
+    final barPadding = AppInsets.pageHorizontal.copyWith(
+      top: 8,
+      bottom: 8,
+    );
+
     return AutoTabsRouter(
       routes: routes,
       builder: (context, child) {
@@ -35,14 +44,11 @@ class const CustomTabsRouter({
                 forceElevated: innerBoxIsScrolled,
                 actions: const [MenuButton()],
                 bottom: PreferredSize(
-                  preferredSize: const .fromHeight(
-                    AppSpacing.xl4 + AppSpacing.sm * 2,
+                  preferredSize: .fromHeight(
+                    tabHeight + tabBarPadding.vertical + barPadding.vertical,
                   ),
                   child: Padding(
-                    padding: const .symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.sm,
-                    ),
+                    padding: barPadding,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: colors.surfaceMuted,
@@ -51,10 +57,10 @@ class const CustomTabsRouter({
                       child: TabBar(
                         tabs: [
                           for (final tab in tabs)
-                            Tab(text: tab, height: AppSpacing.xl3),
+                            Tab(text: tab, height: tabHeight),
                         ],
                         onTap: context.tabsRouter.setActiveIndex,
-                        padding: const .all(AppSpacing.xs),
+                        padding: tabBarPadding,
                         indicatorSize: .tab,
                         indicator: BoxDecoration(
                           color: colors.surface,

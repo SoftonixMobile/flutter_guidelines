@@ -6,14 +6,14 @@ class const _TagsLayout({
   required final TextDirection textDirection,
   required final bool isRemovable,
 }) {
-  static const double gap = AppSpacing.xs;
+  static const double gap = AppSpacingScale.xs;
   static const double radius = AppRadius.xs;
   static const tagPadding = EdgeInsets.symmetric(
-    horizontal: AppSpacing.sm,
-    vertical: AppSpacing.xxs,
+    horizontal: AppSpacingScale.sm,
+    vertical: AppSpacingScale.xxs,
   );
-  static const double closeGap = AppSpacing.xs;
-  static const double closePadding = AppSpacing.xxs;
+  static const double closeGap = AppSpacingScale.xs;
+  static const double closePadding = AppSpacingScale.xxs;
   static const double closeIconSize = AppIconSize.sm;
 
   static String counterLabel(int count) => '+$count';

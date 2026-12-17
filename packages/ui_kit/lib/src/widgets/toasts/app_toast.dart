@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:ui_kit/src/localization/index.dart';
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/buttons/app_pressable.dart';
 
@@ -38,26 +39,24 @@ class const AppToast({
             children: [
               Padding(
                 padding: const .symmetric(
-                  horizontal: AppSpacing.xl,
-                  vertical: AppSpacing.lg,
+                  horizontal: AppSpacingScale.xl,
+                  vertical: AppSpacingScale.lg,
                 ),
                 child: Row(
                   crossAxisAlignment: message != null ? .start : .center,
-                  spacing: AppSpacing.lg,
+                  spacing: AppSpacingScale.lg,
                   children: [
                     _ToastIcon(type: type),
                     Expanded(
                       child: Padding(
                         padding: .only(
-                          top: AppSpacing.xxs,
-                          right: onClose != null
-                              ? AppSpacing.xl3
-                              : AppSpacing.none,
+                          top: AppSpacingScale.xxs,
+                          right: onClose != null ? AppSpacingScale.xl3 : 0,
                         ),
                         child: Column(
                           mainAxisSize: .min,
                           crossAxisAlignment: .stretch,
-                          spacing: AppSpacing.xs,
+                          spacing: AppSpacing.text,
                           children: [
                             Text(
                               title,
@@ -81,8 +80,8 @@ class const AppToast({
               ),
               if (onClose case final onClose?)
                 PositionedDirectional(
-                  top: AppSpacing.md,
-                  end: AppSpacing.md,
+                  top: AppSpacingScale.md,
+                  end: AppSpacingScale.md,
                   child: _CloseButton(onPressed: onClose),
                 ),
             ],
@@ -100,10 +99,11 @@ class const _ToastIcon({
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
     final color = type.color(colors);
+    const dimension = 40.0;
 
     return Container(
-      width: AppSpacing.xl4,
-      height: AppSpacing.xl4,
+      width: dimension,
+      height: dimension,
       alignment: .center,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
@@ -121,12 +121,11 @@ class const _ToastIcon({
 class const _CloseButton({
   required final VoidCallback onPressed,
 }) extends StatelessWidget {
-  static const double _dimension = 36;
-
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
     final localizations = AppUiLocalizations.of(context);
+    const dimension = 36.0;
 
     return AppPressable(
       semanticLabel: localizations.close,
@@ -140,7 +139,7 @@ class const _CloseButton({
       }),
       onPressed: onPressed,
       child: SizedBox.square(
-        dimension: _dimension,
+        dimension: dimension,
         child: Center(
           child: Icon(
             AppIcons.close,

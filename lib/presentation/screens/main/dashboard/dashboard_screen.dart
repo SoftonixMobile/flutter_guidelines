@@ -49,19 +49,19 @@ class const DashboardScreen({super.key})
               padding: AppInsets.page,
               children: [
                 const DashboardGreeting(),
-                const SizedBox(height: AppSpacing.xl2),
+                const SizedBox(height: AppSpacing.section),
                 DashboardStats(
                   postCount: data.posts.length,
                   chatCount: data.chats?.length,
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.section),
                 AppButton.primary(
                   label: 'New post',
                   leading: const Icon(AppIcons.add),
                   size: .lg,
                   onPressed: () => context.pushRoute(PostFormRoute()),
                 ),
-                const SizedBox(height: AppSpacing.xl3),
+                const SizedBox(height: AppSpacing.section),
                 RecentPosts(posts: data.posts),
               ],
             ),

@@ -28,6 +28,8 @@ Widget buildMotion(BuildContext context) {
 class const _MotionDemo({
   required final Duration duration,
 }) extends StatelessWidget {
+  static const double _trackHeight = 40;
+
   static const Map<String, Curve> _curves = {
     'standard': AppCurves.standard,
     'emphasized': AppCurves.emphasized,
@@ -57,7 +59,7 @@ class const _MotionDemo({
               ShowcaseSection(
                 title: name,
                 child: Container(
-                  height: AppSpacing.xl4,
+                  height: _trackHeight,
                   decoration: BoxDecoration(
                     color: colors.surfaceMuted,
                     borderRadius: const .all(.circular(AppRadius.pill)),
@@ -67,8 +69,8 @@ class const _MotionDemo({
                     curve: curve,
                     alignment: isEnd ? .centerRight : .centerLeft,
                     child: Container(
-                      width: AppSpacing.xl4,
-                      height: AppSpacing.xl4,
+                      width: _trackHeight,
+                      height: _trackHeight,
                       decoration: BoxDecoration(
                         color: colors.primary,
                         shape: .circle,

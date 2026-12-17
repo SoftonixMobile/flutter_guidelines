@@ -23,7 +23,7 @@ class const DashboardGreeting({super.key}) extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: .start,
-      spacing: AppSpacing.xs,
+      spacing: AppSpacing.text,
       children: [
         Text(
           DateFormatters.weekdayDate(now),

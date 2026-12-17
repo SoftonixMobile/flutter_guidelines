@@ -16,14 +16,22 @@ Browse every token and widget in the Widgetbook catalogue: `make widgetbook` (se
 | `AppTypographyTheme` | `ThemeExtension` (styles from `AppTypography`) | `display`, `title`, `body`, `caption` × `Lg` / `Sm` | `context.theme.typographyTheme.bodySm` |
 | `AppShadowsTheme` | `ThemeExtension` | `sm`, `md`, `lg` | `BoxDecoration(boxShadow: context.theme.shadowsTheme.md)` |
 | `AppGradients` | static shapes, colors passed in | `primary(start:, end:)`, `fade(color)` | `AppGradients.fade(colors.surface)` |
-| `AppSpacing` | `double` | `none` 0, `xxs` 2, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 20, `xl2` 24, `xl3` 32, `xl4` 40, `xl5` 48 | `SizedBox(height: AppSpacing.md)` |
-| `AppInsets` | `EdgeInsets` | `page`, `pageHorizontal`, `listItem` | `Padding(padding: AppInsets.page)` |
+| `AppSpacing` | `double`, gap roles | `section` 24, `stack` 16, `group` 12, `list` 12, `inline` 12, `inlineTight` 8, `text` 4, `hairline` 2 | `Column(spacing: AppSpacing.stack)` |
+| `AppInsets` | `EdgeInsets`, padding roles | `page`, `pageHorizontal`, `listItem`, `card`, `cardCompact`, `panel` | `Padding(padding: AppInsets.page)` |
 | `AppRadius` | `double` | `none` 0, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24, `pill` 999 | `BorderRadius.circular(AppRadius.md)` |
 | `AppBorderWidth` | `double` | `hairline` 0.5, `thin` 1, `medium` 1.5, `thick` 2 | `BorderSide(color: colors.border, width: AppBorderWidth.thick)` |
 | `AppIcons` | `IconData` | Material icons + custom ones from `assets/icons/` (`flag`) | `Icon(AppIcons.close)` |
 | `AppIconSize` | `double` | `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 | `Icon(icon, size: AppIconSize.md)` |
 | `AppDurations` | `Duration` | `fast` 150 ms, `normal` 250 ms, `slow` 400 ms, `toast` 4 s, `debounce` 300 ms | `AnimatedContainer(duration: AppDurations.normal)` |
 | `AppCurves` | `Curve` | `standard`, `emphasized`, `decelerate` | `AnimatedContainer(curve: AppCurves.standard)` |
+
+Spacing is picked by role, not by number: a caller says why the gap or padding
+is there (`section`, `stack`, `card`...) and `AppSpacing` / `AppInsets` map
+roles onto the raw scale (`AppSpacingScale`, `xxs` 2 to `xl5` 48), which only
+ui_kit sees: it is not exported, and ui_kit components use it for their own
+padding. Retuning a role moves every gap of that kind and nothing else. Spacing
+inside one app widget that no role describes (a badge's padding) is a named
+constant in that widget.
 
 ## Extensions
 
@@ -39,7 +47,7 @@ final theme = context.theme;
 final colors = theme.colorsTheme;
 
 Container(
-  padding: const .all(AppSpacing.lg),
+  padding: AppInsets.card,
   decoration: BoxDecoration(
     color: colors.surface,
     borderRadius: .circular(AppRadius.md),

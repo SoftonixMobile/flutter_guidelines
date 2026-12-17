@@ -9,20 +9,19 @@ class const PostCard({
   required final Post post,
   final VoidCallback? onPressed,
 }) extends StatelessWidget {
-  static const _descriptionMaxLines = 3;
-
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
     final Post(:name, :description, :isExclusive) = post;
+    const descriptionMaxLines = 3;
 
     return AppCard(
       variant: isExclusive ? .accent : .plain,
       onPressed: onPressed,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: AppSpacing.xs,
+        spacing: AppSpacing.text,
         children: [
           Text(
             name,
@@ -33,7 +32,7 @@ class const PostCard({
           if (description.isNotEmpty)
             Text(
               description,
-              maxLines: _descriptionMaxLines,
+              maxLines: descriptionMaxLines,
               overflow: .ellipsis,
               style: typography.bodySm.withColor(colors.textSecondary),
             ),

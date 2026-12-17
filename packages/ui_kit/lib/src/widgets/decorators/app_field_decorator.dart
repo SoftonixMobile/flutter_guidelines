@@ -51,7 +51,7 @@ class const AppFieldDecorator({
           padding: decoration.padding,
           child: Row(
             crossAxisAlignment: isMultiline || expands ? .start : .center,
-            spacing: AppSpacing.sm,
+            spacing: AppSpacing.inlineTight,
             children: [
               if (decoration.leading case final leading?)
                 IconTheme.merge(data: iconTheme, child: leading),

@@ -9,6 +9,7 @@ class const AppCheckbox({
   required final bool? value,
   final String? title,
   final String? subtitle,
+  final bool isRequired = false,
   required final ValueChanged<bool>? onChanged,
 }) extends StatelessWidget {
   @override
@@ -18,9 +19,11 @@ class const AppCheckbox({
         checked: value ?? false,
         mixed: value == null,
         enabled: onChanged != null,
+        isRequired: isRequired,
         child: SelectionControlTile(
           title: title,
           subtitle: subtitle,
+          isRequired: isRequired,
           onTap: switch (onChanged) {
             final onChanged? => () => onChanged(value != true),
             null => null,

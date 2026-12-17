@@ -35,7 +35,7 @@ Widget buildAppToastPlayground(BuildContext context) {
     child: Builder(
       builder: (context) => Column(
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.xl2,
+        spacing: AppSpacing.section,
         children: [
           AppToast(
             title: title,
@@ -44,7 +44,7 @@ Widget buildAppToastPlayground(BuildContext context) {
             onClose: hasClose ? () {} : null,
           ),
           Row(
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.inline,
             children: [
               Expanded(
                 child: AppButton.primary(
@@ -85,7 +85,7 @@ Widget buildAppToastStates(BuildContext context) {
   return ShowcaseCenter(
     child: Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.lg,
+      spacing: AppSpacing.stack,
       children: [
         for (final type in AppToastType.values)
           ShowcaseTile(

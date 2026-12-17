@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/decorators/app_field_decorator.dart';
 import 'package:ui_kit/src/widgets/decorators/app_field_types.dart';
@@ -62,8 +63,8 @@ class _RawTextInputState()
             focusNode: focusNode,
             enabled: isEnabled,
             scrollPadding: const .symmetric(
-              horizontal: AppSpacing.xl2,
-              vertical: AppSpacing.xl3,
+              horizontal: AppSpacingScale.xl2,
+              vertical: AppSpacingScale.xl3,
             ),
             keyboardType: widget.keyboardType,
             textInputAction: widget.textInputAction,

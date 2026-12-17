@@ -1,11 +1,13 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 
 class const SelectionControlTile({
   super.key,
   final String? title,
   final String? subtitle,
+  final bool isRequired = false,
   required final VoidCallback? onTap,
   required final Widget child,
 }) extends StatelessWidget {
@@ -18,6 +20,7 @@ class const SelectionControlTile({
         final title? => _LabeledControl(
           title: title,
           subtitle: subtitle,
+          isRequired: isRequired,
           isEnabled: onTap != null,
           child: child,
         ),
@@ -30,6 +33,7 @@ class const SelectionControlTile({
 class const _LabeledControl({
   required final String title,
   final String? subtitle,
+  required final bool isRequired,
   required final bool isEnabled,
   required final Widget child,
 }) extends StatelessWidget {
@@ -48,7 +52,7 @@ class const _LabeledControl({
         (titleStyle.height ?? 1);
 
     return Row(
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.inline,
       crossAxisAlignment: .start,
       children: [
         ConstrainedBox(
@@ -57,11 +61,21 @@ class const _LabeledControl({
         ),
         Expanded(
           child: Column(
-            spacing: AppSpacing.xxs,
+            spacing: AppSpacingScale.xxs,
             crossAxisAlignment: .start,
             children: [
-              Text(
-                title,
+              Text.rich(
+                TextSpan(
+                  text: title,
+                  children: [
+                    // Same mark as AppFieldOuterDecorator's label.
+                    if (isRequired)
+                      TextSpan(
+                        text: ' *',
+                        style: titleStyle.withColor(colors.danger),
+                      ),
+                  ],
+                ),
                 style: titleStyle,
               ),
               if (subtitle case final subtitle?)

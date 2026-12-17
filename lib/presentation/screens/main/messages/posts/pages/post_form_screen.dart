@@ -54,7 +54,7 @@ class const PostFormScreen({
             padding: AppInsets.page,
             child: Column(
               crossAxisAlignment: .stretch,
-              spacing: AppSpacing.lg,
+              spacing: AppSpacing.stack,
               children: [
                 const Expanded(
                   child: SingleChildScrollView(child: _PostFormFields()),
@@ -93,7 +93,7 @@ class _PostFormFieldsState() extends State<_PostFormFields> {
 
     return Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.lg,
+      spacing: AppSpacing.stack,
       children: [
         TextInputFormField(
           fieldBloc: formBloc.name,

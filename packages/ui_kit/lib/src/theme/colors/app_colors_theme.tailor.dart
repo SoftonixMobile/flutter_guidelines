@@ -14,6 +14,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
   Color get primarySubtle;
   Color get onPrimary;
   Color get accent;
+  Color get accentGlow;
   Color get success;
   Color get danger;
   Color get grey;
@@ -27,6 +28,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
   Color get scrim;
   Color get pressedOverlay;
   Color get transparent;
+  Color get highlight;
 
   @override
   AppColorsTheme copyWith({
@@ -34,6 +36,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
     Color? primarySubtle,
     Color? onPrimary,
     Color? accent,
+    Color? accentGlow,
     Color? success,
     Color? danger,
     Color? grey,
@@ -47,12 +50,14 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
     Color? scrim,
     Color? pressedOverlay,
     Color? transparent,
+    Color? highlight,
   }) {
     return AppColorsTheme(
       primary: primary ?? this.primary,
       primarySubtle: primarySubtle ?? this.primarySubtle,
       onPrimary: onPrimary ?? this.onPrimary,
       accent: accent ?? this.accent,
+      accentGlow: accentGlow ?? this.accentGlow,
       success: success ?? this.success,
       danger: danger ?? this.danger,
       grey: grey ?? this.grey,
@@ -66,6 +71,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       scrim: scrim ?? this.scrim,
       pressedOverlay: pressedOverlay ?? this.pressedOverlay,
       transparent: transparent ?? this.transparent,
+      highlight: highlight ?? this.highlight,
     );
   }
 
@@ -80,6 +86,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       primarySubtle: Color.lerp(primarySubtle, other.primarySubtle, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
+      accentGlow: Color.lerp(accentGlow, other.accentGlow, t)!,
       success: Color.lerp(success, other.success, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       grey: Color.lerp(grey, other.grey, t)!,
@@ -93,6 +100,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       scrim: Color.lerp(scrim, other.scrim, t)!,
       pressedOverlay: Color.lerp(pressedOverlay, other.pressedOverlay, t)!,
       transparent: Color.lerp(transparent, other.transparent, t)!,
+      highlight: Color.lerp(highlight, other.highlight, t)!,
     );
   }
 
@@ -108,6 +116,10 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
             ) &&
             const DeepCollectionEquality().equals(onPrimary, other.onPrimary) &&
             const DeepCollectionEquality().equals(accent, other.accent) &&
+            const DeepCollectionEquality().equals(
+              accentGlow,
+              other.accentGlow,
+            ) &&
             const DeepCollectionEquality().equals(success, other.success) &&
             const DeepCollectionEquality().equals(danger, other.danger) &&
             const DeepCollectionEquality().equals(grey, other.grey) &&
@@ -138,7 +150,8 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
             const DeepCollectionEquality().equals(
               transparent,
               other.transparent,
-            ));
+            ) &&
+            const DeepCollectionEquality().equals(highlight, other.highlight));
   }
 
   @override
@@ -149,6 +162,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       const DeepCollectionEquality().hash(primarySubtle),
       const DeepCollectionEquality().hash(onPrimary),
       const DeepCollectionEquality().hash(accent),
+      const DeepCollectionEquality().hash(accentGlow),
       const DeepCollectionEquality().hash(success),
       const DeepCollectionEquality().hash(danger),
       const DeepCollectionEquality().hash(grey),
@@ -162,6 +176,7 @@ mixin _$AppColorsThemeTailorMixin on ThemeExtension<AppColorsTheme> {
       const DeepCollectionEquality().hash(scrim),
       const DeepCollectionEquality().hash(pressedOverlay),
       const DeepCollectionEquality().hash(transparent),
+      const DeepCollectionEquality().hash(highlight),
     );
   }
 }

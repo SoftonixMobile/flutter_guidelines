@@ -125,8 +125,8 @@ class _AnimatedToastState()
         bottom: false,
         child: Padding(
           padding: const .symmetric(
-            horizontal: AppSpacing.xl,
-            vertical: AppSpacing.md,
+            horizontal: AppSpacingScale.xl,
+            vertical: AppSpacingScale.md,
           ),
           child: SlideTransition(
             position: _slide,

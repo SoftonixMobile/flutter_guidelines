@@ -9,18 +9,17 @@ class const RecentPosts({
   super.key,
   required final List<Post> posts,
 }) extends StatelessWidget {
-  static const _maxCount = 3;
-
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
 
-    final recent = posts.reversed.take(_maxCount).toList();
+    const maxCount = 3;
+    final recent = posts.reversed.take(maxCount).toList();
 
     return Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.sm,
+      spacing: AppSpacing.list,
       children: [
         Row(
           children: [
@@ -41,7 +40,7 @@ class const RecentPosts({
         ),
         if (recent.isEmpty)
           Padding(
-            padding: const .symmetric(vertical: AppSpacing.xl2),
+            padding: const .symmetric(vertical: AppSpacing.section),
             child: Text(
               'No posts yet',
               textAlign: .center,

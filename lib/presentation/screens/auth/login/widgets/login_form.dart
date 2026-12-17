@@ -30,7 +30,6 @@ class _LoginFormState() extends State<LoginForm> {
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.lg,
         children: [
           TextInputFormField(
             key: const Key('username'),
@@ -40,6 +39,7 @@ class _LoginFormState() extends State<LoginForm> {
             autofillHints: const [AutofillHints.username],
             nextFocusNode: _passwordFocusNode,
           ),
+          const SizedBox(height: AppSpacing.stack),
           TextInputFormField(
             key: const Key('password'),
             fieldBloc: formBloc.password,
@@ -50,7 +50,7 @@ class _LoginFormState() extends State<LoginForm> {
             focusNode: _passwordFocusNode,
             onSubmitted: (_) => formBloc.submit(),
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: AppSpacing.section),
           FormSubmitButton(formBloc: formBloc, label: 'Sign in'),
         ],
       ),

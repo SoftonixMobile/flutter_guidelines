@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:ui_kit/src/localization/index.dart';
+import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/buttons/app_button.dart';
 import 'package:ui_kit/src/widgets/dropdowns/app_dropdown.types.dart';
@@ -103,7 +104,7 @@ class const _DropdownSheetList<T>({
 
     if (items.isEmpty) {
       return Padding(
-        padding: const .symmetric(vertical: AppSpacing.lg),
+        padding: const .symmetric(vertical: AppSpacingScale.lg),
         child: Text(
           localizations.noResults,
           textAlign: .center,
@@ -116,7 +117,7 @@ class const _DropdownSheetList<T>({
       shrinkWrap: true,
       keyboardDismissBehavior: .onDrag,
       itemCount: items.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xxs),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.hairline),
       itemBuilder: (context, index) {
         final item = items[index];
         final isSelected = selected.contains(item.value);

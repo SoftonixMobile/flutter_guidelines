@@ -21,20 +21,20 @@ Widget buildIcons(BuildContext context) {
             'Material icons and custom SVGs (flag) compiled into the '
             'AppCustomIcons font.',
         child: Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.md,
+          spacing: AppSpacing.list,
+          runSpacing: AppSpacing.list,
           children: [
             for (final MapEntry(key: name, value: icon) in AppIcons.all.entries)
               Container(
                 width: 104,
-                padding: const .symmetric(vertical: AppSpacing.lg),
+                padding: const .symmetric(vertical: AppSpacing.stack),
                 decoration: BoxDecoration(
                   color: colors.surface,
                   border: .fromBorderSide(colors.borderSide),
                   borderRadius: const .all(.circular(AppRadius.md)),
                 ),
                 child: Column(
-                  spacing: AppSpacing.sm,
+                  spacing: AppSpacing.inlineTight,
                   children: [
                     Icon(icon, size: AppIconSize.lg, color: colors.textPrimary),
                     Text(
