@@ -55,6 +55,7 @@ class _Translations$common$fr implements Translations$common$en {
 	@override String get remove => 'Supprimer';
 	@override String get search => 'Rechercher';
 	@override String get showPassword => 'Afficher le mot de passe';
+	@override String get somethingWentWrong => 'Une erreur est survenue';
 }
 
 // Path: common.language

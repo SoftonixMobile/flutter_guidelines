@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ui_kit/ui_kit.dart';
 
+import 'package:ui_kit_form_bloc/ui_kit_form_bloc.dart';
+
 import 'package:flutter_guidelines/core/index.dart';
 
 import 'blocs/index.dart';
 import 'localization/index.dart';
 import 'router/index.dart';
 import 'theme/index.dart';
+import 'utils/index.dart';
 import 'widgets/index.dart';
 
 class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
@@ -27,7 +30,10 @@ class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
             return AppToaster(
               child: AppUpgraderDialog(
                 navigatorKey: _appRouter.navigatorKey,
-                child: child,
+                child: FieldErrorScope(
+                  resolve: _resolveFieldError,
+                  child: child!,
+                ),
               ),
             );
           },
@@ -46,6 +52,10 @@ class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  static String _resolveFieldError(BuildContext context, String error) {
+    return FieldError.decode(error)?.localize(context.tr) ?? error;
   }
 }
 

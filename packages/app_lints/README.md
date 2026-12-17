@@ -17,7 +17,7 @@ include:
 
 `lib/app_lints.yaml` declares the plugin and switches each rule on or off.
 Restart the analysis server (or the IDE) after changing it or the plugin code.
-The root app, `ui_kit` and `ui_kit/widgetbook` include it.
+The root app, `ui_kit`, `ui_kit/widgetbook` and `ui_kit_form_bloc` include it.
 
 ## Rules
 
@@ -43,6 +43,7 @@ Each rule decides by the file's `package:` URI (`lib/src/file_scope.dart`):
 | app `lib/` | yes; `avoid_raw_motion` only under `presentation/` | yes |
 | `ui_kit` `lib/src/theme/` | no: tokens are defined there | no |
 | rest of `ui_kit` | yes | no: ui_kit wraps these APIs |
+| `ui_kit_form_bloc` | yes | yes |
 | `ui_kit_widgetbook` | yes | yes |
 | files outside `lib/` (tests) | no | no |
 

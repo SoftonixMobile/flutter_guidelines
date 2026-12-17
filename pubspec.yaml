@@ -19,6 +19,7 @@ workspace:
   - packages/stx_repository
   - packages/ui_kit
   - packages/ui_kit/widgetbook
+  - packages/ui_kit_form_bloc
 
 dependencies:
   flutter:
@@ -47,6 +48,9 @@ dependencies:
 
   ui_kit:
     path: packages/ui_kit
+
+  ui_kit_form_bloc:
+    path: packages/ui_kit_form_bloc
 
   #splash screen
   flutter_native_splash: ^2.4.8
@@ -164,6 +168,8 @@ tidy_imports:
   tiers:
     - name: UI kit
       pattern: "package:ui_kit/"
+    - name: UI kit form bloc
+      pattern: "package:ui_kit_form_bloc/"
   ignored_files:
     - \.g\.dart$
     - \.config\.dart$

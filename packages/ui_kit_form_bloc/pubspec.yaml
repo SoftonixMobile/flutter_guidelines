@@ -1,0 +1,29 @@
+name: ui_kit_form_bloc
+description: ui_kit form widgets bound to stx_flutter_form_bloc field and form blocs.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ^3.50.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_bloc: ^9.1.1
+  material_ui: ^1.11.1
+  stx_flutter_form_bloc: ^4.0.0
+  ui_kit:
+    path: ../ui_kit
+
+dev_dependencies:
+  app_lints:
+    path: ../app_lints
+
+  flutter_test:
+    sdk: flutter
+
+  very_good_analysis: ^11.0.0

@@ -12,19 +12,20 @@ class const FormSubmitButton<SuccessType, ErrorType>({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<
+    return BlocSelector<
       FormBloc<SuccessType, ErrorType>,
-      FormBlocState<SuccessType, ErrorType>
+      FormBlocState<SuccessType, ErrorType>,
+      bool
     >(
       bloc: formBloc,
-      buildWhen: (previous, current) => previous.status != current.status,
-      builder: (context, state) {
+      selector: (state) => state.status.isLoading,
+      builder: (context, isLoading) {
         return SizedBox(
           width: double.infinity,
           child: AppButton.primary(
             label: label,
             size: size,
-            isLoading: state.status.isLoading,
+            isLoading: isLoading,
             onPressed: formBloc.submit,
           ),
         );

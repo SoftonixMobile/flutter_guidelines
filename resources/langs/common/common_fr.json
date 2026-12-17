@@ -18,5 +18,6 @@
   "noResults": "Aucun résultat",
   "remove": "Supprimer",
   "search": "Rechercher",
-  "showPassword": "Afficher le mot de passe"
+  "showPassword": "Afficher le mot de passe",
+  "somethingWentWrong": "Une erreur est survenue"
 }

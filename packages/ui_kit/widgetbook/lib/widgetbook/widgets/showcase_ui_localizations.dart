@@ -51,6 +51,9 @@ final class const _En() extends ShowcaseUiLocalizations {
 
   @override
   String get showPassword => 'Show password';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
 }
 
 final class const _Fr() extends ShowcaseUiLocalizations {
@@ -77,6 +80,9 @@ final class const _Fr() extends ShowcaseUiLocalizations {
 
   @override
   String get showPassword => 'Afficher le mot de passe';
+
+  @override
+  String get somethingWentWrong => 'Une erreur est survenue';
 }
 
 /// Loads [_delegate]'s English resources for any locale, so material widgets

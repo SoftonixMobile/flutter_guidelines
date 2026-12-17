@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ui_kit/ui_kit.dart';
 
-import 'package:flutter_guidelines/presentation/widgets/index.dart';
+import 'package:ui_kit_form_bloc/ui_kit_form_bloc.dart';
 
 import '../login_form_bloc.dart';
 
@@ -35,20 +35,20 @@ class _LoginFormState() extends State<LoginForm> {
           TextInputFormField(
             key: const Key('username'),
             fieldBloc: formBloc.username,
-            label: 'Username',
+            labelText: 'Username',
             hintText: 'Enter your username',
             autofillHints: const [AutofillHints.username],
-            nextFieldFocusNode: _passwordFocusNode,
+            nextFocusNode: _passwordFocusNode,
           ),
           TextInputFormField(
             key: const Key('password'),
             fieldBloc: formBloc.password,
-            label: 'Password',
+            labelText: 'Password',
             hintText: 'At least 6 characters',
-            isObscureText: true,
+            obscureText: true,
             autofillHints: const [AutofillHints.password],
-            fieldFocusNode: _passwordFocusNode,
-            onSubmit: formBloc.submit,
+            focusNode: _passwordFocusNode,
+            onSubmitted: (_) => formBloc.submit(),
           ),
           const SizedBox(height: AppSpacing.xs),
           FormSubmitButton(formBloc: formBloc, label: 'Sign in'),

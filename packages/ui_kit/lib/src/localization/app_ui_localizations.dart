@@ -31,4 +31,6 @@ abstract class const AppUiLocalizations() {
   String get search;
 
   String get showPassword;
+
+  String get somethingWentWrong;
 }

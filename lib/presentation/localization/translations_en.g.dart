@@ -79,6 +79,9 @@ class Translations$common$en {
 
 	/// en: 'Show password'
 	String get showPassword => 'Show password';
+
+	/// en: 'Something went wrong'
+	String get somethingWentWrong => 'Something went wrong';
 }
 
 // Path: common.language

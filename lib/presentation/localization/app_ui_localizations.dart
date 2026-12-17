@@ -42,4 +42,7 @@ class const AppUiLocalizationsImpl(final Translations _tr)
 
   @override
   String get showPassword => _tr.common.showPassword;
+
+  @override
+  String get somethingWentWrong => _tr.common.somethingWentWrong;
 }

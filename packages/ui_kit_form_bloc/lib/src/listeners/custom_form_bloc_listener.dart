@@ -26,7 +26,7 @@ class CustomFormBlocListener<
               onFailure(context, state);
             } else {
               context.showToast(
-                title: 'Something went wrong',
+                title: AppUiLocalizations.of(context).somethingWentWrong,
                 message: state.error,
                 type: .error,
               );

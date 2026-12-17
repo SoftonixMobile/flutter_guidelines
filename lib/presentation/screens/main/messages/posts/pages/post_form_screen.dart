@@ -5,10 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ui_kit/ui_kit.dart';
 
+import 'package:ui_kit_form_bloc/ui_kit_form_bloc.dart';
+
 import 'package:flutter_guidelines/core/index.dart';
 import 'package:flutter_guidelines/domain/models/index.dart';
 import 'package:flutter_guidelines/presentation/router/index.dart';
-import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'post_form_bloc.dart';
 
@@ -56,9 +57,9 @@ class const PostFormScreen({
               children: [
                 TextInputFormField(
                   fieldBloc: formBloc.name,
-                  label: 'Name',
+                  labelText: 'Name',
                   hintText: 'What is this post about?',
-                  onSubmit: formBloc.submit,
+                  onSubmitted: (_) => formBloc.submit(),
                 ),
                 const Spacer(),
                 FormSubmitButton(

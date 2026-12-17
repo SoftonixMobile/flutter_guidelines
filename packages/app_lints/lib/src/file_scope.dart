@@ -5,12 +5,14 @@
 /// | app `lib/`                   | yes (motion only in `presentation/`) | yes |
 /// | `ui_kit` `lib/src/theme/`    | no (tokens are defined there) | no |
 /// | rest of `ui_kit` `lib/`      | yes               | no (ui_kit wraps these APIs) |
+/// | `ui_kit_form_bloc` `lib/`    | yes               | yes       |
 /// | `ui_kit_widgetbook` `lib/`   | yes               | yes       |
 /// | `test/`, `bin/` (no `package:` URI) | no         | no        |
 ///
 /// Packages without UI (`api_client`, `storage`...) don't enable the plugin.
 class FileScope._(final String package, final String path) {
   static const uiKit = 'ui_kit';
+  static const formBloc = 'ui_kit_form_bloc';
   static const widgetbook = 'ui_kit_widgetbook';
 
   /// The scope of the library at [uri], or `null` when no rule applies to it
@@ -34,5 +36,8 @@ class FileScope._(final String package, final String path) {
   /// other layers use `Duration` for timeouts and cache lifetimes.
   bool get checksMotion =>
       checksTokens &&
-      (_isUiKit || package == widgetbook || path.startsWith('presentation/'));
+      (_isUiKit ||
+          package == formBloc ||
+          package == widgetbook ||
+          path.startsWith('presentation/'));
 }
