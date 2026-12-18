@@ -46,5 +46,13 @@
                 //"--flavor=prod"
             ],
         },
+        {
+            "name": "ui_kit widgetbook",
+            "request": "launch",
+            "type": "dart",
+            "cwd": "packages/ui_kit/widgetbook",
+            "program": "lib/main.dart",
+            "deviceId": "macos",
+        },
     ]
 }

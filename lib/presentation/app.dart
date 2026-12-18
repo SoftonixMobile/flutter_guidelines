@@ -1,12 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ui_kit/ui_kit.dart';
+
+import 'package:ui_kit_form_bloc/ui_kit_form_bloc.dart';
+
 import 'package:flutter_guidelines/core/index.dart';
 
 import 'blocs/index.dart';
 import 'localization/index.dart';
 import 'router/index.dart';
 import 'theme/index.dart';
+import 'utils/index.dart';
 import 'widgets/index.dart';
 
 class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
@@ -15,26 +20,42 @@ class FlutterGuidelinesApp({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _AppStateWrapper(
-      child: MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme(),
-        builder: (context, child) {
-          return AppUpgraderDialog(
-            navigatorKey: _appRouter.navigatorKey,
-            child: child,
-          );
-        },
-        routerConfig: _appRouter.config(
-          navigatorObservers: () => [
-            RouterObserver(getIt<Logger>()),
-            AutoRouteObserver(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) => MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(fontFamily: FontFamily.poppins),
+          darkTheme: AppTheme.dark(fontFamily: FontFamily.poppins),
+          themeMode: themeMode,
+          builder: (context, child) {
+            return AppToaster(
+              child: AppUpgraderDialog(
+                navigatorKey: _appRouter.navigatorKey,
+                child: FieldErrorScope(
+                  resolve: _resolveFieldError,
+                  child: child!,
+                ),
+              ),
+            );
+          },
+          routerConfig: _appRouter.config(
+            navigatorObservers: () => [
+              RouterObserver(getIt<Logger>()),
+              AutoRouteObserver(),
+            ],
+          ),
+          locale: TranslationProvider.of(context).flutterLocale,
+          supportedLocales: AppLocaleUtils.supportedLocales,
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            AppUiLocalizationsImpl.delegate,
           ],
         ),
-        locale: TranslationProvider.of(context).flutterLocale,
-        supportedLocales: AppLocaleUtils.supportedLocales,
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
       ),
     );
+  }
+
+  static String _resolveFieldError(BuildContext context, String error) {
+    return FieldError.decode(error)?.localize(context.tr) ?? error;
   }
 }
 
@@ -49,6 +70,9 @@ class const _AppStateWrapper({
         providers: [
           BlocProvider.value(
             value: getIt<LocaleCubit>(),
+          ),
+          BlocProvider.value(
+            value: getIt<ThemeCubit>(),
           ),
           BlocProvider(
             create: (context) =>

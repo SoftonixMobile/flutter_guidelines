@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      theme_tailor:
+        enabled: true
+        generate_for:
+          include:
+            - lib/src/theme/**.dart
+        options:
+          theme_getter: none

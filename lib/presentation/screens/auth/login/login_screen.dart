@@ -1,12 +1,13 @@
-import 'dart:math';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'package:ui_kit/ui_kit.dart';
+
+import 'package:ui_kit_form_bloc/ui_kit_form_bloc.dart';
 
 import 'package:flutter_guidelines/core/index.dart';
 import 'package:flutter_guidelines/presentation/router/index.dart';
 import 'package:flutter_guidelines/presentation/theme/index.dart';
-import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'login_form_bloc.dart';
 import 'widgets/index.dart';
@@ -25,43 +26,41 @@ class const LoginScreen({super.key})
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
-
-    final screenSize = MediaQuery.sizeOf(context);
-    final mainContainerWidth = screenSize.width * 0.85;
+    final theme = context.theme;
+    final (colors, typography, shadows) = (
+      theme.colorsTheme,
+      theme.typographyTheme,
+      theme.shadowsTheme,
+    );
+    const maxContentWidth = 480.0;
+    const logoHeight = 40.0;
 
     return CustomFormBlocListener<LoginFormBloc, bool>(
       child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        body: Container(
-          width: double.infinity,
-          color: colors.primary,
-          child: SingleChildScrollView(
-            child: SizedBox(
-              height: max(screenSize.height, 600),
-              child: Column(
-                mainAxisAlignment: .center,
-                children: [
-                  CustomCard(
-                    width: mainContainerWidth,
-                    height: 450,
-                    child: Column(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Container(
-                          margin: const .only(top: 10),
-                          child: Assets.images.logo.image(
-                            width: 180,
-                            height: 90,
-                            fit: .contain,
-                          ),
-                        ),
-                        const LoginForm(),
-                        const Spacer(),
-                      ],
+        backgroundColor: colors.background,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: AppInsets.page,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: maxContentWidth),
+                child: Column(
+                  mainAxisSize: .min,
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    Assets.images.logo.image(height: logoHeight),
+                    const SizedBox(height: AppSpacing.section),
+                    Container(
+                      padding: AppInsets.panel,
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: const .all(.circular(AppRadius.xl)),
+                        boxShadow: shadows.lg,
+                      ),
+                      child: const LoginForm(),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

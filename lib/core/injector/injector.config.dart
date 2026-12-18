@@ -18,6 +18,8 @@ import 'package:flutter_guidelines/data/repositories/localization_repository.dar
     as _i755;
 import 'package:flutter_guidelines/data/repositories/posts_repository.dart'
     as _i1049;
+import 'package:flutter_guidelines/data/repositories/theme_repository.dart'
+    as _i152;
 import 'package:flutter_guidelines/data/repositories/user_repository.dart'
     as _i365;
 import 'package:flutter_guidelines/data/services/index.dart' as _i349;
@@ -27,10 +29,14 @@ import 'package:flutter_guidelines/presentation/blocs/locale/locale_cubit.dart'
     as _i939;
 import 'package:flutter_guidelines/presentation/blocs/session/session_bloc.dart'
     as _i694;
+import 'package:flutter_guidelines/presentation/blocs/theme/theme_cubit.dart'
+    as _i61;
 import 'package:flutter_guidelines/presentation/blocs/user/user_bloc.dart'
     as _i492;
 import 'package:flutter_guidelines/presentation/screens/auth/login/login_form_bloc.dart'
     as _i175;
+import 'package:flutter_guidelines/presentation/screens/main/dashboard/dashboard_bloc.dart'
+    as _i30;
 import 'package:flutter_guidelines/presentation/screens/main/drawer/drawer_bloc.dart'
     as _i1061;
 import 'package:flutter_guidelines/presentation/screens/main/messages/chats/bloc/chats_bloc.dart'
@@ -72,6 +78,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i73.ChatsBloc>(
       () => _i73.ChatsBloc(gh<_i64.ChatsRepository>()),
     );
+    gh.factory<_i30.DashboardBloc>(
+      () => _i30.DashboardBloc(
+        gh<_i64.PostsRepository>(),
+        gh<_i64.ChatsRepository>(),
+      ),
+    );
     gh.lazySingleton<_i492.UserBloc>(
       () => _i492.UserBloc(gh<_i64.UserRepository>()),
     );
@@ -92,6 +104,12 @@ extension GetItInjectableX on _i174.GetIt {
         );
         gh.lazySingleton<_i755.LocalizationRepository>(
           () => _i755.LocalizationRepository(gh<_i819.PersistentStorage>()),
+        );
+        gh.lazySingleton<_i152.ThemeRepository>(
+          () => _i152.ThemeRepository(gh<_i819.PersistentStorage>()),
+        );
+        gh.lazySingleton<_i61.ThemeCubit>(
+          () => _i61.ThemeCubit(gh<_i64.ThemeRepository>()),
         );
         gh.lazySingleton<_i939.LocaleCubit>(
           () => _i939.LocaleCubit(gh<_i64.LocalizationRepository>()),

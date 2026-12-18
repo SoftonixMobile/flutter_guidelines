@@ -16,6 +16,10 @@ T _$identity<T>(T value) => value;
 mixin _$ChatDto {
   int get id;
   String get name;
+  String get lastMessage;
+  DateTime? get lastMessageAt;
+  int get unreadCount;
+  bool get isOnline;
 
   /// Create a copy of ChatDto
   /// with the given fields replaced by the non-null parameter values.
@@ -34,20 +38,36 @@ mixin _$ChatDto {
         (other.runtimeType == runtimeType &&
             other is ChatDto &&
             (identical(other.id, _this.id) || other.id == _this.id) &&
-            (identical(other.name, _this.name) || other.name == _this.name));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.lastMessage, _this.lastMessage) ||
+                other.lastMessage == _this.lastMessage) &&
+            (identical(other.lastMessageAt, _this.lastMessageAt) ||
+                other.lastMessageAt == _this.lastMessageAt) &&
+            (identical(other.unreadCount, _this.unreadCount) ||
+                other.unreadCount == _this.unreadCount) &&
+            (identical(other.isOnline, _this.isOnline) ||
+                other.isOnline == _this.isOnline));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
     final _this = this as ChatDto;
-    return Object.hash(runtimeType, _this.id, _this.name);
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.name,
+      _this.lastMessage,
+      _this.lastMessageAt,
+      _this.unreadCount,
+      _this.isOnline,
+    );
   }
 
   @override
   String toString() {
     final _this = this as ChatDto;
-    return 'ChatDto(id: ${_this.id}, name: ${_this.name})';
+    return 'ChatDto(id: ${_this.id}, name: ${_this.name}, lastMessage: ${_this.lastMessage}, lastMessageAt: ${_this.lastMessageAt}, unreadCount: ${_this.unreadCount}, isOnline: ${_this.isOnline})';
   }
 }
 
@@ -56,7 +76,14 @@ abstract mixin class $ChatDtoCopyWith<$Res> {
   factory $ChatDtoCopyWith(ChatDto value, $Res Function(ChatDto) _then) =
       _$ChatDtoCopyWithImpl;
   @useResult
-  $Res call({int id, String name});
+  $Res call({
+    int id,
+    String name,
+    String lastMessage,
+    DateTime? lastMessageAt,
+    int unreadCount,
+    bool isOnline,
+  });
 }
 
 /// @nodoc
@@ -70,7 +97,14 @@ class _$ChatDtoCopyWithImpl<$Res> implements $ChatDtoCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? name = null}) {
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? lastMessage = null,
+    Object? lastMessageAt = freezed,
+    Object? unreadCount = null,
+    Object? isOnline = null,
+  }) {
     return _then(
       ChatDto(
         id: null == id
@@ -81,6 +115,22 @@ class _$ChatDtoCopyWithImpl<$Res> implements $ChatDtoCopyWith<$Res> {
             ? _self.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        lastMessage: null == lastMessage
+            ? _self.lastMessage
+            : lastMessage // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastMessageAt: freezed == lastMessageAt
+            ? _self.lastMessageAt
+            : lastMessageAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        unreadCount: null == unreadCount
+            ? _self.unreadCount
+            : unreadCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isOnline: null == isOnline
+            ? _self.isOnline
+            : isOnline // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -89,7 +139,14 @@ class _$ChatDtoCopyWithImpl<$Res> implements $ChatDtoCopyWith<$Res> {
 /// @nodoc
 @JsonSerializable()
 class _ChatDto implements ChatDto {
-  const _ChatDto({this.id = 0, this.name = ''});
+  const _ChatDto({
+    this.id = 0,
+    this.name = '',
+    this.lastMessage = '',
+    this.lastMessageAt,
+    this.unreadCount = 0,
+    this.isOnline = false,
+  });
   factory _ChatDto.fromJson(Map<String, dynamic> json) =>
       _$ChatDtoFromJson(json);
 
@@ -99,6 +156,17 @@ class _ChatDto implements ChatDto {
   @override
   @JsonKey()
   final String name;
+  @override
+  @JsonKey()
+  final String lastMessage;
+  @override
+  final DateTime? lastMessageAt;
+  @override
+  @JsonKey()
+  final int unreadCount;
+  @override
+  @JsonKey()
+  final bool isOnline;
 
   /// Create a copy of ChatDto
   /// with the given fields replaced by the non-null parameter values.
@@ -119,18 +187,34 @@ class _ChatDto implements ChatDto {
         (other.runtimeType == runtimeType &&
             other is _ChatDto &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.lastMessage, lastMessage) ||
+                other.lastMessage == lastMessage) &&
+            (identical(other.lastMessageAt, lastMessageAt) ||
+                other.lastMessageAt == lastMessageAt) &&
+            (identical(other.unreadCount, unreadCount) ||
+                other.unreadCount == unreadCount) &&
+            (identical(other.isOnline, isOnline) ||
+                other.isOnline == isOnline));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(runtimeType, id, name);
+    return Object.hash(
+      runtimeType,
+      id,
+      name,
+      lastMessage,
+      lastMessageAt,
+      unreadCount,
+      isOnline,
+    );
   }
 
   @override
   String toString() {
-    return 'ChatDto(id: $id, name: $name)';
+    return 'ChatDto(id: $id, name: $name, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, unreadCount: $unreadCount, isOnline: $isOnline)';
   }
 }
 
@@ -140,7 +224,14 @@ abstract mixin class _$ChatDtoCopyWith<$Res> implements $ChatDtoCopyWith<$Res> {
       __$ChatDtoCopyWithImpl;
   @override
   @useResult
-  $Res call({int id, String name});
+  $Res call({
+    int id,
+    String name,
+    String lastMessage,
+    DateTime? lastMessageAt,
+    int unreadCount,
+    bool isOnline,
+  });
 }
 
 /// @nodoc
@@ -154,7 +245,14 @@ class __$ChatDtoCopyWithImpl<$Res> implements _$ChatDtoCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $Res call({Object? id = null, Object? name = null}) {
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? lastMessage = null,
+    Object? lastMessageAt = freezed,
+    Object? unreadCount = null,
+    Object? isOnline = null,
+  }) {
     return _then(
       _ChatDto(
         id: null == id
@@ -165,6 +263,22 @@ class __$ChatDtoCopyWithImpl<$Res> implements _$ChatDtoCopyWith<$Res> {
             ? _self.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        lastMessage: null == lastMessage
+            ? _self.lastMessage
+            : lastMessage // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastMessageAt: freezed == lastMessageAt
+            ? _self.lastMessageAt
+            : lastMessageAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        unreadCount: null == unreadCount
+            ? _self.unreadCount
+            : unreadCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isOnline: null == isOnline
+            ? _self.isOnline
+            : isOnline // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }

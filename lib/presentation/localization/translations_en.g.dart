@@ -50,8 +50,38 @@ class Translations$common$en {
 	/// en: 'Language'
 	String get languageLabel => 'Language';
 
+	/// en: 'Dark mode'
+	String get darkModeLabel => 'Dark mode';
+
 	late final Translations$common$language$en language = Translations$common$language$en._(_root);
 	late final Translations$common$validators$en validators = Translations$common$validators$en._(_root);
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Apply'
+	String get apply => 'Apply';
+
+	/// en: 'Hide password'
+	String get hidePassword => 'Hide password';
+
+	/// en: 'No results'
+	String get noResults => 'No results';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Search'
+	String get search => 'Search';
+
+	/// en: 'Show password'
+	String get showPassword => 'Show password';
+
+	/// en: 'Something went wrong'
+	String get somethingWentWrong => 'Something went wrong';
 }
 
 // Path: common.language

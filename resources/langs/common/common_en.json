@@ -1,5 +1,6 @@
 {
   "languageLabel": "Language",
+  "darkModeLabel": "Dark mode",
   "language": {
     "english": "English",
     "french": "French"
@@ -9,5 +10,14 @@
     "email": "Email is invalid",
     "minLength": "Must be at least $min characters",
     "maxLength": "Must be at most $max characters"
-  }
+  },
+  "close": "Close",
+  "cancel": "Cancel",
+  "apply": "Apply",
+  "hidePassword": "Hide password",
+  "noResults": "No results",
+  "remove": "Remove",
+  "search": "Search",
+  "showPassword": "Show password",
+  "somethingWentWrong": "Something went wrong"
 }

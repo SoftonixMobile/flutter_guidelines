@@ -1,5 +1,6 @@
 {
   "languageLabel": "Langue",
+  "darkModeLabel": "Mode sombre",
   "language": {
     "english": "Anglaise",
     "french": "Français"
@@ -9,5 +10,14 @@
     "email": "Adresse e-mail invalide",
     "minLength": "Doit contenir au moins $min caractères",
     "maxLength": "Doit contenir au plus $max caractères"
-  }
+  },
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "apply": "Appliquer",
+  "hidePassword": "Masquer le mot de passe",
+  "noResults": "Aucun résultat",
+  "remove": "Supprimer",
+  "search": "Rechercher",
+  "showPassword": "Afficher le mot de passe",
+  "somethingWentWrong": "Une erreur est survenue"
 }

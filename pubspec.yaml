@@ -9,6 +9,18 @@ environment:
   sdk: ^3.14.0
   flutter: ^3.50.0
 
+workspace:
+  - packages/api_client
+  - packages/app_lints
+  - packages/app_api
+  - packages/storage/persistent_storage
+  - packages/storage/secure_storage
+  - packages/storage/storage
+  - packages/stx_repository
+  - packages/ui_kit
+  - packages/ui_kit/widgetbook
+  - packages/ui_kit_form_bloc
+
 dependencies:
   flutter:
     sdk: flutter
@@ -33,6 +45,12 @@ dependencies:
 
   stx_repository:
     path: packages/stx_repository
+
+  ui_kit:
+    path: packages/ui_kit
+
+  ui_kit_form_bloc:
+    path: packages/ui_kit_form_bloc
 
   #splash screen
   flutter_native_splash: ^2.4.8
@@ -66,14 +84,8 @@ dependencies:
 
   #ui libraries
   material_ui: ^1.11.1
-  cupertino_ui: ^1.1.7
-
-  #icons
-  font_awesome_flutter: ^11.0.0
-  cupertino_icons: ^2.0.0
 
   #widgets
-  tab_indicator_styler: ^2.0.0
   extended_nested_scroll_view: ^6.2.1
 
   #others
@@ -97,6 +109,8 @@ dev_dependencies:
   freezed: ^4.0.3
 
   #lints
+  app_lints:
+    path: packages/app_lints
   flutter_lints: ^6.0.0
   very_good_analysis: ^11.0.0
 
@@ -108,6 +122,8 @@ dependency_overrides:
   analyzer: ^14.7.0
   _fe_analyzer_shared: ^111.0.0
   build: ^5.0.0
+  # liquid_glass_renderer (ui_kit) requires ^2
+  equatable: ^2.1.0
 
 flutter:
   uses-material-design: true
@@ -149,12 +165,18 @@ tidy_imports:
   comments: false
   sort_exports: true
   separate_relative_imports: true
+  tiers:
+    - name: UI kit
+      pattern: "package:ui_kit/"
+    - name: UI kit form bloc
+      pattern: "package:ui_kit_form_bloc/"
   ignored_files:
     - \.g\.dart$
     - \.config\.dart$
     - \.freezed\.dart$
     - \.gen\.dart$
     - \.gr\.dart$
+    - \.tailor\.dart$
     - \.mocks\.dart$
     - \.dart_tool/
 

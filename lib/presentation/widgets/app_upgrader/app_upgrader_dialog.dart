@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
+
+import 'package:ui_kit/ui_kit.dart';
 
 /// Dialog that prompts the user to update the app
 ///  when a new version is available.
@@ -13,6 +14,9 @@ class const AppUpgraderDialog({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.theme;
+    final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
+
     return TextButtonTheme(
       data: const TextButtonThemeData(),
       child: UpgradeAlert(
@@ -20,9 +24,7 @@ class const AppUpgraderDialog({
         dialogStyle: Platform.isIOS
             ? UpgradeDialogStyle.cupertino
             : UpgradeDialogStyle.material,
-        cupertinoButtonTextStyle: const TextStyle(
-          color: CupertinoColors.systemBlue,
-        ),
+        cupertinoButtonTextStyle: typography.bodyLg.withColor(colors.primary),
         showReleaseNotes: false,
         showIgnore: false,
         barrierDismissible: true,

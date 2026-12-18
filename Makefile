@@ -1,4 +1,4 @@
-.PHONY: get upgrade build build_data watch lang sort fix format lint refactor splash icon setup_hooks
+.PHONY: get upgrade build build_data build_ui_kit widgetbook watch lang sort fix format lint refactor splash icon setup_hooks
 
 # Use fvm when the project pins a Flutter version (.fvmrc) and fvm is installed
 FVM := $(if $(and $(wildcard .fvmrc),$(shell command -v fvm 2>/dev/null)),fvm )
@@ -16,6 +16,12 @@ build:
 build_data:
 	cd packages/app_api && $(DART) run build_runner build --delete-conflicting-outputs
 	$(DART) format packages/app_api/lib/src/injector/inject_package.module.dart
+
+build_ui_kit:
+	$(MAKE) -C packages/ui_kit build
+
+widgetbook:
+	$(MAKE) -C packages/ui_kit widgetbook
 
 watch:
 	$(DART) run build_runner watch --delete-conflicting-outputs

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_guidelines/presentation/blocs/index.dart';
 import 'package:flutter_guidelines/presentation/router/index.dart';
-import 'package:flutter_guidelines/presentation/theme/index.dart';
 import 'package:flutter_guidelines/presentation/widgets/index.dart';
 
 import 'main_scope_provider.dart';
@@ -44,26 +43,10 @@ class const _UserLoadFailure({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
-    final typography = context.theme.typographyTheme;
-
     return Scaffold(
-      backgroundColor: colors.background,
-      body: Center(
-        child: Column(
-          mainAxisSize: .min,
-          spacing: 16,
-          children: [
-            Text(
-              'Something went wrong',
-              style: typography.bodyLarge.copyWith(color: colors.textPrimary),
-            ),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('Retry'),
-            ),
-          ],
-        ),
+      body: ErrorView(
+        message: "Couldn't load your profile",
+        onRetry: onRetry,
       ),
     );
   }

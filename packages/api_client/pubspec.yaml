@@ -6,6 +6,8 @@ publish_to: none
 environment:
   sdk: ^3.13.0
 
+resolution: workspace
+
 dependencies:
   dio: ^5.11.1
   fresh_dio: ^0.6.0

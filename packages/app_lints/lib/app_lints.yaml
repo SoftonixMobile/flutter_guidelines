@@ -1,0 +1,19 @@
+# Enables the app_lints analyzer plugin. A UI package includes it after its
+# base rules:
+#
+#   include:
+#     - package:very_good_analysis/analysis_options.yaml
+#     - package:app_lints/app_lints.yaml
+#
+# The rules are off until the app is migrated to ui_kit; that migration turns
+# them on here. Restart the analysis server after changing this file.
+plugins:
+  app_lints:
+    path: ..
+    diagnostics:
+      avoid_raw_colors: true
+      avoid_raw_text_styles: true
+      avoid_material_icons: true
+      avoid_raw_dimensions: true
+      avoid_raw_motion: true
+      prefer_ui_kit_widgets: true

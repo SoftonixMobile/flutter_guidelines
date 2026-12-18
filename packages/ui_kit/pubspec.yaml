@@ -1,0 +1,49 @@
+name: ui_kit
+description: Shared UI components and design system for the app.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ^3.50.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  liquid_glass_renderer: ^1.0.0-dev.3
+  material_ui: ^1.11.1
+  phone_numbers_parser: ^9.2.0
+  theme_tailor_annotation: ^4.0.2
+
+dev_dependencies:
+  app_lints:
+    path: ../app_lints
+
+  build_runner: ^2.17.1
+
+  flutter_test:
+    sdk: flutter
+
+  icon_font_generator: ^4.1.0
+  theme_tailor: ^4.0.2
+  very_good_analysis: ^11.0.0
+
+flutter:
+  fonts:
+    - family: AppCustomIcons
+      fonts:
+        - asset: assets/fonts/AppCustomIcons.otf
+
+icon_font:
+  input_svg_dir: assets/icons/
+  output_font_file: assets/fonts/AppCustomIcons.otf
+  output_class_file: lib/src/theme/icons/app_custom_icons.g.dart
+  class_name: AppCustomIcons
+  font_name: AppCustomIcons
+  package: ui_kit
+  format: true
+  normalize: false
+  ignore_shapes: false
