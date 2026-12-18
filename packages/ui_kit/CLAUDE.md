@@ -14,6 +14,7 @@ Design system. Entry point `package:ui_kit/ui_kit.dart`; code under `lib/src/`. 
 
 - Companion files are `<widget>.<aspect>.dart` (`app_button.style.dart`) only when `<widget>.dart` exists; a file shared by several widgets keeps underscores (`app_field_types.dart`).
 - Sizes are enums in the style file built from tokens (`AppButtonSize`, `AppIconTileSize`), never numbers in callers.
+- Looks are presets (`variant`, `type`). A static look a single caller needs (radius, border, shadows) goes through an optional `App<X>Style` override with nullable fields and `merge`, laid over the variant's style (`AppCardStyle`; `BorderSide.none` / `const []` clear a value). Add a field only when a caller needs it, and only for components with such a caller: not for state-heavy ones (`AppButton`, selection controls) or sizes. The same override in a second place becomes a variant.
 - A new global component (button, input, control, dialog, sheet, toast...) adds what it replaces to `PreferUiKitWidgets` in `app_lints` in the same change.
 - Strings come from abstract `AppUiLocalizations`, never `MaterialLocalizations`. A new string goes into `AppUiLocalizations`, the app's `AppUiLocalizationsImpl`, the `resources/langs` JSON files and widgetbook's `ShowcaseUiLocalizations`.
 - `liquid_glass_renderer` (glass surfaces) needs `equatable ^2`: the root pubspec overrides it.

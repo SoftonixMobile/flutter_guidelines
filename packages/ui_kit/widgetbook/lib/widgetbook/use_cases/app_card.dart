@@ -28,6 +28,14 @@ class const _Content() extends StatelessWidget {
   }
 }
 
+const _radii = <String, double?>{
+  'variant': null,
+  'sm': AppRadius.sm,
+  'md': AppRadius.md,
+  'lg': AppRadius.lg,
+  'xl': AppRadius.xl,
+};
+
 @widgetbook.UseCase(name: 'Playground', type: AppCard)
 Widget buildAppCardPlayground(BuildContext context) {
   final variant = context.enumKnob(
@@ -38,11 +46,35 @@ Widget buildAppCardPlayground(BuildContext context) {
     label: 'Pressable (onPressed)',
     initialValue: true,
   );
+  final shadows = context.theme.shadowsTheme;
+  final radius = context.knobs.object.dropdown<String>(
+    label: 'Style: radius',
+    options: _radii.keys.toList(),
+  );
+  final shadow = context.knobs.object.dropdown<String>(
+    label: 'Style: shadows',
+    options: ['variant', 'none', 'sm', 'md', 'lg'],
+  );
+  final hasBorder = context.knobs.boolean(
+    label: 'Style: border',
+    initialValue: true,
+  );
 
   return ShowcaseCenter(
     maxWidth: 360,
     child: AppCard(
       variant: variant,
+      style: AppCardStyle(
+        radius: _radii[radius],
+        border: hasBorder ? null : .none,
+        shadows: switch (shadow) {
+          'none' => const [],
+          'sm' => shadows.sm,
+          'md' => shadows.md,
+          'lg' => shadows.lg,
+          _ => null,
+        },
+      ),
       onPressed: isPressable ? () {} : null,
       child: const _Content(),
     ),
@@ -58,7 +90,8 @@ Widget buildAppCardStates(BuildContext context) {
         description:
             'Pressable when onPressed is given; press it to see the '
             'pressed surface. The accent variant highlights content with '
-            'an accent border and glow.',
+            'an accent border and glow. A style overrides the radius, '
+            'border or shadows on top of its variant.',
         child: ShowcaseWrap(
           children: [
             const ShowcaseTile(
@@ -81,6 +114,19 @@ Widget buildAppCardStates(BuildContext context) {
               width: 280,
               child: AppCard(
                 variant: .accent,
+                onPressed: () {},
+                child: const _Content(),
+              ),
+            ),
+            ShowcaseTile(
+              label: 'style: radius lg, no border, shadow md',
+              width: 280,
+              child: AppCard(
+                style: AppCardStyle(
+                  radius: AppRadius.lg,
+                  border: .none,
+                  shadows: context.theme.shadowsTheme.md,
+                ),
                 onPressed: () {},
                 child: const _Content(),
               ),

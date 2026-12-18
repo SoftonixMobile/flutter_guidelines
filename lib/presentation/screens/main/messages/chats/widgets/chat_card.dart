@@ -10,15 +10,7 @@ class const ChatCard({
   required final Chat chat,
   final VoidCallback? onPressed,
 }) extends StatelessWidget {
-  List<BoxShadow> _shadows(
-    AppColorsTheme colors, {
-    required bool hasUnread,
-    required bool isPressed,
-  }) {
-    if (isPressed) {
-      return [BoxShadow(color: colors.shadow, blurRadius: 2)];
-    }
-
+  List<BoxShadow> _shadows(AppColorsTheme colors, {required bool hasUnread}) {
     return [
       BoxShadow(
         color: colors.shadow.withValues(alpha: 0.06),
@@ -60,83 +52,73 @@ class const ChatCard({
 
     final hasUnread = unreadCount > 0;
 
-    return AppPressable(
-      onPressed: onPressed,
+    return AppCard(
+      padding: AppInsets.cardCompact,
       semanticLabel: name,
-      decoration: .resolveWith((states) {
-        final isPressed = states.contains(WidgetState.pressed);
-
-        return BoxDecoration(
-          color: isPressed ? colors.surfaceMuted : colors.surface,
-          borderRadius: const .all(.circular(AppRadius.lg)),
-          border: hasUnread
-              ? .all(color: colors.primary.withValues(alpha: 0.24))
-              : null,
-          boxShadow: _shadows(
-            colors,
-            hasUnread: hasUnread,
-            isPressed: isPressed,
-          ),
-        );
-      }),
-      child: Padding(
-        padding: AppInsets.cardCompact,
-        child: Row(
-          spacing: AppSpacing.inline,
-          children: [
-            AppAvatar(name: name, isOnline: isOnline),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: .start,
-                spacing: AppSpacing.text,
-                children: [
-                  Row(
-                    spacing: AppSpacing.inlineTight,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: typography.bodyLg.w600.withColor(
-                            colors.textPrimary,
-                          ),
+      style: AppCardStyle(
+        radius: AppRadius.lg,
+        border: hasUnread
+            ? BorderSide(color: colors.primary.withValues(alpha: 0.24))
+            : .none,
+        shadows: _shadows(colors, hasUnread: hasUnread),
+        pressedShadows: [BoxShadow(color: colors.shadow, blurRadius: 2)],
+      ),
+      onPressed: onPressed,
+      child: Row(
+        spacing: AppSpacing.inline,
+        children: [
+          AppAvatar(name: name, isOnline: isOnline),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .start,
+              spacing: AppSpacing.text,
+              children: [
+                Row(
+                  spacing: AppSpacing.inlineTight,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: typography.bodyLg.w600.withColor(
+                          colors.textPrimary,
                         ),
                       ),
-                      if (lastMessageAt != null)
-                        Text(
-                          _formatTime(lastMessageAt),
-                          style: typography.captionSm.withColor(
-                            hasUnread ? colors.primary : colors.textSecondary,
-                          ),
-                        ),
-                    ],
-                  ),
-                  Row(
-                    spacing: AppSpacing.inlineTight,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          lastMessage.isEmpty ? 'No messages yet' : lastMessage,
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: hasUnread
-                              ? typography.bodySm.w500.withColor(
-                                  colors.textPrimary,
-                                )
-                              : typography.bodySm.withColor(
-                                  colors.textSecondary,
-                                ),
+                    ),
+                    if (lastMessageAt != null)
+                      Text(
+                        _formatTime(lastMessageAt),
+                        style: typography.captionSm.withColor(
+                          hasUnread ? colors.primary : colors.textSecondary,
                         ),
                       ),
-                      if (hasUnread) AppBadge(count: unreadCount),
-                    ],
-                  ),
-                ],
-              ),
+                  ],
+                ),
+                Row(
+                  spacing: AppSpacing.inlineTight,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        lastMessage.isEmpty ? 'No messages yet' : lastMessage,
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: hasUnread
+                            ? typography.bodySm.w500.withColor(
+                                colors.textPrimary,
+                              )
+                            : typography.bodySm.withColor(
+                                colors.textSecondary,
+                              ),
+                      ),
+                    ),
+                    if (hasUnread) AppBadge(count: unreadCount),
+                  ],
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
