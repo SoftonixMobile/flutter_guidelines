@@ -4,6 +4,7 @@ import 'package:ui_kit/src/localization/index.dart';
 import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/buttons/app_pressable.dart';
+import 'package:ui_kit/src/widgets/icon_tiles/app_icon_tile.dart';
 
 part 'app_toast.style.dart';
 
@@ -98,22 +99,12 @@ class const _ToastIcon({
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
-    final color = type.color(colors);
-    const dimension = 40.0;
 
-    return Container(
-      width: dimension,
-      height: dimension,
-      alignment: .center,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        shape: .circle,
-      ),
-      child: Icon(
-        type.icon,
-        size: AppIconSize.md,
-        color: color,
-      ),
+    return AppIconTile(
+      icon: type.icon,
+      color: type.color(colors),
+      size: .md,
+      shape: .circle,
     );
   }
 }

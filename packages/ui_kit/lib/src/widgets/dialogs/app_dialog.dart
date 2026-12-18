@@ -5,6 +5,7 @@ import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
 import 'package:ui_kit/src/widgets/buttons/index.dart';
 import 'package:ui_kit/src/widgets/dialogs/app_dialog.types.dart';
+import 'package:ui_kit/src/widgets/icon_tiles/app_icon_tile.dart';
 
 class const AppDialog({
   super.key,
@@ -139,19 +140,12 @@ class const _DialogIcon({
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colorsTheme;
-    final color = type.color(colors);
-    const dimension = 48.0;
-    const backgroundAlpha = 0.12;
 
-    return Container(
-      width: dimension,
-      height: dimension,
-      alignment: .center,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: backgroundAlpha),
-        shape: .circle,
-      ),
-      child: Icon(icon, size: AppIconSize.lg, color: color),
+    return AppIconTile(
+      icon: icon,
+      color: type.color(colors),
+      size: .lg,
+      shape: .circle,
     );
   }
 }

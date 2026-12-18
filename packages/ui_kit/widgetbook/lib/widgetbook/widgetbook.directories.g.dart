@@ -29,6 +29,8 @@ import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_dropdown.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_dropdown;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_field_decorator.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_field_decorator;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_icon_tile.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_icon_tile;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_list_item.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_list_item;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_pressable.dart'
@@ -360,6 +362,26 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'States',
                 builder: _ui_kit_widgetbook_widgetbook_use_cases_app_dropdown
                     .buildAppDropdownStates,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'icon_tiles',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'AppIconTile',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_icon_tile
+                    .buildAppIconTilePlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_icon_tile
+                    .buildAppIconTileStates,
               ),
             ],
           ),

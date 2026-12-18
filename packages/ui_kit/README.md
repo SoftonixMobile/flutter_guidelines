@@ -33,6 +33,12 @@ padding. Retuning a role moves every gap of that kind and nothing else. Spacing
 inside one app widget that no role describes (a badge's padding) is a named
 constant in that widget.
 
+A box is sized by its content, not by a number: icon or text plus padding
+(`AppIconTile` is `AppIconSize` + `AppSpacingScale` padding, its `dimension`
+derived). When a look repeats, it becomes a component with a size enum in its
+style file (`AppIconTileSize`, `AppAvatarSize`, `AppButtonSize`) instead of a
+size token; screens pick `size: .sm`.
+
 ## Extensions
 
 - `BuildContextX`: `context.theme`.

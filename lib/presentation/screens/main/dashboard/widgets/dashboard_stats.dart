@@ -49,7 +49,6 @@ class const _StatCard({
   Widget build(BuildContext context) {
     final theme = context.theme;
     final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
-    const iconBoxDimension = 36.0;
 
     return AppCard(
       onPressed: onPressed,
@@ -57,16 +56,7 @@ class const _StatCard({
         crossAxisAlignment: .start,
         spacing: AppSpacing.group,
         children: [
-          Container(
-            width: iconBoxDimension,
-            height: iconBoxDimension,
-            alignment: .center,
-            decoration: BoxDecoration(
-              color: colors.primarySubtle,
-              borderRadius: const .all(.circular(AppRadius.sm)),
-            ),
-            child: Icon(icon, size: AppIconSize.md, color: colors.primary),
-          ),
+          AppIconTile(icon: icon),
           Column(
             crossAxisAlignment: .start,
             children: [
