@@ -70,6 +70,10 @@ class PreferUiKitWidgets() extends AnalysisRule {
     'BottomNavigationBar': _bottomNavigation,
     'NavigationBar': _bottomNavigation,
     'CupertinoTabBar': _bottomNavigation,
+    'TabBar': 'AppTabBar',
+    'SegmentedButton': 'AppTabBar',
+    'CupertinoSlidingSegmentedControl': 'AppTabBar',
+    'CupertinoSegmentedControl': 'AppTabBar',
     'SnackBar': _toast,
     'MaterialBanner': _toast,
   };

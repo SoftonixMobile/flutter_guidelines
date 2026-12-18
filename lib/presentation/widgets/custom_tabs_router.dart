@@ -15,14 +15,7 @@ class const CustomTabsRouter({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
-    final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
-
-    const tabHeight = 32.0;
-    const trackInset = 4.0;
     const barVerticalInset = 8.0;
-    const tabBarPadding = EdgeInsets.all(trackInset);
-
     final barPadding = AppInsets.pageHorizontal.copyWith(
       top: barVerticalInset,
       bottom: barVerticalInset,
@@ -31,59 +24,33 @@ class const CustomTabsRouter({
     return AutoTabsRouter(
       routes: routes,
       builder: (context, child) {
-        return DefaultTabController(
-          length: tabs.length,
-          initialIndex: context.tabsRouter.activeIndex,
-          child: ExtendedNestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              SliverAppBar(
-                floating: true,
-                pinned: true,
-                snap: true,
-                title: Text(appBarTitle),
-                elevation: 0,
-                forceElevated: innerBoxIsScrolled,
-                actions: const [MenuButton()],
-                bottom: PreferredSize(
-                  preferredSize: .fromHeight(
-                    tabHeight + tabBarPadding.vertical + barPadding.vertical,
-                  ),
-                  child: Padding(
-                    padding: barPadding,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.surfaceMuted,
-                        borderRadius: const .all(.circular(AppRadius.pill)),
-                      ),
-                      child: TabBar(
-                        tabs: [
-                          for (final tab in tabs)
-                            Tab(text: tab, height: tabHeight),
-                        ],
-                        onTap: context.tabsRouter.setActiveIndex,
-                        padding: tabBarPadding,
-                        indicatorSize: .tab,
-                        indicator: BoxDecoration(
-                          color: colors.surface,
-                          borderRadius: const .all(.circular(AppRadius.pill)),
-                          boxShadow: theme.shadowsTheme.sm,
-                        ),
-                        labelColor: colors.textPrimary,
-                        unselectedLabelColor: colors.textSecondary,
-                        labelStyle: typography.bodySm.w600,
-                        unselectedLabelStyle: typography.bodySm,
-                        dividerColor: colors.transparent,
-                        overlayColor: .all(colors.transparent),
-                        splashFactory: NoSplash.splashFactory,
-                      ),
-                    ),
-                  ),
+        final tabsRouter = context.tabsRouter;
+        final tabBar = AppTabBar(
+          tabs: tabs,
+          currentIndex: tabsRouter.activeIndex,
+          onChanged: tabsRouter.setActiveIndex,
+        );
+
+        return ExtendedNestedScrollView(
+          headerSliverBuilder: (context, innerBoxIsScrolled) => [
+            SliverAppBar(
+              floating: true,
+              pinned: true,
+              snap: true,
+              title: Text(appBarTitle),
+              elevation: 0,
+              forceElevated: innerBoxIsScrolled,
+              actions: const [MenuButton()],
+              bottom: PreferredSize(
+                preferredSize: .fromHeight(
+                  tabBar.preferredSize.height + barPadding.vertical,
                 ),
+                child: Padding(padding: barPadding, child: tabBar),
               ),
-            ],
-            onlyOneScrollInBody: true,
-            body: child,
-          ),
+            ),
+          ],
+          onlyOneScrollInBody: true,
+          body: child,
         );
       },
     );

@@ -22,3 +22,4 @@ linter:
     unnecessary_type_name_in_constructor: true
     empty_container_bodies: true
     always_put_required_named_parameters_first: false
+    document_ignores: false

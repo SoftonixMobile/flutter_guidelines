@@ -39,6 +39,8 @@ import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_pressable.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_pressable;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_search_input.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_search_input;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_tab_bar.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_tab_bar;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_text_area.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_text_area;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_text_input.dart'
@@ -478,6 +480,21 @@ final directories = <_widgetbook.WidgetbookNode>[
                 builder:
                     _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_navigation_bar
                         .buildAppBottomNavigationBarStates,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'AppTabBar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_tab_bar
+                    .buildAppTabBarPlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_tab_bar
+                    .buildAppTabBarStates,
               ),
             ],
           ),

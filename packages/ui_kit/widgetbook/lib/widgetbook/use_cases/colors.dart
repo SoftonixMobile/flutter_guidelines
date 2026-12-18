@@ -1,3 +1,5 @@
+// ignore_for_file: app_lints/avoid_raw_colors
+
 import 'package:material_ui/material_ui.dart';
 import 'package:ui_kit_widgetbook/widgetbook/widgets/widgets.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
