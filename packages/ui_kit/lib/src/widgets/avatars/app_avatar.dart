@@ -9,6 +9,7 @@ class const AppAvatar({
   required final String name,
   final ImageProvider? image,
   final AppAvatarSize size = .md,
+  final bool isOnline = false,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class const AppAvatar({
     final trimmed = name.trim();
     final initial = trimmed.isEmpty ? '?' : trimmed[0].toUpperCase();
 
-    return Semantics(
+    final avatar = Semantics(
       label: name,
       image: image != null,
       excludeSemantics: true,
@@ -30,6 +31,28 @@ class const AppAvatar({
             ? Text(initial, style: typography.titleSm.withColor(colors.primary))
             : null,
       ),
+    );
+
+    if (!isOnline) return avatar;
+
+    return Stack(
+      clipBehavior: .none,
+      children: [
+        avatar,
+        PositionedDirectional(
+          end: 0,
+          bottom: 0,
+          child: Container(
+            width: size.statusDimension,
+            height: size.statusDimension,
+            decoration: BoxDecoration(
+              color: colors.success,
+              shape: .circle,
+              border: .all(color: colors.surface, width: AppBorderWidth.thick),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ui_kit/src/localization/index.dart';
 import 'package:ui_kit/src/theme/app_spacing_scale.dart';
 import 'package:ui_kit/src/theme/index.dart';
-import 'package:ui_kit/src/widgets/buttons/app_pressable.dart';
+import 'package:ui_kit/src/widgets/buttons/app_button.dart';
 import 'package:ui_kit/src/widgets/icon_tiles/app_icon_tile.dart';
 
 part 'app_toast.style.dart';
@@ -114,31 +114,14 @@ class const _CloseButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
     final localizations = AppUiLocalizations.of(context);
-    const dimension = 36.0;
 
-    return AppPressable(
+    return AppButton.icon(
+      icon: const Icon(AppIcons.close),
       semanticLabel: localizations.close,
-      decoration: .resolveWith((states) {
-        return BoxDecoration(
-          color: states.contains(WidgetState.pressed)
-              ? colors.surfaceMuted
-              : colors.transparent,
-          borderRadius: const .all(.circular(AppRadius.pill)),
-        );
-      }),
+      variant: .ghost,
+      size: .sm,
       onPressed: onPressed,
-      child: SizedBox.square(
-        dimension: dimension,
-        child: Center(
-          child: Icon(
-            AppIcons.close,
-            size: AppIconSize.md,
-            color: colors.textSecondary,
-          ),
-        ),
-      ),
     );
   }
 }

@@ -4,6 +4,7 @@ enum AppButtonVariant() {
   primary,
   secondary,
   destructive,
+  ghost,
 }
 
 enum AppButtonSurface() {
@@ -85,6 +86,11 @@ class const _GlassStyle({
         settings: const LiquidGlassSettings(contourStrength: 0),
         hasRim: true,
       ),
+      (.ghost, _) => _GlassStyle(
+        tint: colors.transparent,
+        foreground: isEnabled ? colors.textPrimary : colors.grey,
+        settings: const LiquidGlassSettings(contourStrength: 0),
+      ),
     };
   }
 
@@ -124,6 +130,12 @@ class const _PlainStyle({
         colors.grey,
         colors.grey,
       ),
+      (.ghost, false) => (
+        colors.transparent,
+        null,
+        colors.grey,
+        colors.grey,
+      ),
       (.primary, true) => (
         isFilled
             ? Color.alphaBlend(colors.pressedOverlay, colors.primary)
@@ -146,6 +158,12 @@ class const _PlainStyle({
         colors.textPrimary,
         colors.textSecondary,
       ),
+      (.ghost, true) => (
+        isFilled ? colors.surfaceMuted : colors.transparent,
+        null,
+        colors.textPrimary,
+        colors.textSecondary,
+      ),
     };
 
     return _PlainStyle(
@@ -155,7 +173,7 @@ class const _PlainStyle({
       ),
       text: text,
       icon: icon,
-      shadows: isEnabled ? shadows.sm : const [],
+      shadows: isEnabled && variant != .ghost ? shadows.sm : const [],
     );
   }
 }

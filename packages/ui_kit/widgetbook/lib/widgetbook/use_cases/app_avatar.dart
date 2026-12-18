@@ -14,9 +14,10 @@ AppAvatarSize _sizeKnob(BuildContext context) => context.enumKnob(
 Widget buildAppAvatarPlayground(BuildContext context) {
   final name = context.knobs.string(label: 'Name', initialValue: 'Jane');
   final size = _sizeKnob(context);
+  final isOnline = context.knobs.boolean(label: 'Online');
 
   return Center(
-    child: AppAvatar(name: name, size: size),
+    child: AppAvatar(name: name, size: size, isOnline: isOnline),
   );
 }
 
@@ -37,6 +38,19 @@ Widget buildAppAvatarStates(BuildContext context) {
               ShowcaseTile(
                 label: name.trim().isEmpty ? 'blank' : name,
                 child: AppAvatar(name: name, size: size),
+              ),
+          ],
+        ),
+      ),
+      ShowcaseSection(
+        title: 'Status',
+        description: 'Online adds a green dot at the bottom end.',
+        child: ShowcaseWrap(
+          children: [
+            for (final isOnline in [false, true])
+              ShowcaseTile(
+                label: isOnline ? 'online' : 'offline',
+                child: AppAvatar(name: 'Jane', size: size, isOnline: isOnline),
               ),
           ],
         ),

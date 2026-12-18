@@ -1,4 +1,5 @@
 export 'avatars/index.dart';
+export 'badges/index.dart';
 export 'buttons/index.dart';
 export 'cards/index.dart';
 export 'decorators/index.dart';

@@ -20,11 +20,12 @@ class const CustomTabsRouter({
 
     const tabHeight = 32.0;
     const trackInset = 4.0;
+    const barVerticalInset = 8.0;
     const tabBarPadding = EdgeInsets.all(trackInset);
 
     final barPadding = AppInsets.pageHorizontal.copyWith(
-      top: 8,
-      bottom: 8,
+      top: barVerticalInset,
+      bottom: barVerticalInset,
     );
 
     return AutoTabsRouter(

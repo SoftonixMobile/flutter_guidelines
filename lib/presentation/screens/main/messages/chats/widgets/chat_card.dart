@@ -84,10 +84,7 @@ class const ChatCard({
         child: Row(
           spacing: AppSpacing.inline,
           children: [
-            _OnlineBadge(
-              isOnline: isOnline,
-              child: AppAvatar(name: name),
-            ),
+            AppAvatar(name: name, isOnline: isOnline),
             Expanded(
               child: Column(
                 crossAxisAlignment: .start,
@@ -132,7 +129,7 @@ class const ChatCard({
                                 ),
                         ),
                       ),
-                      if (hasUnread) _UnreadBadge(count: unreadCount),
+                      if (hasUnread) AppBadge(count: unreadCount),
                     ],
                   ),
                 ],
@@ -140,69 +137,6 @@ class const ChatCard({
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class const _OnlineBadge({
-  required final bool isOnline,
-  required final Widget child,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.theme.colorsTheme;
-    const dotDimension = 12.0;
-
-    if (!isOnline) return child;
-
-    return Stack(
-      clipBehavior: .none,
-      children: [
-        child,
-        PositionedDirectional(
-          end: 0,
-          bottom: 0,
-          child: Container(
-            width: dotDimension,
-            height: dotDimension,
-            decoration: BoxDecoration(
-              color: colors.success,
-              shape: .circle,
-              border: .all(color: colors.surface, width: AppBorderWidth.thick),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class const _UnreadBadge({required final int count}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final theme = context.theme;
-    final (colors, typography) = (theme.colorsTheme, theme.typographyTheme);
-    const maxCount = 99;
-    const minWidth = 20.0;
-    const horizontalInset = 6.0;
-    const verticalInset = 2.0;
-    final label = count > maxCount ? '$maxCount+' : '$count';
-
-    return Container(
-      constraints: const BoxConstraints(minWidth: minWidth),
-      padding: const .symmetric(
-        horizontal: horizontalInset,
-        vertical: verticalInset,
-      ),
-      decoration: BoxDecoration(
-        color: colors.primary,
-        borderRadius: const .all(.circular(AppRadius.pill)),
-      ),
-      child: Text(
-        label,
-        textAlign: .center,
-        style: typography.captionSm.w600.withColor(colors.onPrimary),
       ),
     );
   }

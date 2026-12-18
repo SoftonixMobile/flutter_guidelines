@@ -13,6 +13,8 @@
 
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_avatar.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_avatar;
+import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_badge.dart'
+    as _ui_kit_widgetbook_widgetbook_use_cases_app_badge;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_bottom_navigation_bar.dart'
     as _ui_kit_widgetbook_widgetbook_use_cases_app_bottom_navigation_bar;
 import 'package:ui_kit_widgetbook/widgetbook/use_cases/app_bottom_sheet.dart'
@@ -218,6 +220,26 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'States',
                 builder: _ui_kit_widgetbook_widgetbook_use_cases_app_avatar
                     .buildAppAvatarStates,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'badges',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'AppBadge',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Playground',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_badge
+                    .buildAppBadgePlayground,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'States',
+                builder: _ui_kit_widgetbook_widgetbook_use_cases_app_badge
+                    .buildAppBadgeStates,
               ),
             ],
           ),
